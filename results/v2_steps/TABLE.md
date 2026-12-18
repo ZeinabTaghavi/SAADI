@@ -21,9 +21,13 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | S1b (variant) | S1 + query-adaptive memory weight | v1 | 82.1 (**+3.7 [+1.0, +6.0]**) | 28.1 (+0.8 [-0.8, +2.3]) | 21.2 (+0.0 [-1.7, +2.0]) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M +2.1 / Q +1.0 / N -0.2 | same as v1 | not kept (dev: NovelHopQA -0.67) |
 | S1b (variant) | S1 + entity-first ranking | v1 | 80.5 (+2.1 [-0.3, +4.6]) | 27.1 (-0.2 [-1.8, +1.4]) | 17.7 (**-3.5 [-6.5, -0.7]**) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M +0.0 / Q +0.3 / N +1.1 | same as v1 | not kept (dev: NovelHopQA -6.65) |
 | S1b (variant) | S1 + S1 on a wider weight grid | v1 | 82.0 (**+3.5 [+0.8, +5.9]**) | 27.9 (+0.5 [-1.1, +2.2]) | 21.2 (+0.0 [-1.7, +2.0]) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M -0.3 / Q -0.1 / N -0.2 | same as v1 | not kept (dev: NovelHopQA -0.67) |
+| S2 | + one hop through the memory (on S1) | S1 (base) | 82.0 (+0.0 [-1.6, +1.6]) | 28.2 (+0.3 [-0.6, +1.3]) | 20.6 (-0.7 [-2.0, +0.6]) |  | 42.2 (**+17.8 [+10.0, +25.6]**) | M -0.3 [-1.5, +0.8] / Q +1.0 [-0.1, +2.0] / N -1.1 [-2.2, +0.0] / probe +38.9 | same as v1 (query time only) | keep by the plan's rule (dev: beats BM25 + RM3 on MuSiQue-32K); costs about 1 point against S1 on real dev data |
+| S2 (2x2) | + one hop on v1 fusion (names at weight 1) | v1 | 77.5 (-1.0 [-3.4, +1.3]) | 22.0 (**-5.4 [-7.7, -3.0]**) | 17.1 (**-4.2 [-7.9, -1.1]**) |  | 53.3 |  |  | information (2x2) |
 | control | BM25 (chunk text) | v1 | 75.4 (**-3.1 [-5.7, -0.5]**) | 22.7 (**-4.6 [-6.5, -2.6]**) | 20.1 (-1.1 [-2.1, +0.0]) |  | 3.3 |  | 0 | control |
 | control | S1 scoring, frozen records (own dev weights) | v1 | 80.0 (+1.6 [-0.6, +3.7]) | 27.3 (-0.1 [-1.6, +1.3]) | 21.7 (+0.4 [-0.9, +1.8]) |  | 3.3 |  |  | control |
 | control | Summary-only (text + level-1 summary, summary_only_idftext) | v1 | 81.0 (+2.6 [-0.3, +5.4]) | 26.1 (-1.3 [-3.1, +0.6]) | 19.7 (**-1.5 [-2.5, -0.6]**) |  | 3.3 |  |  | control |
+| control | BM25 + RM3 (text, 8 terms) | v1 | 75.0 (**-3.4 [-6.4, -0.7]**) | 24.6 (**-2.8 [-4.4, -0.9]**) | 20.6 (-0.7 [-1.9, +0.6]) |  | 3.3 |  | 0 | control |
+| control | S1 + RM3 (8 terms) | v1 | 82.6 (**+4.2 [+1.3, +6.6]**) | 29.6 (**+2.3 [+0.4, +4.0]**) | 21.2 (+0.0 [-1.6, +1.6]) |  | 24.4 |  | 0 | control |
 | control | Contextual Retrieval, standard (context + chunk, one field) | v1 | 81.6 (**+3.2 [+1.0, +5.3]**) | 27.5 (+0.1 [-2.1, +2.3]) | 22.3 (+1.1 [-0.7, +3.4]) |  | not built |  | 1 per chunk (whole document in the prompt) | control |
 | control | Contextual Retrieval, context as a field (cr_field) | v1 | 82.1 (**+3.7 [+1.6, +5.8]**) | 27.6 (+0.2 [-1.9, +2.4]) | 22.5 (+1.3 [-0.4, +3.5]) |  | not built |  |  | control |
 | control | Reciprocal rank fusion of v1's three channels | v1 | 79.5 (+1.1 [-1.4, +3.5]) | 28.2 (+0.9 [-0.8, +2.5]) | 19.7 (-1.5 [-3.9, +0.7]) |  | 3.3 |  |  | control |
@@ -34,6 +38,8 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 - **S0, p1b ledger.** The candidate-first ledger was built on the 10 probe books only (no real-data state exists); on the probe it gives live HR@10 6% against 3% frozen in cells 1-3 under the v1 fusion.
 - **S1, Per-word field scoring.** Scoring each chunk as one BM25F document (text, record names, best record description, level-1 summary; idf from the text) lifts the probe from 5.6% to 24.4% (frozen 3.3%) and MuSiQue-32K by +3.5, but ties Contextual Retrieval on real data, live minus frozen stays about 0, and it misses the dev keep rule by 0.17 points on NovelHopQA, so it is dropped by the rule.
 - **S1 (variant), Field scoring, plan's first design (all descriptions in one field, idf over all fields).** The plan's first design (all descriptions in one field, idf over every field) fails because saved v1 records hold up to 298 descriptions: NovelHopQA -5.0.
+- **S2, + one hop through the memory (on S1).** Adding up to 8 names reached through records named in the query (weight 0.25) lifts the probe from 24.4% to 42.2% (frozen hop 3.3%) and recovers 26 of the 39 wrong-direction joins, but is neutral on real data (+0.0 / +0.3 / -0.7) and loses to S1 + RM3 there.
+- **S2 (2x2), + one hop on v1 fusion (names at weight 1).** On v1 fusion the same hop helps the probe even more (53%) but costs 4 to 5 points on QASPER-64K and NovelHopQA, because v1 can only add the names at full weight.
 
 ## Notes
 

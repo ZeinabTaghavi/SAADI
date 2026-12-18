@@ -281,7 +281,8 @@
    "live_minus_frozen": "M +0.0 / Q +0.0 / N +0.0",
    "calls": "same as v1"
   },
-  "decision": "not kept (dev: NovelHopQA -2.00)"
+  "decision": "not kept (dev: NovelHopQA -2.00)",
+  "sentence": ""
  },
  {
   "id": "S1b_link",
@@ -366,7 +367,8 @@
    "live_minus_frozen": "M -0.6 / Q +0.0 / N +0.0",
    "calls": "same as v1"
   },
-  "decision": "not kept (dev: NovelHopQA -0.67)"
+  "decision": "not kept (dev: NovelHopQA -0.67)",
+  "sentence": ""
  },
  {
   "id": "S1b_qadapt",
@@ -451,7 +453,8 @@
    "live_minus_frozen": "M +2.1 / Q +1.0 / N -0.2",
    "calls": "same as v1"
   },
-  "decision": "not kept (dev: NovelHopQA -0.67)"
+  "decision": "not kept (dev: NovelHopQA -0.67)",
+  "sentence": ""
  },
  {
   "id": "S1b_entity",
@@ -536,7 +539,8 @@
    "live_minus_frozen": "M +0.0 / Q +0.3 / N +1.1",
    "calls": "same as v1"
   },
-  "decision": "not kept (dev: NovelHopQA -6.65)"
+  "decision": "not kept (dev: NovelHopQA -6.65)",
+  "sentence": ""
  },
  {
   "id": "S1b_wide",
@@ -621,7 +625,163 @@
    "live_minus_frozen": "M -0.3 / Q -0.1 / N -0.2",
    "calls": "same as v1"
   },
-  "decision": "not kept (dev: NovelHopQA -0.67)"
+  "decision": "not kept (dev: NovelHopQA -0.67)",
+  "sentence": ""
+ },
+ {
+  "id": "S2",
+  "order": 40,
+  "step": "S2",
+  "change": "+ one hop through the memory (on S1)",
+  "kind": "step",
+  "vs": "S1 (base)",
+  "cells": {
+   "musique_32k": {
+    "value": 81.96457326892109,
+    "diff": {
+     "diff": 0.0,
+     "lo": -1.615508885298869,
+     "hi": 1.6103059581320451,
+     "n_queries": 621,
+     "n_docs": 31,
+     "p_two_sided": 1.0,
+     "a": 81.96457326892109,
+     "b": 81.96457326892109,
+     "mcnemar": {
+      "n10": 15,
+      "n01": 15,
+      "p": 1.0
+     }
+    }
+   },
+   "qasper_64k": {
+    "value": 28.218884120171673,
+    "diff": {
+     "diff": 0.3218884120171674,
+     "lo": -0.620523971559385,
+     "hi": 1.289619868834998,
+     "n_queries": 932,
+     "n_docs": 16,
+     "p_two_sided": 0.5786,
+     "a": 28.218884120171673,
+     "b": 27.896995708154503,
+     "mcnemar": {
+      "n10": 27,
+      "n01": 24,
+      "p": 0.7797679305530743
+     }
+    }
+   },
+   "novelhopqa": {
+    "value": 20.568927789934357,
+    "diff": {
+     "diff": -0.6564551422319475,
+     "lo": -1.951219512195122,
+     "hi": 0.5618771027740737,
+     "n_queries": 457,
+     "n_docs": 9,
+     "p_two_sided": 0.3908,
+     "a": 20.568927789934357,
+     "b": 21.2253829321663,
+     "mcnemar": {
+      "n10": 5,
+      "n01": 8,
+      "p": 0.5810546875
+     }
+    }
+   },
+   "probe": {
+    "value": 42.22222222222222,
+    "diff": {
+     "diff": 17.77777777777778,
+     "lo": 10.0,
+     "hi": 25.555555555555557,
+     "n_queries": 90,
+     "n_docs": 90,
+     "p_two_sided": 0.0,
+     "a": 42.22222222222222,
+     "b": 24.444444444444443,
+     "mcnemar": {
+      "n10": 16,
+      "n01": 0,
+      "p": 3.0517578125e-05
+     }
+    }
+   },
+   "live_minus_frozen": "M -0.3 [-1.5, +0.8] / Q +1.0 [-0.1, +2.0] / N -1.1 [-2.2, +0.0] / probe +38.9",
+   "calls": "same as v1 (query time only)"
+  },
+  "decision": "keep by the plan's rule (dev: beats BM25 + RM3 on MuSiQue-32K); costs about 1 point against S1 on real dev data",
+  "sentence": "Adding up to 8 names reached through records named in the query (weight 0.25) lifts the probe from 24.4% to 42.2% (frozen hop 3.3%) and recovers 26 of the 39 wrong-direction joins, but is neutral on real data (+0.0 / +0.3 / -0.7) and loses to S1 + RM3 there."
+ },
+ {
+  "id": "S2_v1",
+  "order": 41,
+  "step": "S2 (2x2)",
+  "change": "+ one hop on v1 fusion (names at weight 1)",
+  "kind": "variant",
+  "vs": "v1",
+  "cells": {
+   "musique_32k": {
+    "value": 77.45571658615137,
+    "diff": {
+     "diff": -0.966183574879227,
+     "lo": -3.3816425120772946,
+     "hi": 1.2924593900800427,
+     "n_queries": 621,
+     "n_docs": 31,
+     "p_two_sided": 0.464,
+     "a": 77.45571658615137,
+     "b": 78.4219001610306,
+     "mcnemar": {
+      "n10": 35,
+      "n01": 41,
+      "p": 0.5665734423986847
+     }
+    }
+   },
+   "qasper_64k": {
+    "value": 21.99570815450644,
+    "diff": {
+     "diff": -5.364806866952789,
+     "lo": -7.674170303354245,
+     "hi": -2.9863971018239814,
+     "n_queries": 932,
+     "n_docs": 16,
+     "p_two_sided": 0.0,
+     "a": 21.99570815450644,
+     "b": 27.360515021459225,
+     "mcnemar": {
+      "n10": 34,
+      "n01": 84,
+      "p": 4.7244705700173904e-06
+     }
+    }
+   },
+   "novelhopqa": {
+    "value": 17.067833698030636,
+    "diff": {
+     "diff": -4.157549234135668,
+     "lo": -7.895388223032828,
+     "hi": -1.0839084092784785,
+     "n_queries": 457,
+     "n_docs": 9,
+     "p_two_sided": 0.0078,
+     "a": 17.067833698030636,
+     "b": 21.2253829321663,
+     "mcnemar": {
+      "n10": 9,
+      "n01": 28,
+      "p": 0.0025632079923525453
+     }
+    }
+   },
+   "probe": {
+    "value": 53.333333333333336
+   }
+  },
+  "decision": "information (2x2)",
+  "sentence": "On v1 fusion the same hop helps the probe even more (53%) but costs 4 to 5 points on QASPER-64K and NovelHopQA, because v1 can only add the names at full weight."
  },
  {
   "id": "C_bm25",
@@ -825,6 +985,144 @@
    "probe": {
     "value": 3.3333333333333335
    }
+  },
+  "decision": "control"
+ },
+ {
+  "id": "C_rm3",
+  "order": 920,
+  "step": "control",
+  "change": "BM25 + RM3 (text, 8 terms)",
+  "kind": "control",
+  "vs": "v1",
+  "cells": {
+   "musique_32k": {
+    "value": 75.0402576489533,
+    "diff": {
+     "diff": -3.3816425120772946,
+     "lo": -6.359300476947536,
+     "hi": -0.6503801076971812,
+     "n_queries": 621,
+     "n_docs": 31,
+     "p_two_sided": 0.0168,
+     "a": 75.0402576489533,
+     "b": 78.4219001610306,
+     "mcnemar": {
+      "n10": 23,
+      "n01": 44,
+      "p": 0.013933875024287792
+     }
+    }
+   },
+   "qasper_64k": {
+    "value": 24.570815450643778,
+    "diff": {
+     "diff": -2.7896995708154506,
+     "lo": -4.357310967200336,
+     "hi": -0.9164416642420724,
+     "n_queries": 932,
+     "n_docs": 16,
+     "p_two_sided": 0.006,
+     "a": 24.570815450643778,
+     "b": 27.360515021459225,
+     "mcnemar": {
+      "n10": 25,
+      "n01": 51,
+      "p": 0.0038362357516146246
+     }
+    }
+   },
+   "novelhopqa": {
+    "value": 20.568927789934357,
+    "diff": {
+     "diff": -0.6564551422319475,
+     "lo": -1.859559082117109,
+     "hi": 0.573724289614163,
+     "n_queries": 457,
+     "n_docs": 9,
+     "p_two_sided": 0.3838,
+     "a": 20.568927789934357,
+     "b": 21.2253829321663,
+     "mcnemar": {
+      "n10": 4,
+      "n01": 7,
+      "p": 0.548828125
+     }
+    }
+   },
+   "probe": {
+    "value": 3.3333333333333335
+   },
+   "calls": "0"
+  },
+  "decision": "control"
+ },
+ {
+  "id": "C_rm3_s1",
+  "order": 921,
+  "step": "control",
+  "change": "S1 + RM3 (8 terms)",
+  "kind": "control",
+  "vs": "v1",
+  "cells": {
+   "musique_32k": {
+    "value": 82.6086956521739,
+    "diff": {
+     "diff": 4.186795491143317,
+     "lo": 1.2944983818770226,
+     "hi": 6.634304207119741,
+     "n_queries": 621,
+     "n_docs": 31,
+     "p_two_sided": 0.006,
+     "a": 82.6086956521739,
+     "b": 78.4219001610306,
+     "mcnemar": {
+      "n10": 43,
+      "n01": 17,
+      "p": 0.0010657657791434353
+     }
+    }
+   },
+   "qasper_64k": {
+    "value": 29.613733905579398,
+    "diff": {
+     "diff": 2.2532188841201717,
+     "lo": 0.4052275954717074,
+     "hi": 4.008221993833504,
+     "n_queries": 932,
+     "n_docs": 16,
+     "p_two_sided": 0.0222,
+     "a": 29.613733905579398,
+     "b": 27.360515021459225,
+     "mcnemar": {
+      "n10": 50,
+      "n01": 29,
+      "p": 0.023819792858001267
+     }
+    }
+   },
+   "novelhopqa": {
+    "value": 21.2253829321663,
+    "diff": {
+     "diff": 0.0,
+     "lo": -1.6431924882629108,
+     "hi": 1.5945330296127562,
+     "n_queries": 457,
+     "n_docs": 9,
+     "p_two_sided": 1.0,
+     "a": 21.2253829321663,
+     "b": 21.2253829321663,
+     "mcnemar": {
+      "n10": 10,
+      "n01": 10,
+      "p": 1.0
+     }
+    }
+   },
+   "probe": {
+    "value": 24.444444444444443
+   },
+   "calls": "0"
   },
   "decision": "control"
  },
