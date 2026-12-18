@@ -28,3 +28,4 @@ for s in "${STATES[@]}"; do
   "${PYTHON}" -m v2.manifest "${V2_CACHE}/states/${s}" "bash experiments/v2_steps/S0/run_all.sh (extract --state ${s})"
 done
 "${PYTHON}" -m v2.manifest "${V2_CACHE}/runs/S0" "bash experiments/v2_steps/S0/run_all.sh (v1, engine)"
+"${PYTHON}" -m v2.report_md
