@@ -282,7 +282,7 @@
    "calls": "same as v1"
   },
   "decision": "not kept (dev: NovelHopQA -2.00)",
-  "sentence": ""
+  "sentence": "Letting record fields score only query words the chunk text does not match costs 2 points on NovelHopQA dev and does not help on test (MuSiQue-32K -0.2, QASPER-64K -0.5 vs S1)."
  },
  {
   "id": "S1b_link",
@@ -368,7 +368,7 @@
    "calls": "same as v1"
   },
   "decision": "not kept (dev: NovelHopQA -0.67)",
-  "sentence": ""
+  "sentence": "Scaling the record fields of chunks that do not name the record (\u03b3 0.5) leaves every test number equal to S1; the NovelHopQA dev gap stays at the same 3 queries."
  },
  {
   "id": "S1b_qadapt",
@@ -454,7 +454,7 @@
    "calls": "same as v1"
   },
   "decision": "not kept (dev: NovelHopQA -0.67)",
-  "sentence": ""
+  "sentence": "Giving the memory more weight when the query names a ledger record moves test by at most +0.2 over S1 and does not close the dev gap."
  },
  {
   "id": "S1b_entity",
@@ -540,7 +540,7 @@
    "calls": "same as v1"
   },
   "decision": "not kept (dev: NovelHopQA -6.65)",
-  "sentence": ""
+  "sentence": "Ranking chunks of the best-matching record first hurts multi-chunk questions (NovelHopQA test -3.5 vs v1) and was dropped on dev."
  },
  {
   "id": "S1b_wide",
@@ -626,7 +626,7 @@
    "calls": "same as v1"
   },
   "decision": "not kept (dev: NovelHopQA -0.67)",
-  "sentence": ""
+  "sentence": "A wider weight grid selects S1's own weights again, so S1's edge-of-grid optimum is not an artefact of the grid."
  },
  {
   "id": "S1b_learned",

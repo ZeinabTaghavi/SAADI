@@ -43,7 +43,9 @@ def settings() -> dict:
     want2 = (RESULTS / "S2" / "primary_S2.json.sha256").read_text().split()[0]
     assert runs.sha256_file(RESULTS / "S2" / "primary_S2.json") == want2, "primary_S2.json changed"
     m = p1["s1_method"]
-    return {"w1": p1["settings"][m], "spec": p1["variants"][m], "hop_lam": p2["settings"]["s2_s1_hop_live"]["lam"],
+    p2b = json.loads((RESULTS / "S2" / "primary_S2b.json").read_text())
+    assert runs.sha256_file(RESULTS / "S2" / "primary_S2b.json") == (RESULTS / "S2" / "primary_S2b.json.sha256").read_text().split()[0], "primary_S2b.json changed"
+    return {"w1": p1["settings"][m], "spec": p1["variants"][m], "hop_lam": p2["settings"]["s2_s1_hop_live"]["lam"], "s2b": p2b["setting"],
             "rm3": p2["settings"]["rm3_text"], "rm3_s1": p2["settings"]["rm3_s1"]}
 
 
@@ -70,6 +72,7 @@ def gold_map(src_doc: dict, dst_doc: dict) -> dict[str, str]:
 def _job(args):
     st, doc_id, items = args
     from s2 import rm3_terms
+    from s2b import KINDS
 
     S = settings()
     doc = state.read_state(registry.state_dir(st) / f"{doc_id}.json.gz")
@@ -119,6 +122,16 @@ def _job(args):
                 av = np.array([avail.get(t, -10**9) for t in comp.terms])
                 mask = (av[None, :] <= steps[:, None]).astype(float)
             R["s2_frozen"] = comp.chunk_scores(w1, term_mask=mask), idx_frz
+            b = S["s2b"]
+            eb = expansions(g, qtext, max_names=b["n"], max_reach=b["R"] or None, kinds=KINDS[b["kinds"]])
+            qb, availb = expanded_terms(qtext, eb, b["lam"])
+            R["s2b_live"] = idx_live.components(qb, fields, idf_fields).chunk_scores(w1), idx_live
+            comp = idx_frz.components(qb, fields, idf_fields)
+            mask = None
+            if availb:
+                av = np.array([availb.get(t, -10**9) for t in comp.terms])
+                mask = (av[None, :] <= steps[:, None]).astype(float)
+            R["s2b_frozen"] = comp.chunk_scores(w1, term_mask=mask), idx_frz
             for m, (s, idx) in R.items():
                 out[m][qid] = [idx.chunk_ids[i] for i in rank(s, DEPTH)]
             v = v1_query(*v1doc, qtext)
@@ -175,7 +188,8 @@ def cmd_run() -> int:
 # ---------- report ----------
 
 LABEL = {"bm25": "BM25", "rm3_text": "BM25 + RM3", "cr": "Contextual Retrieval", "v1_live": "v1 fusion", "v1_frozen": "v1, frozen records",
-         "s1_live": "S1", "s1_frozen": "S1, frozen records", "s1_rm3": "S1 + RM3", "s2_live": "S1 + hop (S2)", "s2_frozen": "S1 + hop, frozen records"}
+         "s1_live": "S1", "s1_frozen": "S1, frozen records", "s1_rm3": "S1 + RM3", "s2_live": "S1 + hop (S2)", "s2_frozen": "S1 + hop, frozen records",
+         "s2b_live": "S1 + gated hop (S2b)", "s2b_frozen": "S1 + gated hop, frozen records"}
 
 
 def _hits(st, m, its, side):
@@ -231,7 +245,7 @@ def cmd_report() -> int:
                 cells.append(f"{d['orig']:.1f} → {d['swap']:.1f} ({evalx.fmt_diff(d['drop'])})")
             md.append(f"| {LABEL[m]} | " + " | ".join(cells) + " |")
         md += ["", "Paired comparisons (all items):", ""]
-        for a, b, kind in (("s1_live", "s1_frozen", "swapped"), ("s2_live", "s2_frozen", "swapped"), ("v1_live", "v1_frozen", "swapped"), ("s2_live", "s1_live", "swapped"),
+        for a, b, kind in (("s1_live", "s1_frozen", "swapped"), ("s2_live", "s2_frozen", "swapped"), ("s2b_live", "s2b_frozen", "swapped"), ("s2b_live", "bm25", "drop"), ("v1_live", "v1_frozen", "swapped"), ("s2_live", "s1_live", "swapped"),
                            ("s2_live", "rm3_text", "swapped"), ("s2_live", "s1_rm3", "swapped"), ("s2_live", "bm25", "drop"), ("s2_live", "rm3_text", "drop"), ("s2_live", "s2_frozen", "drop"), ("s1_live", "s1_frozen", "drop")):
             if not (runs.exists(STEP, st, a) and runs.exists(STEP, st, b)):
                 continue
