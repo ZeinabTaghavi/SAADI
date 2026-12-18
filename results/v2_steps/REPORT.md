@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 18 Dec 2026, 23:18 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 19 Dec 2026, 00:18 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -15,6 +15,8 @@ Contents: [Progress log](#progress-log) · [Results table](#results-table) · [S
 | 18 Dec 2026, 23:05 | Decision | Taken | Zeinab: S2 on S1 scoring; S1 stays "dropped by the dev rule (-0.67 vs -0.5, 3 queries)". Because both bases are cheap, S2 runs on both v1 fusion and S1 (2x2). Working mode from now on: decide routine choices, log them here, stop only for rebuilds, a second look at test, deletions and S4. | NovelHopQA dev flips between v1 and S1, then S1b fixes on dev, then S2. |
 | 18 Dec 2026, 23:10 | S1b | Done | NovelHopQA gap = churn at the cutoff (9 lost at v1 ranks 7-10, 6 gained, 6 books; no shared trait); 342 of 451 dev queries missed by both (4.9 gold chunks each, strict rule). 5 query-time variants on dev (complementary credit, link strength, query-adaptive weight, entity-first, wide grid): none passes the keep rule; NovelHopQA stays -0.67 (same 3 queries); test changes within ±0.8 except entity-first (N -3.5). Decision: no S1b; S1 stays base for S2. | S2: one hop at query time, on v1 and on S1 (2x2), with the BM25 + RM3 control. |
 | 18 Dec 2026, 23:25 | S2 | Done | One hop at query time, 2x2. Probe (p1b): S1 + hop 42.2% vs S1 24.4% vs frozen hop 3.3%; 26 of 39 wrong-direction joins recovered (plan: 15-25); cell 4 frozen 40% (reveal before, as designed), cell 5 0. Real data: hop neutral on S1 (+0.0/+0.3/-0.7), harmful on v1 (Q -5.4, N -4.2); S1 + RM3 beats S1 + hop on QASPER (+1.4). Keep by the plan's rule (vs RM3 on text, +8.6 dev); decision: S4 primary = S1 + hop. | S3 alias table (LLM on GPUs 0-3), then S4. |
+| 19 Dec 2026, 00:20 | S1b (learned fusion) | Done | Logistic regression over per-field scores, 5-fold dev CV grouped by document: out-of-fold dev mean 55.4 vs S1 56.4 (QASPER -3); nearly all weight on the S1 score. Dropped by the keep rule; test row reported (Q -1.6 vs S1). Decision: grids stay; a pointwise loss does not fit the strict group rule. | S3 alias mining (running on GPUs 0-3). |
+| 19 Dec 2026, 00:20 | S3 (decisions) | Running | Alias model: Qwen3.5-27B (not the indexing model; downloaded to the cache, 52 GB), 40k-token windows, thinking on, seed 42; flashinfer sampler off (no CUDA toolkit on the server). Pairs need a link quote containing both forms; ambiguous forms removed. p1b rows use gold mapped to the probe build by 8-word shingles. | Verify quotes, build swapped queries, score. |
 
 ## Results table
 
@@ -39,6 +41,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | S1b (variant) | S1 + query-adaptive memory weight | v1 | 82.1 (**+3.7 [+1.0, +6.0]**) | 28.1 (+0.8 [-0.8, +2.3]) | 21.2 (+0.0 [-1.7, +2.0]) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M +2.1 / Q +1.0 / N -0.2 | same as v1 | not kept (dev: NovelHopQA -0.67) |
 | S1b (variant) | S1 + entity-first ranking | v1 | 80.5 (+2.1 [-0.3, +4.6]) | 27.1 (-0.2 [-1.8, +1.4]) | 17.7 (**-3.5 [-6.5, -0.7]**) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M +0.0 / Q +0.3 / N +1.1 | same as v1 | not kept (dev: NovelHopQA -6.65) |
 | S1b (variant) | S1 + S1 on a wider weight grid | v1 | 82.0 (**+3.5 [+0.8, +5.9]**) | 27.9 (+0.5 [-1.1, +2.2]) | 21.2 (+0.0 [-1.7, +2.0]) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M -0.3 / Q -0.1 / N -0.2 | same as v1 | not kept (dev: NovelHopQA -0.67) |
+| S1b (variant) | S1 fields + learned fusion (logistic regression, dev CV grouped by document) | v1 | 81.3 (**+2.9 [+0.2, +5.2]**) | 26.3 (-1.1 [-2.4, +0.2]) | 21.7 (+0.4 [-1.4, +2.3]) |  | 25.6 (**+20.0 [+11.1, +28.9]**) | M -0.2 / Q +0.4 / N +0.0 | same as v1 | not kept (dev out-of-fold: N -1.77, LooGLE -0.80) |
 | S2 | + one hop through the memory (on S1) | S1 (base) | 82.0 (+0.0 [-1.6, +1.6]) | 28.2 (+0.3 [-0.6, +1.3]) | 20.6 (-0.7 [-2.0, +0.6]) |  | 42.2 (**+17.8 [+10.0, +25.6]**) | M -0.3 [-1.5, +0.8] / Q +1.0 [-0.1, +2.0] / N -1.1 [-2.2, +0.0] / probe +38.9 | same as v1 (query time only) | keep by the plan's rule (dev: beats BM25 + RM3 on MuSiQue-32K); costs about 1 point against S1 on real dev data |
 | S2 (2x2) | + one hop on v1 fusion (names at weight 1) | v1 | 77.5 (-1.0 [-3.4, +1.3]) | 22.0 (**-5.4 [-7.7, -3.0]**) | 17.1 (**-4.2 [-7.9, -1.1]**) |  | 53.3 |  |  | information (2x2) |
 | control | BM25 (chunk text) | v1 | 75.4 (**-3.1 [-5.7, -0.5]**) | 22.7 (**-4.6 [-6.5, -2.6]**) | 20.1 (-1.1 [-2.1, +0.0]) |  | 3.3 |  | 0 | control |
@@ -56,6 +59,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 - **S0, p1b ledger.** The candidate-first ledger was built on the 10 probe books only (no real-data state exists); on the probe it gives live HR@10 6% against 3% frozen in cells 1-3 under the v1 fusion.
 - **S1, Per-word field scoring.** Scoring each chunk as one BM25F document (text, record names, best record description, level-1 summary; idf from the text) lifts the probe from 5.6% to 24.4% (frozen 3.3%) and MuSiQue-32K by +3.5, but ties Contextual Retrieval on real data, live minus frozen stays about 0, and it misses the dev keep rule by 0.17 points on NovelHopQA, so it is dropped by the rule.
 - **S1 (variant), Field scoring, plan's first design (all descriptions in one field, idf over all fields).** The plan's first design (all descriptions in one field, idf over every field) fails because saved v1 records hold up to 298 descriptions: NovelHopQA -5.0.
+- **S1b (variant), S1 fields + learned fusion (logistic regression, dev CV grouped by document).** A logistic model over the per-field scores, fit on dev with folds grouped by document, puts nearly all weight on the S1 score and does worse than S1's grid on dev (mean 55.4 vs 56.4) and on QASPER-64K test (-1.6).
 - **S2, + one hop through the memory (on S1).** Adding up to 8 names reached through records named in the query (weight 0.25) lifts the probe from 24.4% to 42.2% (frozen hop 3.3%) and recovers 26 of the 39 wrong-direction joins, but is neutral on real data (+0.0 / +0.3 / -0.7) and loses to S1 + RM3 there.
 - **S2 (2x2), + one hop on v1 fusion (names at weight 1).** On v1 fusion the same hop helps the probe even more (53%) but costs 4 to 5 points on QASPER-64K and NovelHopQA, because v1 can only add the names at full weight.
 
@@ -155,8 +159,11 @@ Source: [S1b_REPORT.md](S1b_REPORT.md)
 | + query-adaptive weight (1 / 0.5) | 82.1 (**+3.7**; +0.2) | 28.1 (+0.8; +0.2) | 21.2 (+0.0; +0.0) | 96.8 (-0.6; -0.1) | 24.4 / 3.3 |
 | + entity-first (R 1) | 80.5 (+2.1; -1.4) | 27.1 (-0.2; -0.8) | 17.7 (**-3.5**; -3.5) | 96.3 (**-1.0**; -0.5) | 24.4 / 18.9 |
 | S1, wider grid | same setting as S1 | | | | |
+| learned fusion (added later, own hashed file) | 81.3 (**+2.9**; -0.6) | 26.3 (-1.1; **-1.6**) | 21.7 (+0.4; +0.4) | 96.4 (-0.9; -0.4) | 25.6 / 3.3 |
 
 Live minus frozen stays within ±1 point on every variant and dataset except the query-adaptive weight on MuSiQue-32K against frozen with its own dev weights (+2.1); at the same weights it is -0.5. Complementary credit gives exactly +0.0 on all three datasets: its rankings do differ between live and frozen (377 of 621 MuSiQue-32K top 10s), but the hit flips cancel. Entity-first frozen reaches 18.9% on the probe: a record found by the query's name pulls in the gold chunk even with the frozen record, because the probe query names the record that holds form 2.
+
+   **Learned fusion** (problem: S1's best weights sat on the grid edge; idea: fit the field weights with a logistic regression over per-field scores, one model pooled over the four datasets, C chosen by 5-fold cross-validation grouped by document; test: out-of-fold dev HR@10 under the keep rule). Out-of-fold dev: 82.8 / 23.9 / 21.1 / 93.9 (S1: 82.1 / 26.9 / 22.2 / 94.6); the model puts almost all weight on the S1 score (1.19) and a small negative weight on the summary (-0.20). Settings hashed in `results/v2_steps/S1b/primary_learned.json` (commit 5e71ebb) before the test run. A pointwise loss does not fit the strict hit rule (all chunks of a group in the top 10).
 
 5. **Reading.** The NovelHopQA dev gap of S1 is three queries of cutoff churn, and no query-time change moves it; it is inside the noise of a 451-query dev set over 7 books. The variants change the real-data numbers by at most ±0.8 except entity-first, which hurts multi-chunk questions as expected. None changes the probe result, which is carried by the field scoring itself. The query-adaptive weight is the only variant with a positive sign everywhere on test, but too small to matter, and it was not selected by the dev rule.
 
@@ -164,7 +171,7 @@ Live minus frozen stays within ±1 point on every variant and dataset except the
 
 7. **Cost.** No LLM call, no GPU. Dev grid: 810 settings x 4 datasets in about 2 minutes; test application about 75 s on 60 cores.
 
-8. **Files and command.** `bash experiments/v2_steps/S1b/run_all.sh`. Code: `experiments/v2_steps/S1b/scripts/` (`flips.py`, `s1b.py`, `s1b_report.py`); engine switches `comp` and `rec_scale` in `common/v2/scorer.py`. Results: `results/v2_steps/S1b/`. Cache: `/mnt/cache/taghavi/saadi_v2/runs/S1b/`.
+8. **Files and command.** `bash experiments/v2_steps/S1b/run_all.sh`. Code: `experiments/v2_steps/S1b/scripts/` (`flips.py`, `s1b.py`, `s1b_report.py`, `learned.py`); engine switches `comp` and `rec_scale` in `common/v2/scorer.py`. Results: `results/v2_steps/S1b/`. Cache: `/mnt/cache/taghavi/saadi_v2/runs/S1b/`.
 
 ### S2 report: one hop through the memory at query time
 
@@ -199,4 +206,16 @@ S1 + hop minus BM25 + RM3 on test: MuSiQue-32K **+6.9** [+3.4, +10.7], QASPER-64
 7. **Cost.** No LLM call, no GPU, no rebuild. Dev grid about 90 s, test application about 90 s on 60 cores.
 
 8. **Files and command.** `bash experiments/v2_steps/S2/run_all.sh`. Code: `experiments/v2_steps/common/v2/hop.py` (pivots, added names, availability steps), `experiments/v2_steps/S2/scripts/s2.py`, `s2_report.py`; engine switch `term_mask` in `scorer.py`. Results: `results/v2_steps/S2/` (primary_S2.json, numbers). Cache: `/mnt/cache/taghavi/saadi_v2/runs/S2/` (rankings and the added names of every query).
+
+### S3 report: alias-swap queries, a real-text test of the memory
+
+Source: [S3_REPORT.md](S3_REPORT.md)
+
+1. **What changed.** No change to any method: S3 builds a new test. An LLM that is not the indexing model (Qwen3.5-27B; indexing used Qwen3-30B-A3B-Instruct-2507) lists, per window of about 40k tokens of each of the 10 probe books (original text), characters with two name forms that share no word, with one quote per form and one quote that states the link. Code checks every quote in the book and keeps a pair only if both forms are in their quotes and both are in the link quote. Real NovelHopQA questions on these books that contain one form get the other form instead (code only); an item is kept only if the new form is absent from every gold chunk. Each method is scored on the original and the swapped question with the same gold chunks.
+
+2. **Expected movement (written before the run).** The swap removes the name the question was written with and puts in a form that no gold chunk contains. BM25 and BM25 + RM3 lose most: a drop of 3 to 8 HR@10 points (NovelHopQA's base rate is only about 20%, so drops are bounded). Contextual Retrieval loses about as much as BM25 unless its contexts name the character by both forms. v1 loses slightly less than BM25 (its memory channel matches the alias, but at weight 0.5 and z-scored). S1 loses 2 to 4 points less than BM25, because the alias sits in the name field of every chunk linked to the character's record. S1 + hop (S2) loses least: the hop puts the original name back at weight 0.25. Live minus frozen on the swapped questions: near 0 when the link was stated before the gold chunk, positive (+1 to +3) when it was stated after, if the memory learned it there; the "after" group may be small. Limit to state: the books are famous, so the indexing model may know the aliases from pre-training, and the frozen view then already has them.
+
+   **Decisions taken before the run.** Alias pairs need a link quote that contains both forms (verifiable by code); pairs whose form names two characters in one book are removed. Both swap directions are used. Matches in the question use the full form or the form without its title. The p1b ledger exists only on the probe build (the same books with the persona sentences inserted): its rows use gold chunks mapped by shared 8-word shingles, and are compared with run 0 on the same build. Intervals resample the 9 books, so they will be wide.
+
+<!-- sections 3-8 are filled after the run -->
 

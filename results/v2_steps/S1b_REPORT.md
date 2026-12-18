@@ -18,8 +18,11 @@
 | + query-adaptive weight (1 / 0.5) | 82.1 (**+3.7**; +0.2) | 28.1 (+0.8; +0.2) | 21.2 (+0.0; +0.0) | 96.8 (-0.6; -0.1) | 24.4 / 3.3 |
 | + entity-first (R 1) | 80.5 (+2.1; -1.4) | 27.1 (-0.2; -0.8) | 17.7 (**-3.5**; -3.5) | 96.3 (**-1.0**; -0.5) | 24.4 / 18.9 |
 | S1, wider grid | same setting as S1 | | | | |
+| learned fusion (added later, own hashed file) | 81.3 (**+2.9**; -0.6) | 26.3 (-1.1; **-1.6**) | 21.7 (+0.4; +0.4) | 96.4 (-0.9; -0.4) | 25.6 / 3.3 |
 
 Live minus frozen stays within ±1 point on every variant and dataset except the query-adaptive weight on MuSiQue-32K against frozen with its own dev weights (+2.1); at the same weights it is -0.5. Complementary credit gives exactly +0.0 on all three datasets: its rankings do differ between live and frozen (377 of 621 MuSiQue-32K top 10s), but the hit flips cancel. Entity-first frozen reaches 18.9% on the probe: a record found by the query's name pulls in the gold chunk even with the frozen record, because the probe query names the record that holds form 2.
+
+   **Learned fusion** (problem: S1's best weights sat on the grid edge; idea: fit the field weights with a logistic regression over per-field scores, one model pooled over the four datasets, C chosen by 5-fold cross-validation grouped by document; test: out-of-fold dev HR@10 under the keep rule). Out-of-fold dev: 82.8 / 23.9 / 21.1 / 93.9 (S1: 82.1 / 26.9 / 22.2 / 94.6); the model puts almost all weight on the S1 score (1.19) and a small negative weight on the summary (-0.20). Settings hashed in `results/v2_steps/S1b/primary_learned.json` (commit 5e71ebb) before the test run. A pointwise loss does not fit the strict hit rule (all chunks of a group in the top 10).
 
 5. **Reading.** The NovelHopQA dev gap of S1 is three queries of cutoff churn, and no query-time change moves it; it is inside the noise of a 451-query dev set over 7 books. The variants change the real-data numbers by at most ±0.8 except entity-first, which hurts multi-chunk questions as expected. None changes the probe result, which is carried by the field scoring itself. The query-adaptive weight is the only variant with a positive sign everywhere on test, but too small to matter, and it was not selected by the dev rule.
 
@@ -27,4 +30,4 @@ Live minus frozen stays within ±1 point on every variant and dataset except the
 
 7. **Cost.** No LLM call, no GPU. Dev grid: 810 settings x 4 datasets in about 2 minutes; test application about 75 s on 60 cores.
 
-8. **Files and command.** `bash experiments/v2_steps/S1b/run_all.sh`. Code: `experiments/v2_steps/S1b/scripts/` (`flips.py`, `s1b.py`, `s1b_report.py`); engine switches `comp` and `rec_scale` in `common/v2/scorer.py`. Results: `results/v2_steps/S1b/`. Cache: `/mnt/cache/taghavi/saadi_v2/runs/S1b/`.
+8. **Files and command.** `bash experiments/v2_steps/S1b/run_all.sh`. Code: `experiments/v2_steps/S1b/scripts/` (`flips.py`, `s1b.py`, `s1b_report.py`, `learned.py`); engine switches `comp` and `rec_scale` in `common/v2/scorer.py`. Results: `results/v2_steps/S1b/`. Cache: `/mnt/cache/taghavi/saadi_v2/runs/S1b/`.

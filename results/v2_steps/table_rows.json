@@ -629,6 +629,92 @@
   "sentence": ""
  },
  {
+  "id": "S1b_learned",
+  "order": 37,
+  "step": "S1b (variant)",
+  "change": "S1 fields + learned fusion (logistic regression, dev CV grouped by document)",
+  "kind": "variant",
+  "vs": "v1",
+  "cells": {
+   "musique_32k": {
+    "value": 81.32045088566827,
+    "diff": {
+     "diff": 2.898550724637681,
+     "lo": 0.16051364365971107,
+     "hi": 5.220228384991843,
+     "n_queries": 621,
+     "n_docs": 31,
+     "p_two_sided": 0.0456,
+     "a": 81.32045088566827,
+     "b": 78.4219001610306,
+     "mcnemar": {
+      "n10": 35,
+      "n01": 17,
+      "p": 0.017533235299084904
+     }
+    }
+   },
+   "qasper_64k": {
+    "value": 26.287553648068666,
+    "diff": {
+     "diff": -1.0729613733905579,
+     "lo": -2.359034907597536,
+     "hi": 0.22833668468015544,
+     "n_queries": 932,
+     "n_docs": 16,
+     "p_two_sided": 0.133,
+     "a": 26.287553648068666,
+     "b": 27.360515021459225,
+     "mcnemar": {
+      "n10": 33,
+      "n01": 43,
+      "p": 0.3018724904870077
+     }
+    }
+   },
+   "novelhopqa": {
+    "value": 21.663019693654267,
+    "diff": {
+     "diff": 0.437636761487965,
+     "lo": -1.3808760683760681,
+     "hi": 2.255639097744361,
+     "n_queries": 457,
+     "n_docs": 9,
+     "p_two_sided": 0.7136,
+     "a": 21.663019693654267,
+     "b": 21.2253829321663,
+     "mcnemar": {
+      "n10": 13,
+      "n01": 11,
+      "p": 0.8388197422027588
+     }
+    }
+   },
+   "probe": {
+    "value": 25.555555555555554,
+    "diff": {
+     "diff": 20.0,
+     "lo": 11.11111111111111,
+     "hi": 28.88888888888889,
+     "n_queries": 90,
+     "n_docs": 90,
+     "p_two_sided": 0.0,
+     "a": 25.555555555555554,
+     "b": 5.555555555555555,
+     "mcnemar": {
+      "n10": 19,
+      "n01": 1,
+      "p": 4.00543212890625e-05
+     }
+    }
+   },
+   "live_minus_frozen": "M -0.2 / Q +0.4 / N +0.0",
+   "calls": "same as v1"
+  },
+  "decision": "not kept (dev out-of-fold: N -1.77, LooGLE -0.80)",
+  "sentence": "A logistic model over the per-field scores, fit on dev with folds grouped by document, puts nearly all weight on the S1 score and does worse than S1's grid on dev (mean 55.4 vs 56.4) and on QASPER-64K test (-1.6)."
+ },
+ {
   "id": "S2",
   "order": 40,
   "step": "S2",

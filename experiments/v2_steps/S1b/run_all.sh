@@ -19,5 +19,8 @@ fi
 pids=(); for s in musique_32k qasper_64k novelhopqa loogle probe_v1 probe_p1b; do "${PYTHON}" "${D}/s1b.py" apply --state "$s" > "${LOG_DIR}/03_apply_${s}.log" 2>&1 & pids+=($!); done
 for p in "${pids[@]}"; do wait "$p"; done
 "${PYTHON}" "${D}/s1b.py" report > "${LOG_DIR}/04_report.log" 2>&1
+"${PYTHON}" "${D}/learned.py" cv > "${LOG_DIR}/10_learned_cv.log" 2>&1
+if [[ -n "$(git status --porcelain results/v2_steps/S1b/primary_learned.json)" ]]; then git add results/v2_steps/S1b/primary_learned.json*; git commit -q -m "S1b: primary_learned.json hashed before test" && git push -q || echo "WARNING: push failed"; fi
+for s in musique_32k qasper_64k novelhopqa loogle probe_p1b; do "${PYTHON}" "${D}/learned.py" apply --state "$s" >> "${LOG_DIR}/11_learned_apply.log" 2>&1; done
 "${PYTHON}" -m v2.manifest "${V2_CACHE}/runs/S1b" "bash experiments/v2_steps/S1b/run_all.sh"
 "${PYTHON}" -m v2.report_md
