@@ -210,6 +210,8 @@ def cmd_select(_a) -> int:
     above = sum(1 for r in keep_rows.values() if r["diff"] > 0)
     worst = min(r["diff"] for r in keep_rows.values())
     keep = above >= 2 and worst >= -0.5
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "dev_grid.json").write_text(json.dumps(table, indent=1))
     primary = {
         "step": "S1",
         "written": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -226,11 +228,16 @@ def cmd_select(_a) -> int:
         "s1_switch": {"scoring": "bm25f", "method": s1_method, "on_by_default": keep},
         "dev_grid_files_sha256": {ds: runs.sha256_file(registry.runs_dir(STEP) / f"{ds}__dev_grid.json") for ds in REAL_DATASETS},
     }
+    if PRIMARY.exists():
+        # a rerun must reproduce the hashed selection, never overwrite it
+        stored = check_primary()
+        if stored["settings"] != primary["settings"] or stored["s1_method"] != primary["s1_method"]:
+            raise SystemExit("rerun selected different settings than the hashed primary.json; refusing to continue")
+        log(f"primary.json exists and the dev selection reproduces it (sha256 {runs.sha256_file(PRIMARY)})")
+        return 0
     PRIMARY.write_text(json.dumps(primary, indent=1, sort_keys=True))
     digest = runs.sha256_file(PRIMARY)
     (RESULTS / "primary.json.sha256").write_text(f"{digest}  primary.json\n")
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "dev_grid.json").write_text(json.dumps(table, indent=1))
     log(f"primary.json written, sha256 {digest}")
     for m, c in choice.items():
         log(f"  {m}: {c['key']}  mean dev HR@10 {c.get('mean_dev_hr10', float('nan')):.2f}")

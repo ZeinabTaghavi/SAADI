@@ -42,6 +42,9 @@ def load_rows() -> list[dict]:
 
 def upsert_row(row: dict) -> None:
     rows = load_rows()
+    old = next((r for r in rows if r["id"] == row["id"]), None)
+    if old is not None and not row.get("sentence") and old.get("sentence"):
+        row["sentence"] = old["sentence"]  # hand-written sentences survive a rerun
     rows = [r for r in rows if r["id"] != row["id"]]
     rows.append(row)
     rows.sort(key=lambda r: r.get("order", 999))

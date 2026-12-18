@@ -1,0 +1,1 @@
+[S1 22:52:47] apply probe_p1b: 240 queries, methods ['bm25f_frozen', 'bm25f_frozen_idftext', 'bm25f_frozen_item', 'bm25f_frozen_item_idftext', 'bm25f_frozen_item_idftext_lw', 'bm25f_live', 'bm25f_live_idftext', 'bm25f_live_item', 'bm25f_live_item_idftext', 'rrf_v1', 'summary_only', 'summary_only_idftext']
