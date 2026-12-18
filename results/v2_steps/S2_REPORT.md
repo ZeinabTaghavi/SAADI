@@ -1,0 +1,9 @@
+# S2 report: one hop through the memory at query time
+
+1. **What changed.** At query time, up to 3 pivot records are found by dictionary match of record names and aliases in the query (longest first, titles stripped; a description match never makes a pivot), and up to 8 names are added to the query, rarest first: the pivot's other forms, names of records inside the pivot's descriptions, and names of records whose descriptions contain the pivot's name. The added names carry a weight λ chosen on dev. No LLM call, no rebuild.
+
+2. **Expected movement (written before the run).** Plan: 15 to 25 of the 39 probe personas whose join went the wrong way (form 1 inside the new form-2 record) reach the top 10; MuSiQue-32K +1 to +3; RM3 may recover part of it. Mine: on the p1b probe, cells 1-3 rise from S1's 24.4% to about 40% (form 1 is added for 50 of 90 personas before any scoring, and the gold chunk then matches by its own text); the frozen hop stays near S1 frozen (3%), because the added names rest on late fields; cell 5 stays at 0 (no pivot is found there). On v1 the hop helps less on real data, because the added names enter at weight 1 and dilute long questions. Real data: MuSiQue-32K +1 to +2 over S1, QASPER-64K and NovelHopQA within ±1 (questions there rarely hinge on a second name); RM3 on text gains on MuSiQue-32K too; the hop beats RM3 there by less than 2 points, with an interval that may cross zero.
+
+   **Decisions taken before the run.** Both bases (v1 fusion and S1) because both are cheap. On v1 the names enter at weight 1 (v1's scorer takes a query string). The frozen hop gives each chunk only the names whose supporting fields existed at its step. RM3 uses 8 terms (the hop's budget), feedback depth {5, 10}, λ {0.25, 0.5, 1}, on text (plan control) and on S1 (same-base control). Keep rule, decided on dev: S1 + hop beats BM25 + RM3 on MuSiQue-32K dev with the interval above zero.
+
+<!-- sections 3-8 are filled after the run -->

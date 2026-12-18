@@ -1,0 +1,96 @@
+{
+ "dev_grid_files_sha256": {
+  "loogle": "15f809f73a586a91674b9e6a97931d840b81a271d4c42929831cf69f3ac1233c",
+  "musique_32k": "c60865aa4208539ffe6e73606664757c3009e587821f832cf6af2b356b85bbfa",
+  "novelhopqa": "0de6f164391debff9e0efdd0fea20f83a01bf3e05f93328fad37c4a0bf62b83d",
+  "qasper_64k": "d9b11f18050df1e1c27b34478aff46bc38105b29bbe6100b5daf88af1cb8508d"
+ },
+ "dev_mean_hr10": {
+  "rm3_s1": 56.519572537495975,
+  "rm3_text": 52.75629369504841,
+  "s2_s1_hop_frozen": 55.320664292853166,
+  "s2_s1_hop_frozen_lw": null,
+  "s2_s1_hop_live": 55.57511190587802,
+  "s2_v1_hop_live": 51.43327402528617
+ },
+ "dev_per_dataset_hr10": {
+  "rm3_s1": {
+   "loogle": 94.25837320574163,
+   "musique_32k": 82.43727598566308,
+   "novelhopqa": 21.951219512195124,
+   "qasper_64k": 27.431421446384043
+  },
+  "rm3_text": {
+   "loogle": 94.25837320574163,
+   "musique_32k": 72.75985663082437,
+   "novelhopqa": 21.06430155210643,
+   "qasper_64k": 22.942643391521198
+  },
+  "s2_s1_hop_frozen": {
+   "loogle": 93.77990430622009,
+   "musique_32k": 81.36200716845879,
+   "novelhopqa": 21.951219512195124,
+   "qasper_64k": 24.189526184538654
+  },
+  "s2_s1_hop_frozen_lw": null,
+  "s2_s1_hop_live": {
+   "loogle": 93.30143540669856,
+   "musique_32k": 81.36200716845879,
+   "novelhopqa": 21.951219512195124,
+   "qasper_64k": 25.6857855361596
+  },
+  "s2_v1_hop_live": {
+   "loogle": 90.43062200956938,
+   "musique_32k": 77.41935483870968,
+   "novelhopqa": 20.17738359201774,
+   "qasper_64k": 17.70573566084788
+  }
+ },
+ "keep_rule": {
+  "hop_minus_rm3_text_musique_dev": {
+   "diff": 8.602150537634408,
+   "hi": 11.538808664259923,
+   "lo": 5.714285714285714,
+   "n_docs": 14,
+   "n_queries": 279,
+   "p_two_sided": 0.0
+  },
+  "hop_minus_s1_musique_dev": {
+   "diff": -0.7168458781362007,
+   "hi": 1.492537313432836,
+   "lo": -2.807017543859649,
+   "n_docs": 14,
+   "n_queries": 279,
+   "p_two_sided": 0.5926
+  },
+  "keep": true,
+  "rule": "on dev: S1 + hop above BM25 + RM3 on MuSiQue-32K with the 95% interval above zero (documents resampled)"
+ },
+ "max_names": 8,
+ "max_pivots": 3,
+ "rm3_terms": 8,
+ "rule": "per method: max mean dev HR@10 over the four real datasets; ties: mean dev MRR@10, then smaller parameter sum",
+ "settings": {
+  "rm3_s1": {
+   "fb": 10,
+   "lam": 0.25
+  },
+  "rm3_text": {
+   "fb": 10,
+   "lam": 0.5
+  },
+  "s2_s1_hop_frozen": {
+   "lam": 0.25
+  },
+  "s2_s1_hop_frozen_lw": {
+   "lam": 0.25
+  },
+  "s2_s1_hop_live": {
+   "lam": 0.25
+  },
+  "s2_v1_hop_live": {
+   "lam": 1.0
+  }
+ },
+ "step": "S2"
+}

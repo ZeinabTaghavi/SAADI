@@ -237,7 +237,7 @@ class DocIndex:
         dff = tuple(idf_fields) if idf_fields else fields
         idf = np.array([math.log(1 + (N - (d := self.df(t, dff)) + 0.5) / (d + 0.5)) for t in terms])
         qw = np.array([qterms[t] for t in terms], dtype=float)
-        return QueryComponents(self, X, idf * qw)
+        return QueryComponents(self, X, idf * qw, terms)
 
 
 def _invert(counters: list[Counter]) -> dict[str, tuple[np.ndarray, np.ndarray]]:
@@ -255,8 +255,9 @@ class QueryComponents:
     index: DocIndex
     X: dict[str, np.ndarray]
     wid: np.ndarray  # idf * query-term weight
+    terms: list | None = None
 
-    def chunk_scores(self, weights: dict[str, float], k1: float = K1, *, comp: bool = False, rec_scale: np.ndarray | None = None) -> np.ndarray:
+    def chunk_scores(self, weights: dict[str, float], k1: float = K1, *, comp: bool = False, rec_scale: np.ndarray | None = None, term_mask: np.ndarray | None = None) -> np.ndarray:
         """comp: record fields score only for query words the chunk text does not match (complementary credit).
         rec_scale: per-pair multiplier of the record fields (link strength, query-adaptive memory weight)."""
         tfp = None
@@ -273,7 +274,11 @@ class QueryComponents:
             tfp = x * w if tfp is None else tfp + x * w
         if tfp is None:
             return np.zeros(self.index.n)
-        pair = ((k1 + 1.0) * tfp / (k1 + tfp)) @ self.wid
+        sat = (k1 + 1.0) * tfp / (k1 + tfp)
+        if term_mask is not None:  # per pair and query term: 0 if the term is not available at the pair's chunk step
+            pair = (sat * term_mask) @ self.wid
+        else:
+            pair = sat @ self.wid
         return np.maximum.reduceat(pair, self.index.pair_starts)
 
     def best_pair(self, weights: dict[str, float], k1: float = K1) -> list[str | None]:
