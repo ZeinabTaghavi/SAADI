@@ -110,12 +110,15 @@ def pivots(g: Graph, question: str) -> list[tuple[str, tuple[str, ...], int]]:
     return out
 
 
-def expansions(g: Graph, question: str) -> list[dict]:
-    """Added names: [{tokens, avail, kind, pivot, record}] rarest first, at most MAX_NAMES."""
+def expansions(g: Graph, question: str, *, max_names: int = MAX_NAMES, max_reach: int | None = None, kinds: tuple[str, ...] | None = None) -> list[dict]:
+    """Added names: [{tokens, avail, kind, pivot, record}] rarest first, at most max_names.
+    S2b gates (defaults = S2): only pivots whose record links to at most max_reach chunks; only the given kinds."""
     qset = set(tokenize(question))
     cands: dict[tuple, dict] = {}
 
     def add(ft, avail, kind, pivot, rec):
+        if kinds is not None and kind not in kinds:
+            return
         if not usable(ft) or set(ft) <= qset:
             return
         prev = cands.get(ft)
@@ -123,6 +126,8 @@ def expansions(g: Graph, question: str) -> list[dict]:
             cands[ft] = {"tokens": ft, "avail": int(avail), "kind": kind, "pivot": pivot, "record": rec}
 
     for prec, pform, pstep in pivots(g, question):
+        if max_reach is not None and g.reach.get(prec, 0) > max_reach:
+            continue
         for ft, st in g.rec_forms.get(prec, []):
             add(ft, max(pstep, st), "alias_of_pivot", prec, prec)
         for other, st in g.mentions_out.get(prec, []):
@@ -136,7 +141,7 @@ def expansions(g: Graph, question: str) -> list[dict]:
         new = [t for t in c["tokens"] if t not in qset]
         return min((g.df.get(t, 0) for t in new), default=10**9)
 
-    return sorted(cands.values(), key=lambda c: (rarity(c), c["avail"], c["tokens"]))[:MAX_NAMES]
+    return sorted(cands.values(), key=lambda c: (rarity(c), c["avail"], c["tokens"]))[:max_names]
 
 
 def expanded_terms(question: str, exps: list[dict], lam: float) -> tuple[dict[str, float], dict[str, int]]:

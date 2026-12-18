@@ -1,0 +1,2 @@
+[S2b 00:31:15] best lam=0.25,R=5,n=4,kinds=own: dev 84.2 27.2 22.2 94.6 mean 57.04 (S2 55.58, S1 56.44); vs S1 {'musique_32k': 2.15, 'qasper_64k': 0.25, 'novelhopqa': 0.0, 'loogle': 0.0}; keep=True
+[S2b 00:31:15] top 5: [('lam=0.25,R=5,n=4,kinds=own', 57.04), ('lam=0.25,R=5,n=2,kinds=own', 56.94), ('lam=0.25,R=20,n=2,kinds=own', 56.93), ('lam=0.25,R=20,n=4,kinds=all', 56.87), ('lam=0.25,R=5,n=8,kinds=own', 56.83)]

@@ -1,0 +1,66 @@
+{
+ "step": "S2b gated hop",
+ "setting": {
+  "lam": 0.25,
+  "R": 5,
+  "n": 4,
+  "kinds": "own"
+ },
+ "dev_hr10": {
+  "musique_32k": 84.22939068100358,
+  "qasper_64k": 27.18204488778055,
+  "novelhopqa": 22.172949002217297,
+  "loogle": 94.57735247208932
+ },
+ "dev_mean": 57.040434260772685,
+ "s1_dev": {
+  "musique_32k": 82.07885304659499,
+  "qasper_64k": 26.932668329177055,
+  "novelhopqa": 22.172949002217297,
+  "loogle": 94.57735247208932
+ },
+ "s2_dev": {
+  "loogle": 93.30143540669856,
+  "musique_32k": 81.36200716845879,
+  "novelhopqa": 21.951219512195124,
+  "qasper_64k": 25.6857855361596
+ },
+ "vs_s1_dev": {
+  "musique_32k": 2.150537634408593,
+  "qasper_64k": 0.24937655860349395,
+  "novelhopqa": 0.0,
+  "loogle": 0.0
+ },
+ "vs_rm3_musique_dev": {
+  "diff": 11.469534050179211,
+  "lo": 8.070175438596491,
+  "hi": 14.760147601476016,
+  "n_queries": 279,
+  "n_docs": 14,
+  "p_two_sided": 0.0
+ },
+ "keep": true,
+ "top5": [
+  [
+   "lam=0.25,R=5,n=4,kinds=own",
+   57.04
+  ],
+  [
+   "lam=0.25,R=5,n=2,kinds=own",
+   56.94
+  ],
+  [
+   "lam=0.25,R=20,n=2,kinds=own",
+   56.93
+  ],
+  [
+   "lam=0.25,R=20,n=4,kinds=all",
+   56.87
+  ],
+  [
+   "lam=0.25,R=5,n=8,kinds=own",
+   56.83
+  ]
+ ],
+ "rule": "max mean dev HR@10 over the grid (ties MRR@10); keep: beats BM25 + RM3 on MuSiQue-32K dev (interval above zero), never more than 0.5 below S1 on dev, mean dev above S2"
+}
