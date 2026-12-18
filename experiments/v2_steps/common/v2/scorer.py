@@ -114,6 +114,20 @@ class DocIndex:
                 n_allowed = sum(1 for st in steps if st <= cut)
                 self.pair_last_item.append(off + n_allowed - 1 if n_allowed else -1)
         self.pair_chunk_arr = np.array(self.pair_chunk, dtype=int)
+        # link strength (S1b): is the record named in the chunk text, or only linked?
+        self.rec_name_sets: dict[str, list[frozenset]] = {}
+        for name, r in recs.items():
+            forms = [name, *[a for a, _ in r.get("aliases", [])]]
+            self.rec_name_sets[name] = [fs for fs in (frozenset(tokenize(f)) for f in forms) if fs]
+        named = []
+        for i, rec in zip(self.pair_chunk, self.pair_rec):
+            if rec is None:
+                named.append(False)
+                continue
+            words = self.ctf["text"][i]
+            named.append(any(all(t in words for t in fs) for fs in self.rec_name_sets.get(rec, [])))
+        self.pair_named = np.array(named, dtype=bool)
+        self.pair_has_rec = np.array([r is not None for r in self.pair_rec], dtype=bool)
         self.n_pairs = len(self.pair_chunk)
         starts = np.flatnonzero(np.r_[True, self.pair_chunk_arr[1:] != self.pair_chunk_arr[:-1]])
         self.pair_starts = starts
@@ -242,12 +256,21 @@ class QueryComponents:
     X: dict[str, np.ndarray]
     wid: np.ndarray  # idf * query-term weight
 
-    def chunk_scores(self, weights: dict[str, float], k1: float = K1) -> np.ndarray:
+    def chunk_scores(self, weights: dict[str, float], k1: float = K1, *, comp: bool = False, rec_scale: np.ndarray | None = None) -> np.ndarray:
+        """comp: record fields score only for query words the chunk text does not match (complementary credit).
+        rec_scale: per-pair multiplier of the record fields (link strength, query-adaptive memory weight)."""
         tfp = None
+        text_hit = (self.X["text"] > 0) if (comp and "text" in self.X) else None
         for f, w in weights.items():
             if w == 0 or f not in self.X:
                 continue
-            tfp = self.X[f] * w if tfp is None else tfp + self.X[f] * w
+            x = self.X[f]
+            if f in PAIR_FIELDS:
+                if text_hit is not None:
+                    x = np.where(text_hit, 0.0, x)
+                if rec_scale is not None:
+                    x = x * rec_scale[:, None]
+            tfp = x * w if tfp is None else tfp + x * w
         if tfp is None:
             return np.zeros(self.index.n)
         pair = ((k1 + 1.0) * tfp / (k1 + tfp)) @ self.wid
