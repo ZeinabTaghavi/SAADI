@@ -1,0 +1,3 @@
+[S0 22:19:06] extract probe_v1: 10 documents, 3184 chunks, 2354 linked records, 240 queries, CR contexts missing for 0 chunks
+[S0 22:19:11] v1 probe_v1: 240 queries in 6 s
+[S0 22:19:12] engine probe_v1: Vanilla top-10 identical to the repository text channel for 240 of 240 queries; HR@10 hit equal for 240

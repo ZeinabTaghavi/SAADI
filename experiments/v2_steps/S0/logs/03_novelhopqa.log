@@ -1,0 +1,4 @@
+[S0 22:19:39] extract novelhopqa: 16 documents, 7011 chunks, 6253 linked records, 908 queries, CR contexts missing for 0 chunks
+[S0 22:20:51] v1 novelhopqa: 908 queries in 72 s
+[S0 22:20:51] v1 novelhopqa: live top-10 equal to the saved paper ranking for 908 of 908 queries
+[S0 22:20:54] engine novelhopqa: Vanilla top-10 identical to the repository text channel for 908 of 908 queries; HR@10 hit equal for 908

@@ -1,0 +1,4 @@
+[S0 22:19:25] extract musique_32k: 45 documents, 17102 chunks, 45064 linked records, 900 queries, CR contexts missing for 0 chunks
+[S0 22:19:58] v1 musique_32k: 900 queries in 33 s
+[S0 22:19:58] v1 musique_32k: live top-10 equal to the saved paper ranking for 900 of 900 queries
+[S0 22:20:00] engine musique_32k: Vanilla top-10 identical to the repository text channel for 900 of 900 queries; HR@10 hit equal for 900

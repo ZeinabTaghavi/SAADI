@@ -1,0 +1,4 @@
+[S0 22:19:03] split musique_32k: 14 dev / 31 test documents; 279 / 621 queries
+[S0 22:19:03] split qasper_64k: 7 dev / 16 test documents; 401 / 932 queries
+[S0 22:19:03] split novelhopqa: 7 dev / 9 test documents; 451 / 457 queries
+[S0 22:19:03] split loogle: 32 dev / 73 test documents; 627 / 1205 queries

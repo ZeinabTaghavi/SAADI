@@ -1,0 +1,185 @@
+[
+ {
+  "id": "S0_v1",
+  "order": 10,
+  "step": "S0",
+  "change": "v1, published",
+  "kind": "reference",
+  "vs": "",
+  "cells": {
+   "musique_32k": {
+    "value": 78.4219001610306
+   },
+   "qasper_64k": {
+    "value": 27.360515021459225
+   },
+   "novelhopqa": {
+    "value": 21.2253829321663
+   },
+   "probe": {
+    "value": 3.3333333333333335
+   },
+   "live_minus_frozen": "M -0.3 [-1.0, +0.3] / Q +0.1 [-0.8, +0.8] / N +0.0 [-0.9, +0.8]",
+   "calls": "at most 1.25"
+  },
+  "decision": "reference",
+  "sentence": "The saved v1 states reproduce the paper's full-set HR@10 hit for hit on all four datasets; on the test split v1 is MuSiQue-32K 78.4, QASPER-64K 27.4, NovelHopQA 21.2, live and frozen records are indistinguishable, and on the probe live HR@10 is 3% (cells 1-3)."
+ },
+ {
+  "id": "S0_p1b",
+  "order": 20,
+  "step": "S0",
+  "change": "p1b ledger",
+  "kind": "reference",
+  "vs": "v1 (probe)",
+  "cells": {
+   "musique_32k": "no state",
+   "qasper_64k": "no state",
+   "novelhopqa": "no state",
+   "probe": {
+    "value": 5.555555555555555
+   },
+   "live_minus_frozen": "probe +2.2 [-2.2, +6.7]",
+   "calls": "same as v1"
+  },
+  "decision": "reference",
+  "sentence": "The candidate-first ledger was built on the 10 probe books only (no real-data state exists); on the probe it gives live HR@10 6% against 3% frozen in cells 1-3 under the v1 fusion.",
+  "note": "p1b ledger and v1 probe numbers use different states (modified books rebuilt per profile), so their probe cells are not a paired comparison."
+ },
+ {
+  "id": "C_bm25",
+  "order": 900,
+  "step": "control",
+  "change": "BM25 (chunk text)",
+  "kind": "control",
+  "vs": "v1",
+  "cells": {
+   "musique_32k": {
+    "value": 75.36231884057972,
+    "diff": {
+     "diff": -3.0595813204508855,
+     "lo": -5.714402427637721,
+     "hi": -0.48385148823437774,
+     "n_queries": 621,
+     "n_docs": 31,
+     "p_two_sided": 0.0224,
+     "a": 75.36231884057972,
+     "b": 78.4219001610306,
+     "mcnemar": {
+      "n10": 21,
+      "n01": 40,
+      "p": 0.020414713799634897
+     }
+    }
+   },
+   "qasper_64k": {
+    "value": 22.746781115879827,
+    "diff": {
+     "diff": -4.613733905579399,
+     "lo": -6.455142231947484,
+     "hi": -2.6013554603565026,
+     "n_queries": 932,
+     "n_docs": 16,
+     "p_two_sided": 0.0,
+     "a": 22.746781115879827,
+     "b": 27.360515021459225,
+     "mcnemar": {
+      "n10": 15,
+      "n01": 58,
+      "p": 4.0931991166650604e-07
+     }
+    }
+   },
+   "novelhopqa": {
+    "value": 20.13129102844639,
+    "diff": {
+     "diff": -1.0940919037199124,
+     "lo": -2.0833333333333335,
+     "hi": 0.0,
+     "n_queries": 457,
+     "n_docs": 9,
+     "p_two_sided": 0.0704,
+     "a": 20.13129102844639,
+     "b": 21.2253829321663,
+     "mcnemar": {
+      "n10": 3,
+      "n01": 8,
+      "p": 0.2265625
+     }
+    }
+   },
+   "probe": {
+    "value": 3.3333333333333335
+   },
+   "calls": "0"
+  },
+  "decision": "control"
+ },
+ {
+  "id": "C_cr",
+  "order": 930,
+  "step": "control",
+  "change": "Contextual Retrieval, standard (context + chunk, one field)",
+  "kind": "control",
+  "vs": "v1",
+  "cells": {
+   "musique_32k": {
+    "value": 81.64251207729468,
+    "diff": {
+     "diff": 3.2206119162640903,
+     "lo": 0.970873786407767,
+     "hi": 5.339805825242719,
+     "n_queries": 621,
+     "n_docs": 31,
+     "p_two_sided": 0.0048,
+     "a": 81.64251207729468,
+     "b": 78.4219001610306,
+     "mcnemar": {
+      "n10": 44,
+      "n01": 24,
+      "p": 0.02052693371370707
+     }
+    }
+   },
+   "qasper_64k": {
+    "value": 27.467811158798284,
+    "diff": {
+     "diff": 0.1072961373390558,
+     "lo": -2.143795595201051,
+     "hi": 2.3479457500376033,
+     "n_queries": 932,
+     "n_docs": 16,
+     "p_two_sided": 0.9514,
+     "a": 27.467811158798284,
+     "b": 27.360515021459225,
+     "mcnemar": {
+      "n10": 56,
+      "n01": 55,
+      "p": 1.0
+     }
+    }
+   },
+   "novelhopqa": {
+    "value": 22.319474835886215,
+    "diff": {
+     "diff": 1.0940919037199124,
+     "lo": -0.7026173434046904,
+     "hi": 3.440871098341387,
+     "n_queries": 457,
+     "n_docs": 9,
+     "p_two_sided": 0.414,
+     "a": 22.319474835886215,
+     "b": 21.2253829321663,
+     "mcnemar": {
+      "n10": 14,
+      "n01": 9,
+      "p": 0.4048728942871094
+     }
+    }
+   },
+   "probe": "not built",
+   "calls": "1 per chunk (whole document in the prompt)"
+  },
+  "decision": "control"
+ }
+]

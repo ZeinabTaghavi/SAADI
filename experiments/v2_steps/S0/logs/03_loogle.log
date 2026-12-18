@@ -1,0 +1,4 @@
+[S0 22:19:05] extract loogle: 105 documents, 3346 chunks, 11636 linked records, 1832 queries, CR contexts missing for 0 chunks
+[S0 22:19:10] v1 loogle: 1832 queries in 4 s
+[S0 22:19:10] v1 loogle: live top-10 equal to the saved paper ranking for 1832 of 1832 queries
+[S0 22:19:11] engine loogle: Vanilla top-10 identical to the repository text channel for 1832 of 1832 queries; HR@10 hit equal for 1832

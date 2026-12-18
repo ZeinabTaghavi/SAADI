@@ -1,0 +1,129 @@
+[
+ {
+  "input": "v1 state musique_32k: index.json",
+  "path": "outputs/musique_ablation/32K_expansion/100_tokens/llm_cache/musique/hierarchical/branching_factor_5/chunk_100/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/index.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "v1 state musique_32k: saved BM25 rankings",
+  "path": "outputs/musique_ablation/32K_expansion/100_tokens/llm_cache/musique/hierarchical/branching_factor_5/chunk_100/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/mbrB_ablation/mbr_B_lt1.0_lm0.5_lh0.3_mn1.0_ma1.0_md1.0_norm_zscore/bm25/retrieval_reports/retrieval_results__bm25__mbr_lt1_ln0.5_lh0.3_norm_zscore_mnw1_maw1_mdw1__per_document.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "Contextual Retrieval contexts musique_32k",
+  "path": "outputs/rebuttal/C1_contextual_retrieval/musique_32k/contexts.jsonl",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "v1 state qasper_64k: index.json",
+  "path": "outputs/qasper_ablation/64K_expansion/100_tokens/llm_cache/qasper/hierarchical/branching_factor_5/chunk_100/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/index.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "v1 state qasper_64k: saved BM25 rankings",
+  "path": "outputs/qasper_ablation/64K_expansion/100_tokens/llm_cache/qasper/hierarchical/branching_factor_5/chunk_100/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/mbrB_ablation/mbr_B_lt1.0_lm0.5_lh0.3_mn1.0_ma1.0_md1.0_norm_zscore/bm25/retrieval_reports/retrieval_results__bm25__mbr_lt1_ln0.5_lh0.3_norm_zscore_mnw1_maw1_mdw1__per_document.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "Contextual Retrieval contexts qasper_64k",
+  "path": "outputs/rebuttal/C1_contextual_retrieval/qasper_64k/contexts.jsonl",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "v1 state novelhopqa: index.json",
+  "path": "outputs/novelhopqa_ablation/500_tokens/llm_cache/novelhopqa/hierarchical/branching_factor_5/chunk_500/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/index.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "v1 state novelhopqa: saved BM25 rankings",
+  "path": "outputs/novelhopqa_ablation/500_tokens/llm_cache/novelhopqa/hierarchical/branching_factor_5/chunk_500/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/mbrB_ablation/mbr_B_lt1.0_lm0.5_lh0.3_mn1.0_ma1.0_md1.0_norm_zscore/bm25/retrieval_reports/retrieval_results__bm25__mbr_lt1_ln0.5_lh0.3_norm_zscore_mnw1_maw1_mdw1__per_document.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "Contextual Retrieval contexts novelhopqa",
+  "path": "outputs/rebuttal/C1_contextual_retrieval/novelhopqa/contexts.jsonl",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "v1 state loogle: index.json",
+  "path": "outputs/loogle_ablation/500_tokens/llm_cache/loogle/hierarchical/branching_factor_5/chunk_500/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/index.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "v1 state loogle: saved BM25 rankings",
+  "path": "outputs/loogle_ablation/500_tokens/llm_cache/loogle/hierarchical/branching_factor_5/chunk_500/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/mbrB_ablation/mbr_B_lt1.0_lm0.5_lh0.3_mn1.0_ma1.0_md1.0_norm_zscore/bm25/retrieval_reports/retrieval_results__bm25__mbr_lt1_ln0.5_lh0.3_norm_zscore_mnw1_maw1_mdw1__per_document.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "Contextual Retrieval contexts loogle",
+  "path": "outputs/rebuttal/C1_contextual_retrieval/loogle/contexts.jsonl",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "probe state probe_v1: index.json",
+  "path": "outputs/probe_bridge/novelhopqa_probe/indexes/59bb6acf00d222d8/llm_cache/novelhopqa/hierarchical/branching_factor_5/chunk_500/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/index.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "probe state probe_p1b: index.json",
+  "path": "outputs/method_update/p1b_ledger/novelhopqa_probe/indexes/eb4d1079603b2760/llm_cache/novelhopqa/hierarchical/branching_factor_5/chunk_500/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/index.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "probe state probe_p1b: ledger",
+  "path": "outputs/method_update/p1b_ledger/ledger",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "probe personas (frozen spec)",
+  "path": "experiments/probe_bridge/spec/personas.jsonl",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "run 1b per-persona results",
+  "path": "outputs/method_update/p1b_ledger/per_persona.jsonl",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "run 0 per-persona results",
+  "path": "outputs/probe_bridge/per_persona.jsonl",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "E2b bridge-query list (November)",
+  "path": "outputs/rebuttal/E2b_bridge_queries/per_query.parquet",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "paper reference metrics",
+  "path": "outputs/saadi/reference/expected_metrics.json",
+  "exists": true,
+  "needed": true
+ },
+ {
+  "input": "run 1b raw LLM replies (raw_model_text per step)",
+  "path": "outputs/method_update/p1b_ledger/novelhopqa_probe/indexes/eb4d1079603b2760/llm_cache/novelhopqa/hierarchical/branching_factor_5/chunk_500/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/<book>/steps_index.jsonl",
+  "exists": true,
+  "needed": true,
+  "detail": "3184 of 3184 step rows"
+ }
+]

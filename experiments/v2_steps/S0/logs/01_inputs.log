@@ -1,0 +1,21 @@
+[S0 22:19:03] OK      v1 state musique_32k: index.json  
+[S0 22:19:03] OK      v1 state musique_32k: saved BM25 rankings  
+[S0 22:19:03] OK      Contextual Retrieval contexts musique_32k  
+[S0 22:19:03] OK      v1 state qasper_64k: index.json  
+[S0 22:19:03] OK      v1 state qasper_64k: saved BM25 rankings  
+[S0 22:19:03] OK      Contextual Retrieval contexts qasper_64k  
+[S0 22:19:03] OK      v1 state novelhopqa: index.json  
+[S0 22:19:03] OK      v1 state novelhopqa: saved BM25 rankings  
+[S0 22:19:03] OK      Contextual Retrieval contexts novelhopqa  
+[S0 22:19:03] OK      v1 state loogle: index.json  
+[S0 22:19:03] OK      v1 state loogle: saved BM25 rankings  
+[S0 22:19:03] OK      Contextual Retrieval contexts loogle  
+[S0 22:19:03] OK      probe state probe_v1: index.json  
+[S0 22:19:03] OK      probe state probe_p1b: index.json  
+[S0 22:19:03] OK      probe state probe_p1b: ledger  
+[S0 22:19:03] OK      probe personas (frozen spec)  
+[S0 22:19:03] OK      run 1b per-persona results  
+[S0 22:19:03] OK      run 0 per-persona results  
+[S0 22:19:03] OK      E2b bridge-query list (November)  
+[S0 22:19:03] OK      paper reference metrics  
+[S0 22:19:03] OK      run 1b raw LLM replies (raw_model_text per step)  3184 of 3184 step rows

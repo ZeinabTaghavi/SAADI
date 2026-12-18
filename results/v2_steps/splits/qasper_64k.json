@@ -1,0 +1,37 @@
+{
+ "dataset": "qasper_64k",
+ "seed": 42,
+ "rule": "sha256('saadi_v2|qasper_64k|<doc_id>|42') ascending; first round(0.30 * n) documents are dev",
+ "n_docs": 23,
+ "dev": [
+  "group_002",
+  "group_005",
+  "group_006__variant_ab84194533",
+  "group_007",
+  "group_012",
+  "group_017",
+  "group_019"
+ ],
+ "test": [
+  "group_001",
+  "group_003",
+  "group_004",
+  "group_006__variant_8d880e5af9",
+  "group_008",
+  "group_009",
+  "group_010",
+  "group_011",
+  "group_013",
+  "group_014",
+  "group_015",
+  "group_016",
+  "group_018__variant_62176dfa97",
+  "group_018__variant_ea0eb825e2",
+  "group_020",
+  "group_021"
+ ],
+ "n_queries": {
+  "dev": 401,
+  "test": 932
+ }
+}

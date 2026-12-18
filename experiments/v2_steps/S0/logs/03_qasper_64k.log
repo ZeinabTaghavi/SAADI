@@ -1,0 +1,4 @@
+[S0 22:19:38] extract qasper_64k: 23 documents, 17159 chunks, 30007 linked records, 1333 queries, CR contexts missing for 0 chunks
+[S0 22:20:45] v1 qasper_64k: 1333 queries in 67 s
+[S0 22:20:45] v1 qasper_64k: live top-10 equal to the saved paper ranking for 1333 of 1333 queries
+[S0 22:20:48] engine qasper_64k: Vanilla top-10 identical to the repository text channel for 1333 of 1333 queries; HR@10 hit equal for 1333

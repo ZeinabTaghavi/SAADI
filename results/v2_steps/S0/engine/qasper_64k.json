@@ -1,0 +1,6 @@
+{
+ "state": "qasper_64k",
+ "queries": 1333,
+ "vanilla_top10_equal_repo": 1333,
+ "vanilla_hit10_equal_repo": 1333
+}
