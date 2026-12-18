@@ -1,0 +1,91 @@
+{
+ "bm25": {
+  "b": 0.75,
+  "k1": 1.5,
+  "tokenizer": "saadi.indexing.retriever_adapters.bm25._tokenize"
+ },
+ "dev_grid_files_sha256": {
+  "loogle": "4d5ce0810da38fa28d71367861c2b7cdf3f1030fbc0fb4c955afc3d2b3a62a33",
+  "musique_32k": "46cc8e2c6ef1d52324cc6abe81906447a1c2358105ffcc39b3b0186896647443",
+  "novelhopqa": "fe7d240231c76f4a897feab7d196299ac7b9cd5fb34a21951907e2ef62399742",
+  "qasper_64k": "06d4c3214d1bce42e46f3c422530c90a4f4d7ddd8cb888d5815c143efcee273b"
+ },
+ "dev_mean_hr10": {
+  "bm25f_frozen": 54.795399613529966,
+  "bm25f_frozen_lw": null,
+  "bm25f_live": 53.33210562303397,
+  "cr_field": 56.35319348535428,
+  "rrf_v1": 52.549903138722094,
+  "summary_only": 54.1725028397597
+ },
+ "keep_rule": {
+  "datasets_above": 2,
+  "keep": false,
+  "per_dataset": {
+   "loogle": {
+    "diff": -2.3923444976076382,
+    "s1_dev_hr10": 92.34449760765551,
+    "v1_dev_hr10": 94.73684210526315
+   },
+   "musique_32k": {
+    "diff": 6.451612903225808,
+    "s1_dev_hr10": 82.43727598566308,
+    "v1_dev_hr10": 75.98566308243727
+   },
+   "novelhopqa": {
+    "diff": -7.982261640798228,
+    "s1_dev_hr10": 14.855875831485587,
+    "v1_dev_hr10": 22.838137472283815
+   },
+   "qasper_64k": {
+    "diff": 0.49875311720698434,
+    "s1_dev_hr10": 23.690773067331673,
+    "v1_dev_hr10": 23.19201995012469
+   }
+  },
+  "rule": "on dev, bm25f_live HR@10 above the v1 fusion on >= 2 datasets and not more than 0.5 below on any",
+  "worst_diff": -7.982261640798228
+ },
+ "rrf_k": 60,
+ "rule": "one setting per method for all four real datasets: max mean dev HR@10 (MuSiQue-32K, QASPER-64K, NovelHopQA, LooGLE); ties: mean dev MRR@10, then smaller weight sum",
+ "s1_switch": {
+  "on_by_default": false,
+  "records": "live",
+  "scoring": "bm25f"
+ },
+ "settings": {
+  "bm25f_frozen": {
+   "desc": 0.25,
+   "name": 2.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "bm25f_frozen_lw": {
+   "desc": 0.25,
+   "name": 2.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "bm25f_live": {
+   "desc": 0.25,
+   "name": 2.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "cr_field": {
+   "ctx": 1.0,
+   "text": 1.0
+  },
+  "rrf_v1": {
+   "memory": 0.5,
+   "summary": 0.6,
+   "text": 1.0
+  },
+  "summary_only": {
+   "sum": 0.6,
+   "text": 1.0
+  }
+ },
+ "step": "S1",
+ "written": "2026-12-18 22:46:34"
+}

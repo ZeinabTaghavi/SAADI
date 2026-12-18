@@ -1,0 +1,230 @@
+{
+ "bm25": {
+  "b": 0.75,
+  "k1": 1.5,
+  "tokenizer": "saadi.indexing.retriever_adapters.bm25._tokenize"
+ },
+ "dev_grid_files_sha256": {
+  "loogle": "63652f7a9cf9611fdc9d840568e5c075ee873da3ee24897b31117e678826503f",
+  "musique_32k": "faafbd2c66c5d8e48bcf424e749a545e5adef70218231c6386113ccc6aba52f8",
+  "novelhopqa": "30b47d0f9a882772b515ba8932564e773748d1ad0bf885187263ff76550d07d3",
+  "qasper_64k": "621afeb3602409012fa93275b1e961a3003e8029867fc67290cd7be5da64d73f"
+ },
+ "dev_mean_hr10": {
+  "bm25f_frozen": 54.795399613529966,
+  "bm25f_frozen_idftext": 56.32389192147659,
+  "bm25f_frozen_item": 55.069226851557744,
+  "bm25f_frozen_item_idftext": 56.429685612066315,
+  "bm25f_frozen_item_idftext_lw": null,
+  "bm25f_live": 53.33210562303397,
+  "bm25f_live_idftext": 56.03502842804481,
+  "bm25f_live_item": 53.81199810406929,
+  "bm25f_live_item_idftext": 56.440455712519665,
+  "cr_field": 56.35319348535428,
+  "cr_field_idftext": 55.852764958920545,
+  "rrf_v1": 52.549903138722094,
+  "summary_only": 54.1725028397597,
+  "summary_only_idftext": 54.98055121299436
+ },
+ "keep_rule": {
+  "datasets_above": 2,
+  "keep": false,
+  "per_dataset": {
+   "loogle": {
+    "diff": -0.15948963317383402,
+    "s1_dev_hr10": 94.57735247208932,
+    "v1_dev_hr10": 94.73684210526315
+   },
+   "musique_32k": {
+    "diff": 6.093189964157716,
+    "s1_dev_hr10": 82.07885304659499,
+    "v1_dev_hr10": 75.98566308243727
+   },
+   "novelhopqa": {
+    "diff": -0.6651884700665178,
+    "s1_dev_hr10": 22.172949002217297,
+    "v1_dev_hr10": 22.838137472283815
+   },
+   "qasper_64k": {
+    "diff": 3.7406483790523666,
+    "s1_dev_hr10": 26.932668329177055,
+    "v1_dev_hr10": 23.19201995012469
+   }
+  },
+  "rule": "on dev, the S1 method's HR@10 above the v1 fusion on >= 2 datasets and not more than 0.5 below on any",
+  "worst_diff": -0.6651884700665178
+ },
+ "rrf_k": 60,
+ "rule": "one setting per method for all four real datasets: max mean dev HR@10 (MuSiQue-32K, QASPER-64K, NovelHopQA, LooGLE); ties: mean dev MRR@10, then smaller weight sum",
+ "s1_frozen_control": "bm25f_frozen_item_idftext",
+ "s1_method": "bm25f_live_item_idftext",
+ "s1_switch": {
+  "method": "bm25f_live_item_idftext",
+  "on_by_default": false,
+  "scoring": "bm25f"
+ },
+ "s1_variant_ranking_on_dev": [
+  {
+   "mean_dev_hr10": 56.440455712519665,
+   "method": "bm25f_live_item_idftext"
+  },
+  {
+   "mean_dev_hr10": 56.03502842804481,
+   "method": "bm25f_live_idftext"
+  },
+  {
+   "mean_dev_hr10": 53.81199810406929,
+   "method": "bm25f_live_item"
+  },
+  {
+   "mean_dev_hr10": 53.33210562303397,
+   "method": "bm25f_live"
+  }
+ ],
+ "settings": {
+  "bm25f_frozen": {
+   "desc": 0.25,
+   "name": 2.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "bm25f_frozen_idftext": {
+   "desc": 0.25,
+   "name": 2.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "bm25f_frozen_item": {
+   "desc": 0.25,
+   "name": 2.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "bm25f_frozen_item_idftext": {
+   "desc": 0.25,
+   "name": 1.0,
+   "sum": 0.3,
+   "text": 1.0
+  },
+  "bm25f_frozen_item_idftext_lw": {
+   "desc": 0.25,
+   "name": 1.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "bm25f_live": {
+   "desc": 0.25,
+   "name": 2.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "bm25f_live_idftext": {
+   "desc": 0.25,
+   "name": 2.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "bm25f_live_item": {
+   "desc": 0.25,
+   "name": 2.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "bm25f_live_item_idftext": {
+   "desc": 0.25,
+   "name": 1.0,
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "cr_field": {
+   "ctx": 1.0,
+   "text": 1.0
+  },
+  "cr_field_idftext": {
+   "ctx": 2.0,
+   "text": 1.0
+  },
+  "rrf_v1": {
+   "memory": 0.5,
+   "summary": 0.6,
+   "text": 1.0
+  },
+  "summary_only": {
+   "sum": 0.6,
+   "text": 1.0
+  },
+  "summary_only_idftext": {
+   "sum": 0.6,
+   "text": 1.0
+  }
+ },
+ "step": "S1",
+ "variants": {
+  "bm25f_frozen": {
+   "desc_mode": "concat",
+   "idf": "fields",
+   "records": "frozen"
+  },
+  "bm25f_frozen_idftext": {
+   "desc_mode": "concat",
+   "idf": "text",
+   "records": "frozen"
+  },
+  "bm25f_frozen_item": {
+   "desc_mode": "best_item",
+   "idf": "fields",
+   "records": "frozen"
+  },
+  "bm25f_frozen_item_idftext": {
+   "desc_mode": "best_item",
+   "idf": "text",
+   "records": "frozen"
+  },
+  "bm25f_live": {
+   "desc_mode": "concat",
+   "idf": "fields",
+   "records": "live"
+  },
+  "bm25f_live_idftext": {
+   "desc_mode": "concat",
+   "idf": "text",
+   "records": "live"
+  },
+  "bm25f_live_item": {
+   "desc_mode": "best_item",
+   "idf": "fields",
+   "records": "live"
+  },
+  "bm25f_live_item_idftext": {
+   "desc_mode": "best_item",
+   "idf": "text",
+   "records": "live"
+  },
+  "cr_field": {
+   "desc_mode": "concat",
+   "idf": "fields",
+   "needs_cr": true,
+   "records": "none"
+  },
+  "cr_field_idftext": {
+   "desc_mode": "concat",
+   "idf": "text",
+   "needs_cr": true,
+   "records": "none"
+  },
+  "rrf_v1": {
+   "records": null
+  },
+  "summary_only": {
+   "desc_mode": "concat",
+   "idf": "fields",
+   "records": "none"
+  },
+  "summary_only_idftext": {
+   "desc_mode": "concat",
+   "idf": "text",
+   "records": "none"
+  }
+ },
+ "written": "2026-12-18 22:49:19"
+}

@@ -14,6 +14,14 @@ retriever_adapters.bm25), so text alone gives exactly the v1 text channel (Vanil
 
 records view: "live" (final records), "frozen" (each pair sees only the aliases and
 descriptions first added at a step <= the chunk's step), "none" (no records).
+
+desc_mode (S1 variants, each its own switch):
+  "concat"     the desc field is all descriptions of the record joined (the plan's first design)
+  "best_item"  the desc field is the record's single best description for this query, chosen by
+               its own BM25 score over the document's description pool (v1 scores each description
+               as an item and keeps the max; this keeps that unit)
+idf_fields (components()): the fields whose union defines df. Default: the active fields (plan);
+  ("text",) gives the chunk-text idf (variant idf_text).
 """
 
 from __future__ import annotations
@@ -37,9 +45,12 @@ def tokenize(text: str) -> list[str]:
 
 
 class DocIndex:
-    def __init__(self, doc: dict, records: str = "live", *, links_override: dict | None = None):
+    def __init__(self, doc: dict, records: str = "live", *, links_override: dict | None = None, desc_mode: str = "concat"):
         if records not in ("live", "frozen", "none"):
             raise ValueError(records)
+        if desc_mode not in ("concat", "best_item"):
+            raise ValueError(desc_mode)
+        self.desc_mode = desc_mode
         self.doc_id = doc["doc_id"]
         self.records_view = records
         chunks = doc["chunks"]
@@ -69,6 +80,10 @@ class DocIndex:
         self.pair_rec: list[str | None] = []
         self.ptf: dict[str, list[Counter]] = {f: [] for f in PAIR_FIELDS}
         cache: dict[tuple[str, int], tuple[Counter, Counter]] = {}
+        # description items, concatenated record by record in first-step order (best_item mode)
+        self.item_tf: list[Counter] = []
+        self.rec_items: dict[str, tuple[int, list[int]]] = {}  # name -> (offset, steps)
+        self.pair_last_item: list[int] = []  # global index of the last allowed item of the pair's record, -1 if none
         for i, c in enumerate(chunks):
             names = [n for n in (links.get(c["id"], []) if records != "none" else []) if n in recs]
             if not names:
@@ -76,9 +91,14 @@ class DocIndex:
                 self.pair_rec.append(None)
                 self.ptf["name"].append(Counter())
                 self.ptf["desc"].append(Counter())
+                self.pair_last_item.append(-1)
                 continue
             for name in names:
                 r = recs[name]
+                if name not in self.rec_items:
+                    items = sorted(r["descs"], key=lambda ds: ds[1])
+                    self.rec_items[name] = (len(self.item_tf), [st for _, st in items])
+                    self.item_tf.extend(Counter(tokenize(d)) for d, _ in items)
                 cut = 10**9 if records == "live" else int(c["step"])
                 key = (name, cut)
                 if key not in cache:
@@ -90,6 +110,9 @@ class DocIndex:
                 self.pair_rec.append(name)
                 self.ptf["name"].append(nf)
                 self.ptf["desc"].append(df_)
+                off, steps = self.rec_items[name]
+                n_allowed = sum(1 for st in steps if st <= cut)
+                self.pair_last_item.append(off + n_allowed - 1 if n_allowed else -1)
         self.pair_chunk_arr = np.array(self.pair_chunk, dtype=int)
         self.n_pairs = len(self.pair_chunk)
         starts = np.flatnonzero(np.r_[True, self.pair_chunk_arr[1:] != self.pair_chunk_arr[:-1]])
@@ -115,6 +138,15 @@ class DocIndex:
         for f in PAIR_FIELDS:
             self.inv[f] = _invert(self.ptf[f])
 
+        # description items (best_item mode)
+        self.pair_last_item_arr = np.array(self.pair_last_item, dtype=int)
+        self.item_len = np.array([sum(c.values()) for c in self.item_tf], dtype=float)
+        nz = self.item_len[self.item_len > 0]
+        self.item_B = 1.0 - B + B * self.item_len / (float(nz.mean()) if nz.size else 1.0)
+        self.item_inv = _invert(self.item_tf)
+        self.n_items = len(self.item_tf)
+        self.rec_segments = [(off, len(steps)) for off, steps in self.rec_items.values() if steps]
+
     # ------------------------------------------------------------------
     def df(self, term: str, fields: tuple[str, ...]) -> int:
         chunks: set[int] = set()
@@ -128,13 +160,51 @@ class DocIndex:
             chunks.update(int(x) for x in rows)
         return len(chunks)
 
-    def components(self, qterms: dict[str, float], fields: tuple[str, ...]) -> "QueryComponents":
+    def best_items(self, qterms: dict[str, float]) -> np.ndarray:
+        """Per pair: global index of the best allowed description item (-1: none), by item BM25."""
+        sc = np.zeros(self.n_items)
+        for t, qw in qterms.items():
+            hit = self.item_inv.get(t)
+            if hit is None:
+                continue
+            rows, tf = hit
+            d = rows.size
+            idf = math.log(1 + (self.n_items - d + 0.5) / (d + 0.5))
+            sc[rows] += qw * idf * (K1 + 1) * tf / (tf + K1 * self.item_B[rows])
+        # running argmax inside each record's segment (items in first-step order)
+        best_upto = np.full(self.n_items, -1, dtype=int)
+        for off, n in self.rec_segments:
+            seg = sc[off : off + n]
+            # index of the first maximum up to position j
+            arg = np.zeros(n, dtype=int)
+            cur = 0
+            for j in range(1, n):
+                if seg[j] > seg[cur]:
+                    cur = j
+                arg[j] = cur
+            best_upto[off : off + n] = off + arg
+        last = self.pair_last_item_arr
+        return np.where(last >= 0, best_upto[np.maximum(last, 0)], -1)
+
+    def components(self, qterms: dict[str, float], fields: tuple[str, ...], idf_fields: tuple[str, ...] | None = None) -> "QueryComponents":
         """Per-field matrices of tf/B on pair rows for the query terms (weights = query term weights)."""
         terms = list(qterms)
         U = len(terms)
         X = {}
         for f in fields:
-            if f in CHUNK_FIELDS:
+            if f == "desc" and self.desc_mode == "best_item":
+                chosen = self.best_items(qterms)
+                M = np.zeros((self.n_pairs, U))
+                ok = chosen >= 0
+                for j, t in enumerate(terms):
+                    hit = self.item_inv.get(t)
+                    if hit is None:
+                        continue
+                    tf_item = np.zeros(self.n_items)
+                    tf_item[hit[0]] = hit[1]
+                    M[ok, j] = tf_item[chosen[ok]] / self.item_B[chosen[ok]]
+                X[f] = M
+            elif f in CHUNK_FIELDS:
                 M = np.zeros((self.n, U))
                 for j, t in enumerate(terms):
                     hit = self.inv[f].get(t)
@@ -150,7 +220,8 @@ class DocIndex:
                         M[hit[0], j] = hit[1]
                 X[f] = M / self.Bp[f][:, None]
         N = self.n
-        idf = np.array([math.log(1 + (N - (d := self.df(t, fields)) + 0.5) / (d + 0.5)) for t in terms])
+        dff = tuple(idf_fields) if idf_fields else fields
+        idf = np.array([math.log(1 + (N - (d := self.df(t, dff)) + 0.5) / (d + 0.5)) for t in terms])
         qw = np.array([qterms[t] for t in terms], dtype=float)
         return QueryComponents(self, X, idf * qw)
 

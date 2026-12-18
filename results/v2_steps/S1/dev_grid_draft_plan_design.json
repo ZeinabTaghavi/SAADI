@@ -1,0 +1,1179 @@
+{
+ "bm25f_live": [
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.25,
+    "sum": 0.6
+   },
+   "key": "desc=0.25,name=2,sum=0.6,text=1",
+   "mean_dev_hr10": 53.33210562303397,
+   "mean_dev_mrr10": 0.3388763114107806,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 23.690773067331673,
+    "novelhopqa": 14.855875831485587,
+    "loogle": 92.34449760765551
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.5,
+    "sum": 0.6
+   },
+   "key": "desc=0.5,name=2,sum=0.6,text=1",
+   "mean_dev_hr10": 53.14749864630804,
+   "mean_dev_mrr10": 0.3370394247310391,
+   "per_dataset_hr10": {
+    "musique_32k": 83.15412186379928,
+    "qasper_64k": 23.44139650872818,
+    "novelhopqa": 13.968957871396896,
+    "loogle": 92.02551834130782
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.25,
+    "sum": 0.15
+   },
+   "key": "desc=0.25,name=2,sum=0.15,text=1",
+   "mean_dev_hr10": 53.02424325808761,
+   "mean_dev_mrr10": 0.343177675954923,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 22.693266832917704,
+    "novelhopqa": 15.299334811529933,
+    "loogle": 92.02551834130782
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.25,
+    "sum": 0.3
+   },
+   "key": "desc=0.25,name=2,sum=0.3,text=1",
+   "mean_dev_hr10": 52.99128261693948,
+   "mean_dev_mrr10": 0.34323970590132674,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 22.942643391521198,
+    "novelhopqa": 15.077605321507761,
+    "loogle": 91.86602870813397
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.25,
+    "sum": 0.15
+   },
+   "key": "desc=0.25,name=1,sum=0.15,text=1",
+   "mean_dev_hr10": 52.968810885582066,
+   "mean_dev_mrr10": 0.3409311231056983,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 22.693266832917704,
+    "novelhopqa": 15.077605321507761,
+    "loogle": 92.02551834130782
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.25,
+    "sum": 0.6
+   },
+   "key": "desc=0.25,name=1,sum=0.6,text=1",
+   "mean_dev_hr10": 52.94633915422466,
+   "mean_dev_mrr10": 0.3365051593883217,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 22.443890274314214,
+    "novelhopqa": 15.077605321507761,
+    "loogle": 92.18500797448166
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.25,
+    "sum": 0.3
+   },
+   "key": "desc=0.25,name=1,sum=0.3,text=1",
+   "mean_dev_hr10": 52.878295968541806,
+   "mean_dev_mrr10": 0.3379883064736227,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 22.194513715710723,
+    "novelhopqa": 14.855875831485587,
+    "loogle": 92.02551834130782
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.5,
+    "sum": 0.6
+   },
+   "key": "desc=0.5,name=1,sum=0.6,text=1",
+   "mean_dev_hr10": 52.649654711374296,
+   "mean_dev_mrr10": 0.3337940445104522,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 21.94513715710723,
+    "novelhopqa": 14.19068736141907,
+    "loogle": 92.02551834130782
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.5,
+    "sum": 0.15
+   },
+   "key": "desc=0.5,name=2,sum=0.15,text=1",
+   "mean_dev_hr10": 52.45783242866294,
+   "mean_dev_mrr10": 0.3408500579938778,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 21.695760598503743,
+    "novelhopqa": 14.19068736141907,
+    "loogle": 91.86602870813397
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.5,
+    "sum": 0.3
+   },
+   "key": "desc=0.5,name=2,sum=0.3,text=1",
+   "mean_dev_hr10": 52.453042564904194,
+   "mean_dev_mrr10": 0.33819732792010426,
+   "per_dataset_hr10": {
+    "musique_32k": 81.72043010752688,
+    "qasper_64k": 22.194513715710723,
+    "novelhopqa": 14.19068736141907,
+    "loogle": 91.70653907496012
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.25,
+    "sum": 0.6
+   },
+   "key": "desc=0.25,name=0.5,sum=0.6,text=1",
+   "mean_dev_hr10": 52.44970794040427,
+   "mean_dev_mrr10": 0.33035421955815336,
+   "per_dataset_hr10": {
+    "musique_32k": 81.72043010752688,
+    "qasper_64k": 21.197007481296758,
+    "novelhopqa": 14.855875831485587,
+    "loogle": 92.02551834130782
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.5,
+    "sum": 0.15
+   },
+   "key": "desc=0.5,name=1,sum=0.15,text=1",
+   "mean_dev_hr10": 52.410139070950905,
+   "mean_dev_mrr10": 0.33724486144661137,
+   "per_dataset_hr10": {
+    "musique_32k": 82.79569892473118,
+    "qasper_64k": 20.947630922693268,
+    "novelhopqa": 14.19068736141907,
+    "loogle": 91.70653907496012
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.5,
+    "sum": 0.3
+   },
+   "key": "desc=0.5,name=1,sum=0.3,text=1",
+   "mean_dev_hr10": 52.3556158807186,
+   "mean_dev_mrr10": 0.33510403458220006,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 21.44638403990025,
+    "novelhopqa": 14.19068736141907,
+    "loogle": 91.70653907496012
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.25,
+    "sum": 0.15
+   },
+   "key": "desc=0.25,name=0.5,sum=0.15,text=1",
+   "mean_dev_hr10": 52.20245328518736,
+   "mean_dev_mrr10": 0.3334670320525033,
+   "per_dataset_hr10": {
+    "musique_32k": 81.36200716845879,
+    "qasper_64k": 20.947630922693268,
+    "novelhopqa": 14.634146341463413,
+    "loogle": 91.86602870813397
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.5,
+    "sum": 0.6
+   },
+   "key": "desc=0.5,name=0.5,sum=0.6,text=1",
+   "mean_dev_hr10": 52.1551454009405,
+   "mean_dev_mrr10": 0.32906523371403573,
+   "per_dataset_hr10": {
+    "musique_32k": 81.72043010752688,
+    "qasper_64k": 21.44638403990025,
+    "novelhopqa": 13.747228381374724,
+    "loogle": 91.70653907496012
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.25,
+    "sum": 0.3
+   },
+   "key": "desc=0.25,name=0.5,sum=0.3,text=1",
+   "mean_dev_hr10": 52.140109145536485,
+   "mean_dev_mrr10": 0.33339653186215473,
+   "per_dataset_hr10": {
+    "musique_32k": 81.36200716845879,
+    "qasper_64k": 20.698254364089774,
+    "novelhopqa": 14.634146341463413,
+    "loogle": 91.86602870813397
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 1.0,
+    "sum": 0.6
+   },
+   "key": "desc=1,name=2,sum=0.6,text=1",
+   "mean_dev_hr10": 52.05201967072293,
+   "mean_dev_mrr10": 0.3298278198695913,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 20.698254364089774,
+    "novelhopqa": 13.52549889135255,
+    "loogle": 91.54704944178629
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 1.0,
+    "sum": 0.15
+   },
+   "key": "desc=1,name=0.5,sum=0.15,text=1",
+   "mean_dev_hr10": 52.01572440507485,
+   "mean_dev_mrr10": 0.3289009709646802,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 19.950124688279303,
+    "novelhopqa": 13.968957871396896,
+    "loogle": 91.70653907496012
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 1.0,
+    "sum": 0.3
+   },
+   "key": "desc=1,name=0.5,sum=0.3,text=1",
+   "mean_dev_hr10": 52.01388369235088,
+   "mean_dev_mrr10": 0.3265412042539639,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 20.199501246882793,
+    "novelhopqa": 14.19068736141907,
+    "loogle": 91.22807017543859
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 1.0,
+    "sum": 0.6
+   },
+   "key": "desc=1,name=0.5,sum=0.6,text=1",
+   "mean_dev_hr10": 51.888368165400955,
+   "mean_dev_mrr10": 0.3251994071878613,
+   "per_dataset_hr10": {
+    "musique_32k": 81.72043010752688,
+    "qasper_64k": 20.698254364089774,
+    "novelhopqa": 13.747228381374724,
+    "loogle": 91.38755980861244
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 1.0,
+    "sum": 0.3
+   },
+   "key": "desc=1,name=2,sum=0.3,text=1",
+   "mean_dev_hr10": 51.87363544883705,
+   "mean_dev_mrr10": 0.3337513373504391,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 19.70074812967581,
+    "novelhopqa": 13.968957871396896,
+    "loogle": 91.38755980861244
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 1.0,
+    "sum": 0.6
+   },
+   "key": "desc=1,name=1,sum=0.6,text=1",
+   "mean_dev_hr10": 51.86589643404355,
+   "mean_dev_mrr10": 0.3285040845172541,
+   "per_dataset_hr10": {
+    "musique_32k": 81.72043010752688,
+    "qasper_64k": 20.448877805486283,
+    "novelhopqa": 13.747228381374724,
+    "loogle": 91.54704944178629
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.5,
+    "sum": 0.3
+   },
+   "key": "desc=0.5,name=0.5,sum=0.3,text=1",
+   "mean_dev_hr10": 51.861106570284804,
+   "mean_dev_mrr10": 0.3309829718123005,
+   "per_dataset_hr10": {
+    "musique_32k": 81.36200716845879,
+    "qasper_64k": 20.947630922693268,
+    "novelhopqa": 13.747228381374724,
+    "loogle": 91.38755980861244
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.5,
+    "sum": 0.15
+   },
+   "key": "desc=0.5,name=0.5,sum=0.15,text=1",
+   "mean_dev_hr10": 51.81137324381124,
+   "mean_dev_mrr10": 0.332992440807854,
+   "per_dataset_hr10": {
+    "musique_32k": 81.00358422939068,
+    "qasper_64k": 20.947630922693268,
+    "novelhopqa": 13.747228381374724,
+    "loogle": 91.54704944178629
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 1.0,
+    "sum": 0.15
+   },
+   "key": "desc=1,name=1,sum=0.15,text=1",
+   "mean_dev_hr10": 51.80143039100608,
+   "mean_dev_mrr10": 0.33128845415553543,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 19.45137157107232,
+    "novelhopqa": 13.968957871396896,
+    "loogle": 91.70653907496012
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 1.0,
+    "sum": 0.3
+   },
+   "key": "desc=1,name=1,sum=0.3,text=1",
+   "mean_dev_hr10": 51.71689571066042,
+   "mean_dev_mrr10": 0.3303500620596309,
+   "per_dataset_hr10": {
+    "musique_32k": 81.72043010752688,
+    "qasper_64k": 19.950124688279303,
+    "novelhopqa": 13.968957871396896,
+    "loogle": 91.22807017543859
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 1.0,
+    "sum": 0.15
+   },
+   "key": "desc=1,name=2,sum=0.15,text=1",
+   "mean_dev_hr10": 51.68365387884967,
+   "mean_dev_mrr10": 0.33473537665540676,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 19.201995012468828,
+    "novelhopqa": 13.747228381374724,
+    "loogle": 91.70653907496012
+   }
+  }
+ ],
+ "bm25f_frozen": [
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.25,
+    "sum": 0.6
+   },
+   "key": "desc=0.25,name=2,sum=0.6,text=1",
+   "mean_dev_hr10": 54.795399613529966,
+   "mean_dev_mrr10": 0.34844159650134376,
+   "per_dataset_hr10": {
+    "musique_32k": 82.79569892473118,
+    "qasper_64k": 24.93765586034913,
+    "novelhopqa": 18.625277161862527,
+    "loogle": 92.82296650717703
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.5,
+    "sum": 0.6
+   },
+   "key": "desc=0.5,name=2,sum=0.6,text=1",
+   "mean_dev_hr10": 54.557200977022475,
+   "mean_dev_mrr10": 0.34597270574713124,
+   "per_dataset_hr10": {
+    "musique_32k": 83.51254480286738,
+    "qasper_64k": 24.438902743142144,
+    "novelhopqa": 17.29490022172949,
+    "loogle": 92.98245614035088
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.25,
+    "sum": 0.3
+   },
+   "key": "desc=0.25,name=2,sum=0.3,text=1",
+   "mean_dev_hr10": 54.47197728437153,
+   "mean_dev_mrr10": 0.3514096661928616,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 23.940149625935163,
+    "novelhopqa": 18.8470066518847,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.25,
+    "sum": 0.6
+   },
+   "key": "desc=0.25,name=1,sum=0.6,text=1",
+   "mean_dev_hr10": 54.38928331674984,
+   "mean_dev_mrr10": 0.345164015050784,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 24.189526184538654,
+    "novelhopqa": 18.625277161862527,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.5,
+    "sum": 0.6
+   },
+   "key": "desc=0.5,name=1,sum=0.6,text=1",
+   "mean_dev_hr10": 54.24812589096277,
+   "mean_dev_mrr10": 0.3407814865785076,
+   "per_dataset_hr10": {
+    "musique_32k": 82.79569892473118,
+    "qasper_64k": 23.19201995012469,
+    "novelhopqa": 18.181818181818183,
+    "loogle": 92.82296650717703
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.25,
+    "sum": 0.15
+   },
+   "key": "desc=0.25,name=1,sum=0.15,text=1",
+   "mean_dev_hr10": 54.15455754008519,
+   "mean_dev_mrr10": 0.34871836860794725,
+   "per_dataset_hr10": {
+    "musique_32k": 82.79569892473118,
+    "qasper_64k": 22.693266832917704,
+    "novelhopqa": 18.625277161862527,
+    "loogle": 92.50398724082935
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.25,
+    "sum": 0.6
+   },
+   "key": "desc=0.25,name=0.5,sum=0.6,text=1",
+   "mean_dev_hr10": 54.144696621905084,
+   "mean_dev_mrr10": 0.34079161046765205,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 22.693266832917704,
+    "novelhopqa": 18.625277161862527,
+    "loogle": 92.82296650717703
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.25,
+    "sum": 0.3
+   },
+   "key": "desc=0.25,name=1,sum=0.3,text=1",
+   "mean_dev_hr10": 54.10482421361162,
+   "mean_dev_mrr10": 0.3479265478696125,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 22.693266832917704,
+    "novelhopqa": 18.625277161862527,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.25,
+    "sum": 0.15
+   },
+   "key": "desc=0.25,name=2,sum=0.15,text=1",
+   "mean_dev_hr10": 54.04551115962059,
+   "mean_dev_mrr10": 0.35310309218950686,
+   "per_dataset_hr10": {
+    "musique_32k": 81.36200716845879,
+    "qasper_64k": 23.690773067331673,
+    "novelhopqa": 18.625277161862527,
+    "loogle": 92.50398724082935
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.5,
+    "sum": 0.3
+   },
+   "key": "desc=0.5,name=2,sum=0.3,text=1",
+   "mean_dev_hr10": 53.921754410769566,
+   "mean_dev_mrr10": 0.3484473098643903,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 22.443890274314214,
+    "novelhopqa": 18.181818181818183,
+    "loogle": 92.98245614035088
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.5,
+    "sum": 0.3
+   },
+   "key": "desc=0.5,name=1,sum=0.3,text=1",
+   "mean_dev_hr10": 53.9004954005255,
+   "mean_dev_mrr10": 0.34416194651702336,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 22.443890274314214,
+    "novelhopqa": 17.738359201773836,
+    "loogle": 92.98245614035088
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 0.5,
+    "sum": 0.15
+   },
+   "key": "desc=0.5,name=2,sum=0.15,text=1",
+   "mean_dev_hr10": 53.81179884803172,
+   "mean_dev_mrr10": 0.35148744840331314,
+   "per_dataset_hr10": {
+    "musique_32k": 81.36200716845879,
+    "qasper_64k": 22.942643391521198,
+    "novelhopqa": 17.96008869179601,
+    "loogle": 92.98245614035088
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 1.0,
+    "sum": 0.6
+   },
+   "key": "desc=1,name=2,sum=0.6,text=1",
+   "mean_dev_hr10": 53.77701984233711,
+   "mean_dev_mrr10": 0.34062885301733226,
+   "per_dataset_hr10": {
+    "musique_32k": 82.79569892473118,
+    "qasper_64k": 22.194513715710723,
+    "novelhopqa": 17.29490022172949,
+    "loogle": 92.82296650717703
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 0.5,
+    "sum": 0.15
+   },
+   "key": "desc=0.5,name=1,sum=0.15,text=1",
+   "mean_dev_hr10": 53.77580712122375,
+   "mean_dev_mrr10": 0.3449445490569334,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 21.94513715710723,
+    "novelhopqa": 17.738359201773836,
+    "loogle": 92.98245614035088
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.25,
+    "sum": 0.15
+   },
+   "key": "desc=0.25,name=0.5,sum=0.15,text=1",
+   "mean_dev_hr10": 53.66241265118343,
+   "mean_dev_mrr10": 0.3444731790376131,
+   "per_dataset_hr10": {
+    "musique_32k": 81.72043010752688,
+    "qasper_64k": 21.197007481296758,
+    "novelhopqa": 19.06873614190687,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 1.0,
+    "sum": 0.3
+   },
+   "key": "desc=1,name=1,sum=0.3,text=1",
+   "mean_dev_hr10": 53.64754169927662,
+   "mean_dev_mrr10": 0.33980265675401966,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 22.194513715710723,
+    "novelhopqa": 17.29490022172949,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.5,
+    "sum": 0.6
+   },
+   "key": "desc=0.5,name=0.5,sum=0.6,text=1",
+   "mean_dev_hr10": 53.59954480272448,
+   "mean_dev_mrr10": 0.33607960159150463,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 21.695760598503743,
+    "novelhopqa": 17.96008869179601,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 1.0,
+    "sum": 0.6
+   },
+   "key": "desc=1,name=1,sum=0.6,text=1",
+   "mean_dev_hr10": 53.59210932677108,
+   "mean_dev_mrr10": 0.33664156029359404,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 22.194513715710723,
+    "novelhopqa": 17.073170731707318,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 1.0,
+    "sum": 0.3
+   },
+   "key": "desc=1,name=0.5,sum=0.3,text=1",
+   "mean_dev_hr10": 53.56484773165493,
+   "mean_dev_mrr10": 0.33580997129555346,
+   "per_dataset_hr10": {
+    "musique_32k": 82.07885304659499,
+    "qasper_64k": 22.443890274314214,
+    "novelhopqa": 17.073170731707318,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.25,
+    "sum": 0.3
+   },
+   "key": "desc=0.25,name=0.5,sum=0.3,text=1",
+   "mean_dev_hr10": 53.41220884493175,
+   "mean_dev_mrr10": 0.3436998327198189,
+   "per_dataset_hr10": {
+    "musique_32k": 81.00358422939068,
+    "qasper_64k": 21.197007481296758,
+    "novelhopqa": 18.625277161862527,
+    "loogle": 92.82296650717703
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 1.0,
+    "sum": 0.3
+   },
+   "key": "desc=1,name=2,sum=0.3,text=1",
+   "mean_dev_hr10": 53.389516943606374,
+   "mean_dev_mrr10": 0.3440873266090771,
+   "per_dataset_hr10": {
+    "musique_32k": 82.43727598566308,
+    "qasper_64k": 21.44638403990025,
+    "novelhopqa": 16.851441241685144,
+    "loogle": 92.82296650717703
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.5,
+    "sum": 0.3
+   },
+   "key": "desc=0.5,name=0.5,sum=0.3,text=1",
+   "mean_dev_hr10": 53.24021268138314,
+   "mean_dev_mrr10": 0.339410045085343,
+   "per_dataset_hr10": {
+    "musique_32k": 81.36200716845879,
+    "qasper_64k": 21.197007481296758,
+    "novelhopqa": 17.738359201773836,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 1.0,
+    "sum": 0.15
+   },
+   "key": "desc=1,name=0.5,sum=0.15,text=1",
+   "mean_dev_hr10": 53.11500069327332,
+   "mean_dev_mrr10": 0.33626795739014986,
+   "per_dataset_hr10": {
+    "musique_32k": 81.72043010752688,
+    "qasper_64k": 21.44638403990025,
+    "novelhopqa": 16.62971175166297,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 1.0,
+    "sum": 0.6
+   },
+   "key": "desc=1,name=0.5,sum=0.6,text=1",
+   "mean_dev_hr10": 53.10329906236926,
+   "mean_dev_mrr10": 0.33289134500584044,
+   "per_dataset_hr10": {
+    "musique_32k": 81.36200716845879,
+    "qasper_64k": 21.695760598503743,
+    "novelhopqa": 16.851441241685144,
+    "loogle": 92.50398724082935
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 0.5,
+    "desc": 0.5,
+    "sum": 0.15
+   },
+   "key": "desc=0.5,name=0.5,sum=0.15,text=1",
+   "mean_dev_hr10": 53.09996443786932,
+   "mean_dev_mrr10": 0.340423442430824,
+   "per_dataset_hr10": {
+    "musique_32k": 81.36200716845879,
+    "qasper_64k": 20.698254364089774,
+    "novelhopqa": 17.516629711751662,
+    "loogle": 92.82296650717703
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 1.0,
+    "desc": 1.0,
+    "sum": 0.15
+   },
+   "key": "desc=1,name=1,sum=0.15,text=1",
+   "mean_dev_hr10": 53.08773909815717,
+   "mean_dev_mrr10": 0.3401174093545027,
+   "per_dataset_hr10": {
+    "musique_32k": 81.36200716845879,
+    "qasper_64k": 21.695760598503743,
+    "novelhopqa": 16.62971175166297,
+    "loogle": 92.6634768740032
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "name": 2.0,
+    "desc": 1.0,
+    "sum": 0.15
+   },
+   "key": "desc=1,name=2,sum=0.15,text=1",
+   "mean_dev_hr10": 52.99601146000356,
+   "mean_dev_mrr10": 0.34549090029453383,
+   "per_dataset_hr10": {
+    "musique_32k": 81.36200716845879,
+    "qasper_64k": 20.947630922693268,
+    "novelhopqa": 16.851441241685144,
+    "loogle": 92.82296650717703
+   }
+  }
+ ],
+ "summary_only": [
+  {
+   "weights": {
+    "text": 1.0,
+    "sum": 0.6
+   },
+   "key": "sum=0.6,text=1",
+   "mean_dev_hr10": 54.1725028397597,
+   "mean_dev_mrr10": 0.3347155563431856,
+   "per_dataset_hr10": {
+    "musique_32k": 79.92831541218638,
+    "qasper_64k": 21.695760598503743,
+    "novelhopqa": 21.286031042128602,
+    "loogle": 93.77990430622009
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "sum": 0.3
+   },
+   "key": "sum=0.3,text=1",
+   "mean_dev_hr10": 53.47509760732109,
+   "mean_dev_mrr10": 0.3358419722811413,
+   "per_dataset_hr10": {
+    "musique_32k": 78.13620071684588,
+    "qasper_64k": 20.698254364089774,
+    "novelhopqa": 21.286031042128602,
+    "loogle": 93.77990430622009
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "sum": 0.15
+   },
+   "key": "sum=0.15,text=1",
+   "mean_dev_hr10": 52.44562184865728,
+   "mean_dev_mrr10": 0.3334726619332625,
+   "per_dataset_hr10": {
+    "musique_32k": 75.98566308243727,
+    "qasper_64k": 18.952618453865338,
+    "novelhopqa": 21.06430155210643,
+    "loogle": 93.77990430622009
+   }
+  }
+ ],
+ "cr_field": [
+  {
+   "weights": {
+    "text": 1.0,
+    "ctx": 1.0
+   },
+   "key": "ctx=1,text=1",
+   "mean_dev_hr10": 56.35319348535428,
+   "mean_dev_mrr10": 0.36523393748898325,
+   "per_dataset_hr10": {
+    "musique_32k": 83.87096774193549,
+    "qasper_64k": 25.935162094763093,
+    "novelhopqa": 21.507760532150776,
+    "loogle": 94.09888357256779
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "ctx": 2.0
+   },
+   "key": "ctx=2,text=1",
+   "mean_dev_hr10": 56.272539486494125,
+   "mean_dev_mrr10": 0.36076472035478613,
+   "per_dataset_hr10": {
+    "musique_32k": 84.58781362007169,
+    "qasper_64k": 25.43640897755611,
+    "novelhopqa": 21.286031042128602,
+    "loogle": 93.77990430622009
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "ctx": 0.5
+   },
+   "key": "ctx=0.5,text=1",
+   "mean_dev_hr10": 55.86765682475773,
+   "mean_dev_mrr10": 0.35884931746401283,
+   "per_dataset_hr10": {
+    "musique_32k": 81.72043010752688,
+    "qasper_64k": 24.93765586034913,
+    "novelhopqa": 22.394678492239468,
+    "loogle": 94.41786283891547
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "ctx": 0.25
+   },
+   "key": "ctx=0.25,text=1",
+   "mean_dev_hr10": 54.26574530361968,
+   "mean_dev_mrr10": 0.3505848413002258,
+   "per_dataset_hr10": {
+    "musique_32k": 77.41935483870968,
+    "qasper_64k": 23.690773067331673,
+    "novelhopqa": 22.172949002217297,
+    "loogle": 93.77990430622009
+   }
+  }
+ ],
+ "rrf_v1": [
+  {
+   "weights": {
+    "text": 1.0,
+    "memory": 0.5,
+    "summary": 0.6
+   },
+   "key": "memory=0.5,summary=0.6,text=1",
+   "mean_dev_hr10": 52.549903138722094,
+   "mean_dev_mrr10": 0.2654740548340413,
+   "per_dataset_hr10": {
+    "musique_32k": 78.49462365591397,
+    "qasper_64k": 24.189526184538654,
+    "novelhopqa": 19.955654101995567,
+    "loogle": 87.5598086124402
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "memory": 0.5,
+    "summary": 0.15
+   },
+   "key": "memory=0.5,summary=0.15,text=1",
+   "mean_dev_hr10": 52.24902602652687,
+   "mean_dev_mrr10": 0.29389934152481134,
+   "per_dataset_hr10": {
+    "musique_32k": 73.47670250896059,
+    "qasper_64k": 23.19201995012469,
+    "novelhopqa": 20.620842572062084,
+    "loogle": 91.70653907496012
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "memory": 0.5,
+    "summary": 0.3
+   },
+   "key": "memory=0.5,summary=0.3,text=1",
+   "mean_dev_hr10": 51.86127130008317,
+   "mean_dev_mrr10": 0.28453390209835205,
+   "per_dataset_hr10": {
+    "musique_32k": 74.19354838709677,
+    "qasper_64k": 23.19201995012469,
+    "novelhopqa": 21.06430155210643,
+    "loogle": 88.99521531100478
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "memory": 1.0,
+    "summary": 0.15
+   },
+   "key": "memory=1,summary=0.15,text=1",
+   "mean_dev_hr10": 48.92295003044208,
+   "mean_dev_mrr10": 0.2692538110595469,
+   "per_dataset_hr10": {
+    "musique_32k": 72.75985663082437,
+    "qasper_64k": 21.197007481296758,
+    "novelhopqa": 16.4079822616408,
+    "loogle": 85.32695374800639
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "memory": 1.0,
+    "summary": 0.3
+   },
+   "key": "memory=1,summary=0.3,text=1",
+   "mean_dev_hr10": 48.836878176212565,
+   "mean_dev_mrr10": 0.2657145317269442,
+   "per_dataset_hr10": {
+    "musique_32k": 73.47670250896059,
+    "qasper_64k": 21.695760598503743,
+    "novelhopqa": 15.96452328159645,
+    "loogle": 84.21052631578947
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "memory": 1.0,
+    "summary": 0.6
+   },
+   "key": "memory=1,summary=0.6,text=1",
+   "mean_dev_hr10": 48.68894262903236,
+   "mean_dev_mrr10": 0.25813374149867957,
+   "per_dataset_hr10": {
+    "musique_32k": 74.91039426523297,
+    "qasper_64k": 22.443890274314214,
+    "novelhopqa": 15.74279379157428,
+    "loogle": 81.65869218500798
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "memory": 2.0,
+    "summary": 0.6
+   },
+   "key": "memory=2,summary=0.6,text=1",
+   "mean_dev_hr10": 43.78970130913412,
+   "mean_dev_mrr10": 0.23905156655719612,
+   "per_dataset_hr10": {
+    "musique_32k": 71.32616487455196,
+    "qasper_64k": 19.201995012468828,
+    "novelhopqa": 12.86031042128603,
+    "loogle": 71.77033492822966
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "memory": 2.0,
+    "summary": 0.15
+   },
+   "key": "memory=2,summary=0.15,text=1",
+   "mean_dev_hr10": 43.67659733932393,
+   "mean_dev_mrr10": 0.24310447245497846,
+   "per_dataset_hr10": {
+    "musique_32k": 69.17562724014337,
+    "qasper_64k": 20.448877805486283,
+    "novelhopqa": 12.195121951219512,
+    "loogle": 72.88676236044657
+   }
+  },
+  {
+   "weights": {
+    "text": 1.0,
+    "memory": 2.0,
+    "summary": 0.3
+   },
+   "key": "memory=2,summary=0.3,text=1",
+   "mean_dev_hr10": 43.41948176592693,
+   "mean_dev_mrr10": 0.24179542449647945,
+   "per_dataset_hr10": {
+    "musique_32k": 68.45878136200717,
+    "qasper_64k": 20.199501246882793,
+    "novelhopqa": 11.973392461197339,
+    "loogle": 73.04625199362042
+   }
+  }
+ ]
+}
