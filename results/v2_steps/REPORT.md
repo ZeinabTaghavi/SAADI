@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 18 Dec 2026, 22:53 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 18 Dec 2026, 23:10 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -12,6 +12,8 @@ Contents: [Progress log](#progress-log) · [Results table](#results-table) · [S
 | 18 Dec 2026, 22:30 | Inputs + S0 | Done | All inputs found (v1 states x4, probe states run 0 and 1b, 3,184 of 3,184 run 1b raw replies, CR contexts x4, E2b list). Study venv was gone: rebuilt in /mnt/cache/taghavi/saadi_v2/venv. S0: v1 reproduces the paper hit for hit on all 4 datasets; test split v1 HR@10 M 78.4, Q 27.4, N 21.2; live minus frozen 0 everywhere; probe cells 1-3: v1 3.3%, p1b 5.6%. | S1: per-word field scoring (BM25F), dev grid, primary.json before any test number. |
 | 18 Dec 2026, 22:45 | Reporting | Changed | The Google Doc cannot be written from the server (no signed-in account). By Zeinab's decision, results/v2_steps/REPORT.md on GitHub replaces the doc's "Progress log" and "Results table" from now on; it is rebuilt after every step. Open points sent to Zeinab: LooGLE state is 500-token (plan says 100); NovelHopQA has queries for 16 of 18 books (dev 7, test 9); GPUs now 0-3 only, so S5 and S6 run one after the other. | S1. |
 | 18 Dec 2026, 22:55 | S1 | Done, waiting for a decision | BM25F field scoring. The plan's first design fails on dev (saved v1 records are uncapped, up to 298 descriptions); with best-description items and text idf (dev-chosen): test M 82.0 (+3.5), Q 27.9 (+0.5), N 21.2 (+0.0), LooGLE -0.5; tied with CR as a field; live minus frozen about 0. Probe (p1b): 24.4% live vs 3.3% frozen (p < 0.001). Dev keep rule: DROP (NovelHopQA -0.67, limit -0.5). | Zeinab: S2 on top of v1 (rule) or of S1 (plan's S4 setting)? |
+| 18 Dec 2026, 23:05 | Decision | Taken | Zeinab: S2 on S1 scoring; S1 stays "dropped by the dev rule (-0.67 vs -0.5, 3 queries)". Because both bases are cheap, S2 runs on both v1 fusion and S1 (2x2). Working mode from now on: decide routine choices, log them here, stop only for rebuilds, a second look at test, deletions and S4. | NovelHopQA dev flips between v1 and S1, then S1b fixes on dev, then S2. |
+| 18 Dec 2026, 23:10 | S1b | Done | NovelHopQA gap = churn at the cutoff (9 lost at v1 ranks 7-10, 6 gained, 6 books; no shared trait); 342 of 451 dev queries missed by both (4.9 gold chunks each, strict rule). 5 query-time variants on dev (complementary credit, link strength, query-adaptive weight, entity-first, wide grid): none passes the keep rule; NovelHopQA stays -0.67 (same 3 queries); test changes within ±0.8 except entity-first (N -3.5). Decision: no S1b; S1 stays base for S2. | S2: one hop at query time, on v1 and on S1 (2x2), with the BM25 + RM3 control. |
 
 ## Results table
 
@@ -31,6 +33,11 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | S0 | p1b ledger | v1 (probe) | no state | no state | no state |  | 5.6 | probe +2.2 [-2.2, +6.7] | same as v1 | reference |
 | S1 | Per-word field scoring | v1 | 82.0 (**+3.5 [+0.8, +5.9]**) | 27.9 (+0.5 [-1.1, +2.2]) | 21.2 (+0.0 [-1.7, +2.0]) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M -0.5 [-1.1, +0.0] / Q +0.2 [-0.3, +0.9] / N -0.4 [-2.1, +1.3] / probe +21.1 | same as v1 (query time only) | drop (dev: above v1 on 2 of 4, worst -0.67) |
 | S1 (variant) | Field scoring, plan's first design (all descriptions in one field, idf over all fields) | v1 | 81.5 (+3.1 [+0.0, +5.8]) | 25.2 (**-2.1 [-3.8, -0.3]**) | 16.2 (**-5.0 [-7.3, -3.3]**) |  |  |  |  | drop (dev: NovelHopQA -7.9) |
+| S1b (variant) | S1 + complementary credit | v1 | 81.8 (**+3.4 [+0.5, +5.9]**) | 27.4 (+0.0 [-1.4, +1.4]) | 20.6 (-0.7 [-2.3, +0.7]) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M +0.0 / Q +0.0 / N +0.0 | same as v1 | not kept (dev: NovelHopQA -2.00) |
+| S1b (variant) | S1 + link strength | v1 | 82.0 (**+3.5 [+0.8, +5.9]**) | 27.9 (+0.5 [-1.1, +2.3]) | 21.2 (+0.0 [-1.7, +2.0]) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M -0.6 / Q +0.0 / N +0.0 | same as v1 | not kept (dev: NovelHopQA -0.67) |
+| S1b (variant) | S1 + query-adaptive memory weight | v1 | 82.1 (**+3.7 [+1.0, +6.0]**) | 28.1 (+0.8 [-0.8, +2.3]) | 21.2 (+0.0 [-1.7, +2.0]) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M +2.1 / Q +1.0 / N -0.2 | same as v1 | not kept (dev: NovelHopQA -0.67) |
+| S1b (variant) | S1 + entity-first ranking | v1 | 80.5 (+2.1 [-0.3, +4.6]) | 27.1 (-0.2 [-1.8, +1.4]) | 17.7 (**-3.5 [-6.5, -0.7]**) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M +0.0 / Q +0.3 / N +1.1 | same as v1 | not kept (dev: NovelHopQA -6.65) |
+| S1b (variant) | S1 + S1 on a wider weight grid | v1 | 82.0 (**+3.5 [+0.8, +5.9]**) | 27.9 (+0.5 [-1.1, +2.2]) | 21.2 (+0.0 [-1.7, +2.0]) |  | 24.4 (**+18.9 [+11.1, +27.8]**) | M -0.3 / Q -0.1 / N -0.2 | same as v1 | not kept (dev: NovelHopQA -0.67) |
 | control | BM25 (chunk text) | v1 | 75.4 (**-3.1 [-5.7, -0.5]**) | 22.7 (**-4.6 [-6.5, -2.6]**) | 20.1 (-1.1 [-2.1, +0.0]) |  | 3.3 |  | 0 | control |
 | control | S1 scoring, frozen records (own dev weights) | v1 | 80.0 (+1.6 [-0.6, +3.7]) | 27.3 (-0.1 [-1.6, +1.3]) | 21.7 (+0.4 [-0.9, +1.8]) |  | 3.3 |  |  | control |
 | control | Summary-only (text + level-1 summary, summary_only_idftext) | v1 | 81.0 (+2.6 [-0.3, +5.4]) | 26.1 (-1.3 [-3.1, +0.6]) | 19.7 (**-1.5 [-2.5, -0.6]**) |  | 3.3 |  |  | control |
@@ -118,4 +125,37 @@ Live minus frozen under S1 scoring, test (smaller of the two gaps): M -0.5 [-1.1
 7. **Cost.** No LLM call, no GPU, no rebuild; query time only. Dev grid (239 settings x 4 datasets) about 30 s, application to all states about 35 s on 40 CPU cores.
 
 8. **Files and command.** `bash experiments/v2_steps/S1/run_all.sh` (seed 42, CPU only). Code: `experiments/v2_steps/S1/scripts/s1.py`, `s1_report.py`, engine `experiments/v2_steps/common/v2/scorer.py` (switches `desc_mode`, `idf_fields`). Results: `results/v2_steps/primary.json` (+ `.sha256`), `results/v2_steps/S1/` (dev grid, numbers, the archived plan-design draft). Cache: `/mnt/cache/taghavi/saadi_v2/runs/S1/` (MANIFEST.md).
+
+### S1b report: query-time variants of S1 (attempt to fix the NovelHopQA dev gap)
+
+Source: [S1b_REPORT.md](S1b_REPORT.md)
+
+1. **What changed.** Five query-time switches on top of S1, each searched on dev with S1's weight grid times its own parameters, each run on live and frozen records by the same code: complementary credit (record fields score only words the chunk text does not match), link strength (record fields of chunks that do not name the record are scaled by γ), query-adaptive memory weight (record fields ×a if the query names a ledger record, ×b if not), entity-first ranking (chunks of the top-R records first, by text), and S1 on a wider grid (S1's best weights sat on the grid edge).
+
+2. **Expected movement (written before the run).** S1 missed the dev keep rule on NovelHopQA by 3 queries (-0.67 against -0.5). Expected: link strength or the query-adaptive weight recover those 3 queries (the lost ones sat at v1 ranks 7-10), complementary credit helps where records dilute the text, entity-first hurts multi-chunk questions. Real-data change from S1 within ±0.5; probe unchanged.
+
+   **Before the variants: what the flipped queries share** (`results/v2_steps/S1b/flips_novelhopqa.md`). 9 dev queries are lost (v1 ranks 7-10, S1 ranks 12-44) and 6 gained (v1 ranks 15-25, S1 ranks 2-10), spread over 6 of 7 books. The lost ones do not differ from the rest in query length (23 against 20 tokens), records linked to the gold chunk (5), size of those records (173 descriptions), names in the query (2.7) or overlap with the gold text (0.57 against 0.65). It is churn at the cutoff. The larger fact: 342 of 451 NovelHopQA dev queries are missed by both methods, and those have 4.9 gold chunks on average, so the strict rule (all chunks of a group in the top 10) dominates this dataset.
+
+3. **Setup.** Saved v1 states, no rebuild. Dev selection hashed in `results/v2_steps/S1b/primary_S1b.json` (sha256 `83e6bf69…1ac8b`), pushed (commit d8e71bd) before the test numbers. S1 = commit a1cd608.
+
+4. **Result.** Dev (difference from v1): no variant passes the keep rule; NovelHopQA stays at -0.67 under link strength, the query-adaptive weight and the wide grid (the same 3 queries), -2.0 under complementary credit and -6.7 under entity-first. Link strength at γ = 0.5 brings LooGLE dev to +0.0 and has the best dev mean (56.48 against S1's 56.44). Test, HR@10 (difference from v1; from S1):
+
+| Variant | MuSiQue-32K | QASPER-64K | NovelHopQA | LooGLE | Probe 1-3 live / frozen |
+|---|---|---|---|---|---|
+| S1 (reference) | 82.0 (**+3.5**) | 27.9 (+0.5) | 21.2 (+0.0) | 96.8 (-0.5) | 24.4 / 3.3 |
+| + complementary credit | 81.8 (**+3.4**; -0.2) | 27.4 (+0.0; -0.5) | 20.6 (-0.7; -0.7) | 96.5 (-0.8; -0.3) | 24.4 / 3.3 |
+| + link strength (γ 0.5) | 82.0 (**+3.5**; +0.0) | 27.9 (+0.5; +0.0) | 21.2 (+0.0; +0.0) | 96.8 (-0.5; +0.0) | 24.4 / 3.3 |
+| + query-adaptive weight (1 / 0.5) | 82.1 (**+3.7**; +0.2) | 28.1 (+0.8; +0.2) | 21.2 (+0.0; +0.0) | 96.8 (-0.6; -0.1) | 24.4 / 3.3 |
+| + entity-first (R 1) | 80.5 (+2.1; -1.4) | 27.1 (-0.2; -0.8) | 17.7 (**-3.5**; -3.5) | 96.3 (**-1.0**; -0.5) | 24.4 / 18.9 |
+| S1, wider grid | same setting as S1 | | | | |
+
+Live minus frozen stays within ±1 point on every variant and dataset except the query-adaptive weight on MuSiQue-32K against frozen with its own dev weights (+2.1); at the same weights it is -0.5. Complementary credit gives exactly +0.0 on all three datasets: its rankings do differ between live and frozen (377 of 621 MuSiQue-32K top 10s), but the hit flips cancel. Entity-first frozen reaches 18.9% on the probe: a record found by the query's name pulls in the gold chunk even with the frozen record, because the probe query names the record that holds form 2.
+
+5. **Reading.** The NovelHopQA dev gap of S1 is three queries of cutoff churn, and no query-time change moves it; it is inside the noise of a 451-query dev set over 7 books. The variants change the real-data numbers by at most ±0.8 except entity-first, which hurts multi-chunk questions as expected. None changes the probe result, which is carried by the field scoring itself. The query-adaptive weight is the only variant with a positive sign everywhere on test, but too small to matter, and it was not selected by the dev rule.
+
+6. **Decision.** No variant passes the keep rule; none becomes S1b. Each stays in the table as "not kept". S1 stays the base for S2 (Zeinab's decision), marked "dropped by the dev rule (-0.67 vs -0.5, 3 queries)".
+
+7. **Cost.** No LLM call, no GPU. Dev grid: 810 settings x 4 datasets in about 2 minutes; test application about 75 s on 60 cores.
+
+8. **Files and command.** `bash experiments/v2_steps/S1b/run_all.sh`. Code: `experiments/v2_steps/S1b/scripts/` (`flips.py`, `s1b.py`, `s1b_report.py`); engine switches `comp` and `rec_scale` in `common/v2/scorer.py`. Results: `results/v2_steps/S1b/`. Cache: `/mnt/cache/taghavi/saadi_v2/runs/S1b/`.
 

@@ -7,6 +7,7 @@ One line each: path, size, checksum (sha256; a directory: sha256 over its sorted
 |---|---|---|---|
 | /mnt/cache/taghavi/saadi_v2/runs/S0 | 61.3 MB | 308cb89f35fbbfbdd78a1fe397f9a464eaae47921e9907686731d440249f9564 | `bash experiments/v2_steps/S0/run_all.sh (v1, engine)` |
 | /mnt/cache/taghavi/saadi_v2/runs/S1 | 22.5 MB | 42bdc0f7173e1d86fbb9b1ff766b1c15efb49d4bac3a390bf96b0405cb71a3f8 | `bash experiments/v2_steps/S1/run_all.sh` |
+| /mnt/cache/taghavi/saadi_v2/runs/S1b | 35.9 MB | 6ed313cb1b267341618607a8f848b0903a7d0e37e33263e7f04130cd51a1ac53 | `bash experiments/v2_steps/S1b/run_all.sh` |
 | /mnt/cache/taghavi/saadi_v2/states/loogle | 5.0 MB | 3024912b0f72b9ae274a1a9bcff8f3be798e9826e63a64b2bc814255a8b7a756 | `bash experiments/v2_steps/S0/run_all.sh (extract --state loogle)` |
 | /mnt/cache/taghavi/saadi_v2/states/musique_32k | 10.4 MB | 8d29a5c5f682b99bcae59a99b09dd3e5bbdd7248a7e91814da0c1a1e3113a84a | `bash experiments/v2_steps/S0/run_all.sh (extract --state musique_32k)` |
 | /mnt/cache/taghavi/saadi_v2/states/novelhopqa | 9.8 MB | 1395067438cc4544d8afa72e99aa2cb49e125ea31bbfcc2564670c6941e07f0d | `bash experiments/v2_steps/S0/run_all.sh (extract --state novelhopqa)` |
