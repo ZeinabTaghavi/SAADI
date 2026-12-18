@@ -870,6 +870,92 @@
   "sentence": "On v1 fusion the same hop helps the probe even more (53%) but costs 4 to 5 points on QASPER-64K and NovelHopQA, because v1 can only add the names at full weight."
  },
  {
+  "id": "S2b",
+  "order": 42,
+  "step": "S2b (variant)",
+  "change": "+ gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions",
+  "kind": "variant",
+  "vs": "S1 (base)",
+  "cells": {
+   "musique_32k": {
+    "value": 82.6086956521739,
+    "diff": {
+     "diff": 0.644122383252818,
+     "lo": -0.7961783439490446,
+     "hi": 2.066854930989437,
+     "n_queries": 621,
+     "n_docs": 31,
+     "p_two_sided": 0.432,
+     "a": 82.6086956521739,
+     "b": 81.96457326892109,
+     "mcnemar": {
+      "n10": 11,
+      "n01": 7,
+      "p": 0.480682373046875
+     }
+    }
+   },
+   "qasper_64k": {
+    "value": 27.57510729613734,
+    "diff": {
+     "diff": -0.3218884120171674,
+     "lo": -1.3378299689440993,
+     "hi": 0.5688444105825369,
+     "n_queries": 932,
+     "n_docs": 16,
+     "p_two_sided": 0.6058,
+     "a": 27.57510729613734,
+     "b": 27.896995708154503,
+     "mcnemar": {
+      "n10": 13,
+      "n01": 16,
+      "p": 0.711071103811264
+     }
+    }
+   },
+   "novelhopqa": {
+    "value": 21.444201312910284,
+    "diff": {
+     "diff": 0.2188183807439825,
+     "lo": -0.4878346949728666,
+     "hi": 0.9302325581395349,
+     "n_queries": 457,
+     "n_docs": 9,
+     "p_two_sided": 0.767,
+     "a": 21.444201312910284,
+     "b": 21.2253829321663,
+     "mcnemar": {
+      "n10": 2,
+      "n01": 1,
+      "p": 1.0
+     }
+    }
+   },
+   "probe": {
+    "value": 38.88888888888889,
+    "diff": {
+     "diff": 14.444444444444445,
+     "lo": 7.777777777777778,
+     "hi": 22.22222222222222,
+     "n_queries": 90,
+     "n_docs": 90,
+     "p_two_sided": 0.0,
+     "a": 38.88888888888889,
+     "b": 24.444444444444443,
+     "mcnemar": {
+      "n10": 13,
+      "n01": 0,
+      "p": 0.000244140625
+     }
+    }
+   },
+   "live_minus_frozen": "M +0.3 / Q +0.6 / N +0.0 / probe +35.6",
+   "calls": "same as v1 (query time only)"
+  },
+  "decision": "keep by its dev rule (dev mean 57.0 vs S1 56.4, S2 55.6); not the plan's primary",
+  "sentence": "Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0)."
+ },
+ {
   "id": "C_bm25",
   "order": 900,
   "step": "control",
