@@ -1,0 +1,10 @@
+[S1b-learned 00:16:43] features musique_32k: 279 dev queries
+[S1b-learned 00:16:44] features qasper_64k: 401 dev queries
+[S1b-learned 00:16:47] features novelhopqa: 451 dev queries
+[S1b-learned 00:16:47] features loogle: 627 dev queries
+[S1b-learned 00:16:51] C=0.001: out-of-fold dev HR@10 82.08 24.19 20.84 94.10 mean 55.30
+[S1b-learned 00:16:54] C=0.01: out-of-fold dev HR@10 82.44 23.94 21.29 93.94 mean 55.40
+[S1b-learned 00:16:57] C=0.1: out-of-fold dev HR@10 82.80 23.94 21.06 93.94 mean 55.43
+[S1b-learned 00:16:59] C=1: out-of-fold dev HR@10 82.80 23.94 21.06 93.94 mean 55.43
+[S1b-learned 00:17:01] C=10: out-of-fold dev HR@10 82.80 23.94 21.06 93.94 mean 55.43
+[S1b-learned 00:17:02] C=0.1; coef {'s1': np.float32(1.185), 'text': np.float32(-0.043), 'name': np.float32(0.004), 'desc': np.float32(0.045), 'sum': np.float32(-0.198)}; diff vs v1 dev {'musique_32k': 6.81, 'qasper_64k': 0.75, 'novelhopqa': -1.77, 'loogle': -0.8}; keep=False
