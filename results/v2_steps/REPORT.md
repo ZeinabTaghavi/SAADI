@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 21 Dec 2026, 16:28 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 21 Dec 2026, 16:31 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -22,6 +22,7 @@ Contents: [Progress log](#progress-log) · [Results table](#results-table) · [S
 | 21 Dec 2026, 16:00 | S3 (mining) | Running | Pass 1 (thinking on) finished 19 Dec 01:11, but 34 of 60 windows looped in their reasoning and returned no list; 19 gave lists, 44 pairs pass every quote check. The session ended after pass 1 (nothing ran 19-21 Dec). Decision: pass 2 on all 60 windows in non-thinking mode with presence penalty 1.5; the alias table is the union of both passes, every pair still checked by code. New: results/v2_steps/ZEINABS_INSTRUCTIONS.md, read and answered hourly. | Verify, build swapped questions, score; S4 report. |
 | 21 Dec 2026, 16:40 | S3 | Done | 66 code-checked alias pairs (of 397 proposed), 286 swap items on 200 real questions. Swap costs BM25 1.4 (saved state) to 3.5 points (probe build); S1/S2 lose 0-1.4 on the probe build (S2 drop - BM25 drop -3.5 [-6.0, -1.0]) but frozen records protect as well. Live - frozen on swapped questions: +3.8 (S2) where the link comes after the gold, -5.3 where it comes before; not significant (McNemar 0.06 / 0.03, about 30 hits per group). 50-row hand check waiting for Zeinab. | S4 decision report, then stop for Zeinab. |
 | 21 Dec 2026, 16:55 | S4 | Done, waiting | YELLOW. Green fails (bridge list live - frozen: M -2.3, Q +0.6, N +0.0 under S2; S2b -1.2 / +1.2 / +0.4). Yellow passes all four checks (probe 42.2% live, +38.9 over frozen and over BM25 + RM3, cell 5: 0). Alias-swap: +3.8 live - frozen where the link comes late, not significant. Report: results/v2_steps/S4_REPORT.md. | Wait for Zeinab: continue on yellow? S2 or S2b as primary? Meanwhile prepare S5's offline check and the 70-pair labelling sheet (no rebuild). |
+| 21 Dec 2026, 17:30 | S5 (prep, no build) | Running | Pending identity pairs from run 1b's logs: 3,783 (1,110 rejected SAME AS, 2,268 NEW records naming a shown record, 405 model aliases sharing no token), about 1.2 per chunk; 64 probe SAME pairs for the recall gate. Diagnostics: at the far reveal the record was in the prompt for 17 of 30 but only 3 joined (8 never, 6 wrong way); 9 of 12 joins without a gold link are title duplicates (Doctor Sinchipuma / Sinchipuma). Indexing model downloading (not on this server). | Offline check on GPUs 0-3, then the labelling sheet for Zeinab. |
 
 ## Results table
 

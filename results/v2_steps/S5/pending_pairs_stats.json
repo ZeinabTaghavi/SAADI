@@ -1,0 +1,17 @@
+{
+ "pairs": 3783,
+ "by_source": {
+  "rejected_same_as": 1110,
+  "new_names_shown": 2268,
+  "model_alias": 405
+ },
+ "by_set": {
+  "real": 3605,
+  "probe": 178
+ },
+ "probe_gold": {
+  "DIFFERENT": 114,
+  "SAME": 64
+ },
+ "real_hard_hint": 855
+}
