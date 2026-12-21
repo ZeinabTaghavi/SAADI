@@ -961,6 +961,75 @@
   "sentence": "Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0)."
  },
  {
+  "id": "T3_stack",
+  "order": 61,
+  "step": "T3 (target 3, variant)",
+  "change": "S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking)",
+  "kind": "variant",
+  "vs": "S1 + RM3 (control)",
+  "cells": {
+   "musique_32k": {
+    "value": 83.41384863123994,
+    "diff": {
+     "diff": 0.8051529790660226,
+     "lo": -0.32310177705977383,
+     "hi": 1.951219512195122,
+     "n_queries": 621,
+     "n_docs": 31,
+     "p_two_sided": 0.2294,
+     "a": 83.41384863123994,
+     "b": 82.6086956521739,
+     "mcnemar": {
+      "n10": 9,
+      "n01": 4,
+      "p": 0.266845703125
+     }
+    }
+   },
+   "qasper_64k": {
+    "value": 29.07725321888412,
+    "diff": {
+     "diff": -0.5364806866952789,
+     "lo": -1.733493446226492,
+     "hi": 0.43859649122807015,
+     "n_queries": 932,
+     "n_docs": 16,
+     "p_two_sided": 0.3778,
+     "a": 29.07725321888412,
+     "b": 29.613733905579398,
+     "mcnemar": {
+      "n10": 10,
+      "n01": 15,
+      "p": 0.42435622215270996
+     }
+    }
+   },
+   "novelhopqa": {
+    "value": 21.444201312910284,
+    "diff": {
+     "diff": 0.2188183807439825,
+     "lo": -0.7026587684254029,
+     "hi": 1.1933174224343674,
+     "n_queries": 457,
+     "n_docs": 9,
+     "p_two_sided": 0.8156,
+     "a": 21.444201312910284,
+     "b": 21.2253829321663,
+     "mcnemar": {
+      "n10": 3,
+      "n01": 2,
+      "p": 1.0
+     }
+    }
+   },
+   "probe": "not run",
+   "live_minus_frozen": "not run (query-time stack; hop part as S2b)",
+   "calls": "same as v1 (query time only)"
+  },
+  "decision": "not adopted on dev (QASPER dev -1.0 [-2.7, +0.3] vs S1 + RM3, under the -1.0 margin); test printed once",
+  "sentence": "Target 3: the hop and RM3 were stacked in one query. On test it gives the best MuSiQue-32K so far (83.4, +0.8 over S1 + RM3, +5.0 over v1) and is 0.5 below S1 + RM3 on QASPER-64K [-1.7, +0.4]; on dev it missed the QASPER no-harm margin, so it is not adopted. Memory feedback (records of the top 10 as feedback) and a specificity-gated hop were dropped on dev."
+ },
+ {
   "id": "C_bm25",
   "order": 900,
   "step": "control",

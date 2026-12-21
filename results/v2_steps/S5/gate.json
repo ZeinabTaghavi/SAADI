@@ -1,0 +1,68 @@
+{
+ "answers_all": {
+  "NO": 3062,
+  "UNPARSED": 258,
+  "YES": 423,
+  "UNSURE": 40
+ },
+ "answers_by_source": {
+  "rejected_same_as": {
+   "NO": 881,
+   "YES": 169,
+   "UNPARSED": 57,
+   "UNSURE": 3
+  },
+  "new_names_shown": {
+   "NO": 1938,
+   "UNPARSED": 179,
+   "YES": 115,
+   "UNSURE": 36
+  },
+  "model_alias": {
+   "NO": 243,
+   "UNPARSED": 22,
+   "YES": 139,
+   "UNSURE": 1
+  }
+ },
+ "probe": {
+  "same_pairs": 50,
+  "recall_yes": 0.24,
+  "different_pairs": 128,
+  "false_yes": 5,
+  "answers_same": {
+   "YES": 12,
+   "NO": 31,
+   "UNPARSED": 4,
+   "UNSURE": 3
+  },
+  "same_by_family": {
+   "A": {
+    "same": 36,
+    "yes": 6
+   },
+   "B": {
+    "same": 14,
+    "yes": 6
+   },
+   "C": {
+    "same": 0,
+    "yes": 0
+   },
+   "D": {
+    "same": 0,
+    "yes": 0
+   }
+  },
+  "owner_of_pairs": 14,
+  "yes_on_owner_of": 0
+ },
+ "real": {
+  "pairs": 3605,
+  "yes": 406
+ },
+ "gate": {
+  "probe_recall_ok": false,
+  "real": "waiting for Zeinab's labels (label_sheet_real_pairs.md)"
+ }
+}

@@ -46,6 +46,9 @@ def persona_forms() -> dict:
     return out
 
 
+FAMILY = {json.loads(l)["persona_id"]: json.loads(l).get("family") for l in open(registry.PROBE_PERSONAS)}
+
+
 def persona_of(book: str, name: str, pf: dict) -> str | None:
     t = toks(name)
     for k, pid in pf.get(book, {}).items():
@@ -114,6 +117,12 @@ def main() -> int:
         if px or py:
             p["gold"] = "SAME" if (px and px == py) else "DIFFERENT"
             p["set"] = "probe"
+            p["family"] = FAMILY.get(px or py)
+            if p["gold"] == "SAME" and FAMILY.get(px) == "D":
+                # family D links a person to the boat they own ("Where was Zubayrid's boat?"): two entities, not one.
+                # Fixed 21 Dec: these pairs were labelled SAME before; for an identity check they are related-but-different.
+                p["gold"] = "DIFFERENT"
+                p["probe_relation"] = "owner_of"
         else:
             p["gold"] = None
             p["set"] = "real"

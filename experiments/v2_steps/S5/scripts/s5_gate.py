@@ -39,20 +39,38 @@ def read_labels() -> dict[str, str]:
 
 def main() -> int:
     pairs = {json.loads(l)["pair_id"]: json.loads(l) for l in (OUT / "pending_pairs.jsonl").open()}
-    ans = {json.loads(l)["pair_id"]: json.loads(l)["answer"] for l in (OUT / "check_answers.jsonl").open()}
+    import sys
+    sfx = "_v2" if "v2" in sys.argv[1:] else ""
+    ans = {json.loads(l)["pair_id"]: json.loads(l)["answer"] for l in (OUT / f"check_answers{sfx}.jsonl").open()}
     probe = [p for p in pairs.values() if p["set"] == "probe"]
     same = [p for p in probe if p["gold"] == "SAME"]
     diff = [p for p in probe if p["gold"] == "DIFFERENT"]
     recall = sum(ans[p["pair_id"]] == "YES" for p in same) / max(1, len(same))
+    by_family = {f: {"same": sum(p.get("family") == f for p in same), "yes": sum(p.get("family") == f and ans[p["pair_id"]] == "YES" for p in same)} for f in "ABCD"}
+    owner = [p for p in diff if p.get("probe_relation") == "owner_of"]
     probe_false_yes = sum(ans[p["pair_id"]] == "YES" for p in diff)
     real = [p for p in pairs.values() if p["set"] == "real"]
     real_yes = sorted([p for p in real if ans[p["pair_id"]] == "YES"], key=lambda p: (p["book"], p["step"] or 0, p["pair_id"]))
     res = {"answers_all": dict(Counter(ans.values())), "answers_by_source": {s: dict(Counter(ans[p["pair_id"]] for p in pairs.values() if p["source"] == s)) for s in ("rejected_same_as", "new_names_shown", "model_alias")},
-           "probe": {"same_pairs": len(same), "recall_yes": recall, "different_pairs": len(diff), "false_yes": probe_false_yes, "answers_same": dict(Counter(ans[p["pair_id"]] for p in same))},
+           "probe": {"same_pairs": len(same), "recall_yes": recall, "different_pairs": len(diff), "false_yes": probe_false_yes, "answers_same": dict(Counter(ans[p["pair_id"]] for p in same)), "same_by_family": by_family,
+                     "owner_of_pairs": len(owner), "yes_on_owner_of": sum(ans[p["pair_id"]] == "YES" for p in owner)},
            "real": {"pairs": len(real), "yes": len(real_yes)}}
     labels = read_labels()
     first40 = real_yes[:40]
-    if not labels:
+    prov = OUT / "labels_provisional.jsonl"
+    if not labels and prov.exists() and SHEET.exists():
+        # Zeinab's labels are missing: provisional labels from Qwen3.5-27B (not the indexing model); the verdict is marked provisional.
+        pl = {json.loads(l)["pair_id"]: json.loads(l)["label"] for l in prov.open()}
+        partb = [l.split("|")[2].strip() for l in SHEET.read_text().splitlines() if "| B |" in l]
+        extra = sorted((p["pair_id"] for p in real if p.get("hard_negative_hint") and p["pair_id"] not in partb), key=lambda x: random.Random(registry.SEED + hash(x) % 997).random())
+        hardneg = [pid for pid in partb + extra if pl.get(pid) == "D"][:30]
+        wrong40 = sum(pl.get(p["pair_id"]) == "D" for p in first40)
+        unlabelled40 = sum(p["pair_id"] not in pl for p in first40)
+        yes_on_hard = sum(ans[pid] == "YES" for pid in hardneg)
+        ok = wrong40 <= 4 and len(hardneg) >= 30 and yes_on_hard <= 2 and recall >= 0.70
+        res["gate"] = {"labels": "PROVISIONAL (Qwen3.5-27B)", "wrong_in_first_40_yes": wrong40, "first_40_unlabelled": unlabelled40, "hard_negatives_labelled": len(hardneg),
+                       "yes_on_hard_negatives": yes_on_hard, "probe_recall": recall, "build": ok}
+    elif not labels:
         rng = random.Random(registry.SEED)
         hard_pool = [p for p in real if p.get("hard_negative_hint") and p["pair_id"] not in {q["pair_id"] for q in first40}]
         hard = rng.sample(hard_pool, min(45, len(hard_pool)))
@@ -74,7 +92,7 @@ def main() -> int:
         yes_on_hard = sum(ans[pid] == "YES" for pid in hardneg)
         ok = wrong40 <= 4 and len(hardneg) >= 30 and yes_on_hard <= 2 and recall >= 0.70
         res["gate"] = {"wrong_in_first_40_yes": wrong40, "hard_negatives_labelled": len(hardneg), "yes_on_hard_negatives": yes_on_hard, "probe_recall": recall, "build": ok}
-    (OUT / "gate.json").write_text(json.dumps(res, indent=1))
+    (OUT / f"gate{sfx}.json").write_text(json.dumps(res, indent=1))
     print(json.dumps(res, indent=1))
     return 0
 

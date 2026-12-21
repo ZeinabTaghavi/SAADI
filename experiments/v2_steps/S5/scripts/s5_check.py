@@ -23,6 +23,36 @@ SEED = 42
 MAX_PER_CALL = 3
 
 SYSTEM = "You decide whether two names in a novel refer to the same individual. Answer only from the text you are given."
+
+# Check v2 (21 Dec, written after v1 failed the probe-recall gate and before any v2 number): one pair per call, and
+# the passage where the pending link arose is shown (v1 showed only each record's first description).
+PROMPT_V2 = """Book: {book}
+
+Passage:
+"{passage}"
+
+X = "{x}" — {xs}
+Y = "{y}"{ya} — {ys}
+
+Using the passage and the descriptions, are X and Y two names for the same individual? Answer NO if they are two related individuals (for example a wife and her husband, a father and his son, a house and its owner).
+
+Answer with one word: YES, NO or UNSURE."""
+
+
+def build_calls_v2(pairs: list[dict]) -> list[dict]:
+    from s5_evidence import evidence
+
+    calls = []
+    for p in pairs:
+        user = PROMPT_V2.format(book=BOOKS.get(p["book"], p["book"]), passage=ctx(evidence(p), 700), x=p["x"], xs=ctx(p["x_sentence"]), y=p["y"],
+                                ya=f" (also called {', '.join(p['y_aliases'][:4])})" if p["y_aliases"] else "", ys=ctx(p["y_sentence"]))
+        calls.append({"book": p["book"], "key": p["chunk_id"] or f"alias:{p['y']}", "pair_ids": [p["pair_id"]], "user": user})
+    return calls
+
+
+def parse_v2(text: str) -> str:
+    m = re.search(r"\b(YES|NO|UNSURE)\b", text.upper())
+    return m.group(1) if m else "UNPARSED"
 PROMPT = """Book: {book}
 
 For each numbered pair, decide whether X and Y are the same individual (one person, place or thing called by two names), not two related individuals (for example a wife and her husband, a father and his son, a house and its owner).
@@ -69,12 +99,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-path", required=True)
     ap.add_argument("--tp", type=int, default=4)
+    ap.add_argument("--version", default="v1", choices=("v1", "v2"))
     a = ap.parse_args()
+    sfx = "" if a.version == "v1" else "_v2"
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
 
     pairs = [json.loads(l) for l in (OUT / "pending_pairs.jsonl").open()]
-    calls = build_calls(pairs)
+    calls = build_calls(pairs) if a.version == "v1" else build_calls_v2(pairs)
     tok = AutoTokenizer.from_pretrained(a.model_path)
     prompts = [tok.apply_chat_template([{"role": "system", "content": SYSTEM}, {"role": "user", "content": c["user"]}], tokenize=False, add_generation_prompt=True) for c in calls]
     n_in = [len(tok.encode(p, add_special_tokens=False)) for p in prompts]
@@ -86,14 +118,14 @@ def main() -> int:
     CACHE.mkdir(parents=True, exist_ok=True)
     ans = {}
     n_out = 0
-    with (CACHE / "check_raw.jsonl").open("w") as fh:
+    with (CACHE / f"check_raw{sfx}.jsonl").open("w") as fh:
         for c, o, ni in zip(calls, outs, n_in):
             t = o.outputs[0].text
             n_out += len(o.outputs[0].token_ids)
             fh.write(json.dumps({**c, "reply": t, "n_in": ni, "n_out": len(o.outputs[0].token_ids)}) + "\n")
-            for pid, v in zip(c["pair_ids"], parse(t, len(c["pair_ids"]))):
+            for pid, v in zip(c["pair_ids"], parse(t, len(c["pair_ids"])) if a.version == "v1" else [parse_v2(t)]):
                 ans[pid] = v
-    with (OUT / "check_answers.jsonl").open("w") as fh:
+    with (OUT / f"check_answers{sfx}.jsonl").open("w") as fh:
         for p in pairs:
             fh.write(json.dumps({"pair_id": p["pair_id"], "answer": ans.get(p["pair_id"], "UNPARSED")}) + "\n")
     print(f"[S5] {len(calls)} calls in {time.time() - t0:.0f} s; input {sum(n_in)}, output {n_out} tokens", flush=True)

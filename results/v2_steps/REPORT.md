@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 21 Dec 2026, 16:49 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 21 Dec 2026, 16:58 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -26,6 +26,7 @@ Contents: [Progress log](#progress-log) · [Results table](#results-table) · [S
 | 21 Dec 2026, 16:34 | Working mode | Started | Zeinab's new mode: no stops, improvement loop per target, 4 rebuilds allowed. Decision: run S3 part 3 even though 286 items exist, because the existing swaps barely matter for retrieval (BM25 drop 1.4); LLM-written questions from a gold sentence with form A make the name matter. Provisional alias labels from Qwen3.5-27B (not the indexing model). GPU jobs moved to a nohup queue. | Score part 3; target-2 loop. |
 | 21 Dec 2026, 16:44 | Target 2, loop 1 | Running | Oracle on dev: later information in the records can add at most +0.0 / +1.2 / +0.9 HR@10 (MuSiQue / QASPER / NovelHopQA) against +21.1 on the probe; the null is a property of the benchmarks. Three idea/judge rounds: build a DetectiveQA dev gate (real novels, clues at 32% of the book, reveal at 83%); split and gate fixed before the build. Decision: the gate build is counted as rebuild 1 of 4 (honest count). | DetectiveQA dev build queued after S3 part 3 and the S5 check. |
 | 21 Dec 2026, 16:49 | Target 1 (S3 part 3 + S4) | Done | 162 LLM-written alias-swap items from 52 pairs (provisional pair labels from Qwen3.5-27B: 49 YES, 17 NO). Where the name matters the swap costs BM25 24.7 points, S1 18.5, S2b 17.3, v1 30.9; frozen records protect as much as live (live-frozen within ±1.3). S4 stays yellow; S2b is the default hop. | Target 2 DetectiveQA gate (queued), target 3 loop round 2. |
+| 21 Dec 2026, 16:58 | Target 3 | Done (loop 1) | RM3 beats the hop on QASPER because the questions name no entity: the hop pivots on generic records, and memory feedback is worse than RM3 (-1.7 dev, dropped by its pre-check). G-hop lost MuSiQue (-1.8). The stack S1 + RM3 + S2b was not adopted on dev (QASPER -1.0), but its one test print is the best MuSiQue-32K so far (83.4, +5.0 over v1) and -0.5 vs RM3 on QASPER. | S5 check v2 + provisional labels queued after the DetectiveQA build. |
 
 ## Results table
 
@@ -54,6 +55,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | S2 | + one hop through the memory (on S1) | S1 (base) | 82.0 (+0.0 [-1.6, +1.6]) | 28.2 (+0.3 [-0.6, +1.3]) | 20.6 (-0.7 [-2.0, +0.6]) | 19.9 (drop +0.7 [+0.0, +2.0]) | 42.2 (**+17.8 [+10.0, +25.6]**) | M -0.3 [-1.5, +0.8] / Q +1.0 [-0.1, +2.0] / N -1.1 [-2.2, +0.0] / probe +38.9 | same as v1 (query time only) | keep by the plan's rule (dev: beats BM25 + RM3 on MuSiQue-32K); costs about 1 point against S1 on real dev data |
 | S2 (2x2) | + one hop on v1 fusion (names at weight 1) | v1 | 77.5 (-1.0 [-3.4, +1.3]) | 22.0 (**-5.4 [-7.7, -3.0]**) | 17.1 (**-4.2 [-7.9, -1.1]**) |  | 53.3 |  |  | information (2x2) |
 | S2b (variant) | + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions | S1 (base) | 82.6 (+0.6 [-0.8, +2.1]) | 27.6 (-0.3 [-1.3, +0.6]) | 21.4 (+0.2 [-0.5, +0.9]) | 19.6 (drop **+2.4 [+0.6, +5.2]**) | 38.9 (**+14.4 [+7.8, +22.2]**) | M +0.3 / Q +0.6 / N +0.0 / probe +35.6 | same as v1 (query time only) | keep by its dev rule (dev mean 57.0 vs S1 56.4, S2 55.6); not the plan's primary |
+| T3 (target 3, variant) | S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking) | S1 + RM3 (control) | 83.4 (+0.8 [-0.3, +2.0]) | 29.1 (-0.5 [-1.7, +0.4]) | 21.4 (+0.2 [-0.7, +1.2]) |  | not run | not run (query-time stack; hop part as S2b) | same as v1 (query time only) | not adopted on dev (QASPER dev -1.0 [-2.7, +0.3] vs S1 + RM3, under the -1.0 margin); test printed once |
 | control | BM25 (chunk text) | v1 | 75.4 (**-3.1 [-5.7, -0.5]**) | 22.7 (**-4.6 [-6.5, -2.6]**) | 20.1 (-1.1 [-2.1, +0.0]) | 19.2 (drop +1.4 [+0.0, +5.3]) | 3.3 |  | 0 | control |
 | control | S1 scoring, frozen records (own dev weights) | v1 | 80.0 (+1.6 [-0.6, +3.7]) | 27.3 (-0.1 [-1.6, +1.3]) | 21.7 (+0.4 [-0.9, +1.8]) | 19.6 (drop **+3.5 [+1.5, +7.1]**) | 3.3 |  |  | control |
 | control | Summary-only (text + level-1 summary, summary_only_idftext) | v1 | 81.0 (+2.6 [-0.3, +5.4]) | 26.1 (-1.3 [-3.1, +0.6]) | 19.7 (**-1.5 [-2.5, -0.6]**) |  | 3.3 |  |  | control |
@@ -78,6 +80,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 - **S2, + one hop through the memory (on S1).** Adding up to 8 names reached through records named in the query (weight 0.25) lifts the probe from 24.4% to 42.2% (frozen hop 3.3%) and recovers 26 of the 39 wrong-direction joins, but is neutral on real data (+0.0 / +0.3 / -0.7) and loses to S1 + RM3 there.
 - **S2 (2x2), + one hop on v1 fusion (names at weight 1).** On v1 fusion the same hop helps the probe even more (53%) but costs 4 to 5 points on QASPER-64K and NovelHopQA, because v1 can only add the names at full weight.
 - **S2b (variant), + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions.** Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0).
+- **T3 (target 3, variant), S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking).** Target 3: the hop and RM3 were stacked in one query. On test it gives the best MuSiQue-32K so far (83.4, +0.8 over S1 + RM3, +5.0 over v1) and is 0.5 below S1 + RM3 on QASPER-64K [-1.7, +0.4]; on dev it missed the QASPER no-harm margin, so it is not adopted. Memory feedback (records of the top 10 as feedback) and a specificity-gated hop were dropped on dev.
 
 ### Notes
 

@@ -10,8 +10,8 @@
   "probe": 178
  },
  "probe_gold": {
-  "DIFFERENT": 114,
-  "SAME": 64
+  "DIFFERENT": 128,
+  "SAME": 50
  },
  "real_hard_hint": 855
 }
