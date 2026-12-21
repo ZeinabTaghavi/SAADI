@@ -33,7 +33,11 @@ def build() -> str:
         "This file replaces the plan document's \"Progress log\" and \"Results table\" sections during the run; "
         "it is rebuilt from the step files after every step.",
         "",
-        "Contents: [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)",
+        "Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)",
+        "",
+        "## Summary",
+        "",
+        _body(RESULTS / "SUMMARY.md", drop_title=True, levels=1) if (RESULTS / "SUMMARY.md").exists() else "(written at the end of the run)",
         "",
         "## Progress log",
         "",

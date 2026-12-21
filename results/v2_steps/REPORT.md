@@ -1,8 +1,39 @@
 # SAADI v2: run report
 
-Updated 21 Dec 2026, 18:26 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 21 Dec 2026, 19:09 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
-Contents: [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
+Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
+
+## Summary
+
+**Question of the run.** Can the method update make SAADI's entity memory pay off on real data, and in particular can the memory's *state* (records that improve as the book is read) be shown on real text, which was the main reason for the rejection?
+
+**Answer in one paragraph.**
+- **Scoring helps, and it is the only real-data gain.** Scoring each word against the chunk and its linked records (S1) gives +3.5 HR@10 on MuSiQue-32K test over v1. With RM3 it reaches 82.6 / 29.6 / 21.2 (MuSiQue-32K / QASPER-64K / NovelHopQA).
+- **No v2 setting beats Contextual Retrieval once both use RM3.** S1 + RM3 minus CR + RM3 is +0.3 / +0.0 / -1.3, all intervals across zero. Within margins fixed on dev it is non-inferior to CR + RM3, but that result is exploratory.
+- **The memory's state does not show on real data.** Live minus frozen records is about 0 on every benchmark. An oracle bound shows it cannot be larger than about +1 there. On DetectiveQA, a real corpus built around late reveals, the gain is +0.1 with an oracle of +2.2. The stateful mechanism is real only where the query uses a name the text gives the passage later: on the bridge probe the hop reaches 42%, against 3% with frozen records.
+- **The reviewers' conclusion holds, now measured.** We say it plainly: the memory matches CR on real benchmarks, and its distinctive advantage is shown only on controlled data.
+
+**What each step showed.**
+- **S0.** v1 reproduces the paper (96.5 / 77.7 / 26.1 / 22.0); dev and test splits fixed.
+- **S1.** Field scoring: +3.5 on MuSiQue-32K test, about 0 elsewhere; probe 3.3% → 24.4%. It misses its dev keep rule on NovelHopQA by 3 queries.
+- **S2 / S2b.** One hop through the memory: probe 42.2% (S2) and 38.9% (S2b, gated). On real data the hop costs about 1 point (S2) or nothing (S2b).
+- **S3.** Alias swap: field scoring protects against renamed questions, but frozen records protect as much as live ones, because the model knows the aliases of famous books.
+- **S4.** Decision: yellow (probe yes, real data no). Continued with S2b as the default hop.
+- **Target 2 (stateful gap).** Oracle bound of at most +1.2 on the benchmarks. DetectiveQA dev gate failed (oracle +2.2 < +3.0), so its test build was not spent. Late information reaches the records as generic words ("kill", "motive"), not names.
+- **Target 3 (QASPER).** RM3 beats the hop because QASPER questions name no entity. The memory's own words are worse feedback than the paper's text. Stack S1 + RM3 + S2b: MuSiQue-32K 83.4 (best number of the run), not adopted (QASPER dev -1.0).
+- **Target 6 (tie with CR).** The earlier QASPER "+2.1 over CR" was RM3's gain. No setting is ahead of CR + RM3. The memory and CR miss different questions (hit union +3.9 / +2.9 over the control union), but no tested fusion uses that.
+- **S5 (identity check).** Both offline gates failed:
+  - probe recall 24-26% against 70%, partly a passage bug (fixed: 42 of 50 pairs now carry their evidence);
+  - real-pair precision about 0.73 (provisional labels).
+  - S5's rebuild was not spent. An offline merge test on the NovelHopQA dev books measures whether merges help retrieval at all: merging every candidate gives -0.7. *(Remaining arms pending.)*
+- **S6 (500-token windows).** *(pending)* Retrieval stays at 100-token chunks.
+  - Output budget raised to 8,192 tokens, because the published 2,048 cut most window replies.
+  - Calls are about 18% of v1's.
+  - Non-inferiority against CR + RM3 is pre-registered on S6 + RM3.
+
+**Rebuilds used:** 1 of 4 (DetectiveQA dev gate), plus S6's test build if its check passes.
+**Next with another day:** *(to be written)*.
 
 ## Progress log
 
@@ -31,6 +62,8 @@ Contents: [Progress log](#progress-log) · [Results table](#results-table) · [S
 | 21 Dec 2026, 17:20 | Target 6 (tie with CR), loop 1 | Done | Plain answer: no v2 setting is ahead of CR. The QASPER +2.1 was RM3's (CR + RM3 control added; S1 + RM3 minus CR + RM3 on test: +0.3 / +0.0 / -1.3). Memory and CR miss different questions (union +3.9/+2.9 over the control union), but RRF does not use it. Non-inferiority margins fixed on dev and hashed (MuSiQue 3.71, QASPER 1.86); S1 + RM3 passes them (exploratory). DetectiveQA novels all fit CR's window, so the long-book regime does not occur there. | DetectiveQA gate when its build ends; S5 check v2; S6 (confirmatory non-inferiority on S6 + RM3). |
 | 21 Dec 2026, 17:27 | S6 prep | Ready | Token ledger added to the build backend (opt-in, outputs unchanged) for S6's cost model; S6 settings hashed (primary_S6.json) before any S6 number; DetectiveQA test build prepared (runs only if the dev gate passes). | DetectiveQA dev gate (~19:00), then S5 check v2 and S6. |
 | 21 Dec 2026, 18:26 | Target 2 (stateful gap), DetectiveQA gate | Done (negative) | DetectiveQA dev build (8 novels, 93 min): clue recall@10 live - frozen +0.1, oracle - frozen +2.2 [+0.2, +5.0], under the +3.0 gate fixed before the build, so the test build (rebuild) was not run. Late-only record words are generic (kill, motive), not names. Rebuilds used: 1 of 4. | S5 check v2 (running next), then S6. |
+| 21 Dec 2026, 18:34 | S5 offline gate, check v2 | Failed (provisional labels) | One pair per call with a passage: probe recall 26% (gate 70%), 5 wrong in the first 40 real YES (gate 4), 0 YES on 30 hard negatives (gate 2). Half the true probe pairs have no evidence in the text at check time, and the check answers NO there instead of UNSURE; on pairs with explicit evidence it says YES 13 of 25. No rebuild spent. | S5 idea/judge loop (CPU) while the S6 builds run. |
+| 21 Dec 2026, 19:07 | S5 (target 4) loop | Running | Three idea/judge rounds. Check v3 (causal co-mention passage) puts the evidence in the passage for 42 of 50 probe pairs (v2: 25), but real-pair precision stays near 0.73. Decision, fixed before numbers: no probe rebuild for S5; an offline merge test on the 7 NovelHopQA dev books instead (5,248 candidate pairs by a fixed token rule; arms: none / check-YES / label-SAME / all / placebo). First arm: merging all candidates -0.7 HR@10 (1 up, 4 down). Human audit sheet: results/v2_steps/S5/audit_100.md. | Labels and check on the dev pairs after S6 (queued), then the remaining arms. |
 
 ## Results table
 
