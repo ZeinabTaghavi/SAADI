@@ -62,7 +62,12 @@
   "yes": 406
  },
  "gate": {
-  "probe_recall_ok": false,
-  "real": "waiting for Zeinab's labels (label_sheet_real_pairs.md)"
+  "labels": "PROVISIONAL (Qwen3.5-27B)",
+  "wrong_in_first_40_yes": 6,
+  "first_40_unlabelled": 0,
+  "hard_negatives_labelled": 30,
+  "yes_on_hard_negatives": 1,
+  "probe_recall": 0.24,
+  "build": false
  }
 }

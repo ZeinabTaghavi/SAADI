@@ -1,0 +1,67 @@
+{
+ "answers_all": {
+  "NO": 3295,
+  "YES": 484,
+  "UNSURE": 4
+ },
+ "answers_by_source": {
+  "rejected_same_as": {
+   "NO": 903,
+   "YES": 206,
+   "UNSURE": 1
+  },
+  "new_names_shown": {
+   "NO": 2158,
+   "YES": 110
+  },
+  "model_alias": {
+   "NO": 234,
+   "YES": 168,
+   "UNSURE": 3
+  }
+ },
+ "probe": {
+  "same_pairs": 50,
+  "recall_yes": 0.26,
+  "different_pairs": 128,
+  "false_yes": 2,
+  "answers_same": {
+   "YES": 13,
+   "NO": 35,
+   "UNSURE": 2
+  },
+  "same_by_family": {
+   "A": {
+    "same": 36,
+    "yes": 7
+   },
+   "B": {
+    "same": 14,
+    "yes": 6
+   },
+   "C": {
+    "same": 0,
+    "yes": 0
+   },
+   "D": {
+    "same": 0,
+    "yes": 0
+   }
+  },
+  "owner_of_pairs": 14,
+  "yes_on_owner_of": 0
+ },
+ "real": {
+  "pairs": 3605,
+  "yes": 469
+ },
+ "gate": {
+  "labels": "PROVISIONAL (Qwen3.5-27B)",
+  "wrong_in_first_40_yes": 5,
+  "first_40_unlabelled": 0,
+  "hard_negatives_labelled": 30,
+  "yes_on_hard_negatives": 0,
+  "probe_recall": 0.26,
+  "build": false
+ }
+}
