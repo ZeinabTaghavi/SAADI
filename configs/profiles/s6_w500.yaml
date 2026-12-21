@@ -1,0 +1,11 @@
+# Construction profile s6_w500 (SAADI v2, step S6, experiments/v2_steps/S6): the published profile with one change
+# that goes with the 500-token extraction window: the output budget per call is 8192 tokens instead of 2048.
+# Why: at 500-token chunks the published 2048 cuts 13.6% of replies on NovelHopQA v1 and 54% on LooGLE v1, and
+# 3 of the first 6 S6 replies on MuSiQue-32K; at 100-token chunks (tied 100) it cuts 1.8%. Without the larger
+# budget, S6 would lose records by truncation rather than by reading windows. Output tokens are counted in the cost
+# model (results/v2_steps/S6/cost.json). Model, prompts, temperature, seed and all other settings are unchanged.
+base: published
+overrides:
+  model:
+    generate:
+      max_tokens: 8192
