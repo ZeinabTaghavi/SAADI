@@ -1,0 +1,38 @@
+{
+ "E_rate": {
+  "probe_same": 1.0,
+  "real": 0.521,
+  "real_labelled_S": {
+   "1": 252,
+   "0": 147
+  },
+  "real_labelled_D": {
+   "1": 506,
+   "0": 419
+  }
+ },
+ "v2": {
+  "probe_recall_all": 0.26,
+  "probe_false_yes": 2,
+  "wrong_in_first_40_yes": 5,
+  "real_yes": 469,
+  "real_yes_precision_all_labelled": 0.729,
+  "yes_on_hard_negatives": 0,
+  "hard_negatives": 30
+ },
+ "v2_E": {
+  "probe_recall_all": 0.26,
+  "probe_false_yes": 0,
+  "wrong_in_first_40_yes": 7,
+  "real_yes": 325,
+  "real_yes_precision_all_labelled": 0.688,
+  "yes_on_hard_negatives": 0,
+  "hard_negatives": 30,
+  "probe_same_E1": 50,
+  "recall_on_E1": 0.26,
+  "no_on_E0_before": 0,
+  "no_on_E0_after": 0,
+  "calls": 1966,
+  "calls_before": 3783
+ }
+}
