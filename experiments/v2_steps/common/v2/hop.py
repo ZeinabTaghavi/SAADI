@@ -110,7 +110,7 @@ def pivots(g: Graph, question: str) -> list[tuple[str, tuple[str, ...], int]]:
     return out
 
 
-def expansions(g: Graph, question: str, *, max_names: int = MAX_NAMES, max_reach: int | None = None, kinds: tuple[str, ...] | None = None) -> list[dict]:
+def expansions(g: Graph, question: str, *, max_names: int = MAX_NAMES, max_reach: int | None = None, kinds: tuple[str, ...] | None = None, pivot_ok=None) -> list[dict]:
     """Added names: [{tokens, avail, kind, pivot, record}] rarest first, at most max_names.
     S2b gates (defaults = S2): only pivots whose record links to at most max_reach chunks; only the given kinds."""
     qset = set(tokenize(question))
@@ -127,6 +127,8 @@ def expansions(g: Graph, question: str, *, max_names: int = MAX_NAMES, max_reach
 
     for prec, pform, pstep in pivots(g, question):
         if max_reach is not None and g.reach.get(prec, 0) > max_reach:
+            continue
+        if pivot_ok is not None and not pivot_ok(prec, pform):  # G-hop gate (target 3)
             continue
         for ft, st in g.rec_forms.get(prec, []):
             add(ft, max(pstep, st), "alias_of_pivot", prec, prec)

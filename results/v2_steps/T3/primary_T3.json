@@ -1,0 +1,41 @@
+{
+ "decision_on_dev": "NOT ADOPTED: QASPER-64K dev stack - (S1 + RM3) = -1.0 [-2.7, +0.3], lower bound below the -1.0 margin fixed in round 3; MuSiQue-32K dev +1.4 [+0.4, +2.6] over S1 + RM3. G-hop k in {1, 2} not adopted (MuSiQue dev -1.8 vs S2b). Test is printed once for the stack only, as the loop's result row.",
+ "dev_hr10": {
+  "loogle": {
+   "s1": 94.58,
+   "s1_rm3": 94.26,
+   "s2b": 94.58,
+   "stack_s2b": 94.26
+  },
+  "musique_32k": {
+   "s1": 82.08,
+   "s1_rm3": 82.44,
+   "s2b": 84.23,
+   "stack_s2b": 83.87
+  },
+  "novelhopqa": {
+   "s1": 22.17,
+   "s1_rm3": 21.95,
+   "s2b": 22.17,
+   "stack_s2b": 21.95
+  },
+  "qasper_64k": {
+   "s1": 26.93,
+   "s1_rm3": 27.43,
+   "s2b": 27.18,
+   "stack_s2b": 26.43
+  }
+ },
+ "dev_variants_tried_target3": 13,
+ "setting": {
+  "combine": "one query, both added",
+  "hop": "S2b (lam 0.25, R 5, n 4, kinds own)",
+  "rm3": {
+   "fb": 10,
+   "from": "plain S1 ranking",
+   "lam": 0.25,
+   "terms": 8
+  }
+ },
+ "step": "T3 (target 3) stack: S1 + RM3 + gated hop (S2b)"
+}
