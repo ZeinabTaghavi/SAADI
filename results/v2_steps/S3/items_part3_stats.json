@@ -1,0 +1,13 @@
+{
+ "generated": 202,
+ "reasons": {
+  "kept": 162,
+  "no_form_or_not_a_question": 40
+ },
+ "items": 162,
+ "pairs": 52,
+ "link_position": {
+  "before": 76,
+  "after": 86
+ }
+}

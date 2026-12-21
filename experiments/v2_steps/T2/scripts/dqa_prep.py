@@ -43,7 +43,7 @@ for sub in ("human_anno", "AIsup_anno"):
                 if not clues:
                     bad += 1; continue
                 qa.append({"id": f"{nid}_{sub[:2]}_{i:03d}", "question": q["question"].strip(), "document_id": nid, "annotation": sub.split("_")[0],
-                           "answers": [q["options"][q["answer"]].strip()] if q["answer"] in q["options"] else [],
+                           "answers": [q["options"][q["answer"]].strip()] if q["answer"] in q["options"] else [], "options_text": [v.strip() for v in q["options"].values()],
                            "retrieval_spans": [para_map[nid][str(c)] for c in clues], "clue_paragraphs": clues,
                            "answer_paragraph": int(q["answer_position"]) if str(q["answer_position"]).lstrip("-").isdigit() else -1})
 # human and AI-supported files may repeat a question: keep the human one

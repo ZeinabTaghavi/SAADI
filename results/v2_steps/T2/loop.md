@@ -57,7 +57,7 @@ R1: the proxy must require co-reference with a gold-chunk entity; only sets with
 | Placeholder records (R3 / F1) | - | 6.5 | 4 | Only if F3 shows NovelHopQA (b) >= 5%. |
 
 ## F2 gate, fixed before the build (written 21 Dec, before any DetectiveQA number)
-- Data: `results/v2_steps/T2/dqa_split.json` (dev novels 114, 128, 138, 142, 144, 241, 33, 87; 74 dev questions, 24 human; test 54 novels, 522 questions; qa_all sha256 f41db7d1...).
+- Data: `results/v2_steps/T2/dqa_split.json` (dev novels 114, 128, 138, 142, 144, 241, 33, 87; 74 dev questions, 24 human; test 54 novels, 522 questions; qa_all sha256 cab7bd08... (options text added to each question before the build)).
 - Query: question text only. Secondary, fixed: question + options.
 - Gold: unique chunks holding a clue paragraph, minus the chunk holding the answer paragraph. Metric: clue recall@10 (mean share of gold chunks in the top 10); secondary: hit@10 (any gold chunk in the top 10).
 - Scoring: S1 (primary.json), unchanged; live vs frozen from the same build; oracle = frozen everywhere, live on gold chunks.

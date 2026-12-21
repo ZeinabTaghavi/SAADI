@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 21 Dec 2026, 16:44 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 21 Dec 2026, 16:49 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -25,6 +25,7 @@ Contents: [Progress log](#progress-log) · [Results table](#results-table) · [S
 | 21 Dec 2026, 17:30 | S5 (prep, no build) | Running | Pending identity pairs from run 1b's logs: 3,783 (1,110 rejected SAME AS, 2,268 NEW records naming a shown record, 405 model aliases sharing no token), about 1.2 per chunk; 64 probe SAME pairs for the recall gate. Diagnostics: at the far reveal the record was in the prompt for 17 of 30 but only 3 joined (8 never, 6 wrong way); 9 of 12 joins without a gold link are title duplicates (Doctor Sinchipuma / Sinchipuma). Indexing model downloading (not on this server). | Offline check on GPUs 0-3, then the labelling sheet for Zeinab. |
 | 21 Dec 2026, 16:34 | Working mode | Started | Zeinab's new mode: no stops, improvement loop per target, 4 rebuilds allowed. Decision: run S3 part 3 even though 286 items exist, because the existing swaps barely matter for retrieval (BM25 drop 1.4); LLM-written questions from a gold sentence with form A make the name matter. Provisional alias labels from Qwen3.5-27B (not the indexing model). GPU jobs moved to a nohup queue. | Score part 3; target-2 loop. |
 | 21 Dec 2026, 16:44 | Target 2, loop 1 | Running | Oracle on dev: later information in the records can add at most +0.0 / +1.2 / +0.9 HR@10 (MuSiQue / QASPER / NovelHopQA) against +21.1 on the probe; the null is a property of the benchmarks. Three idea/judge rounds: build a DetectiveQA dev gate (real novels, clues at 32% of the book, reveal at 83%); split and gate fixed before the build. Decision: the gate build is counted as rebuild 1 of 4 (honest count). | DetectiveQA dev build queued after S3 part 3 and the S5 check. |
+| 21 Dec 2026, 16:49 | Target 1 (S3 part 3 + S4) | Done | 162 LLM-written alias-swap items from 52 pairs (provisional pair labels from Qwen3.5-27B: 49 YES, 17 NO). Where the name matters the swap costs BM25 24.7 points, S1 18.5, S2b 17.3, v1 30.9; frozen records protect as much as live (live-frozen within ±1.3). S4 stays yellow; S2b is the default hop. | Target 2 DetectiveQA gate (queued), target 3 loop round 2. |
 
 ## Results table
 
@@ -254,6 +255,22 @@ On the probe build (same books with the persona sentences; gold mapped by shingl
 
 8. **Files and command.** `bash experiments/v2_steps/S3/run_all.sh` (mining is skipped if the raw replies exist; `run_mine.sh` and `run_mine.sh --pass2` run it on GPUs 0-3). Code: `experiments/v2_steps/S3/scripts/` (`mine_aliases.py`, `s3.py`, `s3_run.py`). Results: `results/v2_steps/S3/` (alias table, 50-row hand check, items, numbers). Cache: `/mnt/cache/taghavi/saadi_v2/S3/` (raw replies) and `runs/S3/`.
 
+9. **Part 3, added 21 Dec (LLM-written questions; provisional labels).** The real questions barely depend on the swapped name (BM25 loses 1.4 points), so I ran the plan's part 3 even though there were more than 100 items. This was my decision, logged in PROGRESS.md. Qwen3.5-27B (non-thinking, not the indexing model) wrote one question from a gold sentence that uses form A, without seeing form B. Code then swapped the name and kept the item only if form B is absent from the gold chunk. The result is 202 questions written and **162 items from 52 pairs** (40 rejected: form missing or not a question).
+
+   **How each pair was made.** Every pair comes from the mined alias table (part 1: quotes checked by code against the book). Each item is tagged `origin` = `real` (parts 1-2, a real NovelHopQA question swapped by code) or `part3` (LLM-written question, swapped by code). The same model also labelled each of the 66 verified pairs as the same person or not: 49 YES, 17 NO. **These labels are provisional** until Zeinab checks `results/v2_steps/S3/alias_check_50.md`; the "pair YES" columns depend on them.
+
+   **Result (saved v1 NovelHopQA state, HR@10, original → swapped, drop):**
+
+| Method | Real questions (286) | LLM-written (162) | All, pair YES (313, provisional) |
+|---|---|---|---|
+| BM25 | 20.6 → 19.2 (+1.4) | 69.1 → 44.4 (**+24.7**) | 40.6 → 28.4 (**+12.1**) |
+| Contextual Retrieval | 23.1 → 20.3 (**+2.8**) | 69.1 → 46.9 (**+22.2**) | 41.5 → 30.7 (**+10.9**) |
+| v1 | 22.0 → 19.9 (**+2.1**) | 70.4 → 39.5 (**+30.9**) | 41.5 → 26.5 (**+15.0**) |
+| S1 / frozen | 22.0 → 19.6 / 23.1 → 19.6 | 67.3 → 48.8 (**+18.5**) / 67.3 → 49.4 (**+17.9**) | 40.9 → 31.9 / 40.9 → 31.6 |
+| S2b / frozen | 22.0 → 19.6 / 22.7 → 19.2 | 66.0 → 48.8 (**+17.3**) / 66.0 → 47.5 (**+18.5**) | 40.3 → 31.9 / 40.6 → 30.7 |
+
+   **Reading.** On questions where the name matters, the swap costs BM25 24.7 points. S1 and S2b lose 6 to 7 points less, and v1 loses 6 points more than BM25, because its memory channel is z-scored against the text. All pooled 448 items: drop of S2b minus drop of BM25 = -2.0 [-6.5, +1.5]; on the probe build, **-3.6 [-6.8, -1.6]**. But **frozen records protect as much as live ones**: live minus frozen on the swapped question is -0.6 (S1) and +1.3 (S2b) on the LLM-written items, and -0.2 / +0.7 on all items, all inside ±2. The protection comes from the name field holding both forms from the moment the record was written. The plan's caveat applies: the books are famous, so the indexing model knows the aliases. The alias-swap column of TABLE.md still reports the real questions (parts 1-2). Part 3 is reported here and in `results/v2_steps/S3/numbers.md`.
+
 ### S4 decision report (after S1 to S3)
 
 Source: [S4_REPORT.md](S4_REPORT.md)
@@ -298,4 +315,6 @@ No dataset reaches +1.0 with an interval above zero. With the primary setting, t
 Continue with S5 as the plan says, measured on the probe and on alias-swap, because S5 changes when links form (the "after" group is where a gain should show). Run S6 after S5 on GPUs 0-3. Two needs from Zeinab before S5 can be judged: the 50-row alias hand check (`results/v2_steps/S3/alias_check_50.md`) and the 70 real-character pairs for S5's gate set (I will prepare the candidate sheet for labelling).
 
 **Questions for Zeinab:** (1) Continue on yellow (S5, then S6)? (2) Primary setting for S5 and S6: S2 (plan) or S2b (kept by its own dev rule, no real-data cost)?
+
+**Update, 21 Dec (new working mode).** I am no longer waiting for an answer after S4. Decision, logged in PROGRESS.md: continue on yellow, with S2b as the default hop. It keeps the probe gain (38.9% vs 3.3% frozen) and does not cost real data, whereas S2 costs MuSiQue 2.3 points live vs frozen on the bridge list. S3 part 3 adds this: on LLM-written questions where the name matters, field scoring protects against the swap (drop 17-18 vs BM25 24.7), but frozen records protect equally, so the alias-swap evidence supports the memory's fields, not the stateful part. Targets 2 and 3 (`results/v2_steps/T2/loop.md`, `results/v2_steps/T3/loop.md`) take this up.
 

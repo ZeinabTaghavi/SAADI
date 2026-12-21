@@ -25,3 +25,19 @@ On the probe build (same books with the persona sentences; gold mapped by shingl
 7. **Cost.** 120 LLM calls (alias table, not index time), about 1.9 GPU hours on 4 A6000. Scoring: CPU, about 1 minute.
 
 8. **Files and command.** `bash experiments/v2_steps/S3/run_all.sh` (mining is skipped if the raw replies exist; `run_mine.sh` and `run_mine.sh --pass2` run it on GPUs 0-3). Code: `experiments/v2_steps/S3/scripts/` (`mine_aliases.py`, `s3.py`, `s3_run.py`). Results: `results/v2_steps/S3/` (alias table, 50-row hand check, items, numbers). Cache: `/mnt/cache/taghavi/saadi_v2/S3/` (raw replies) and `runs/S3/`.
+
+9. **Part 3, added 21 Dec (LLM-written questions; provisional labels).** The real questions barely depend on the swapped name (BM25 loses 1.4 points), so I ran the plan's part 3 even though there were more than 100 items. This was my decision, logged in PROGRESS.md. Qwen3.5-27B (non-thinking, not the indexing model) wrote one question from a gold sentence that uses form A, without seeing form B. Code then swapped the name and kept the item only if form B is absent from the gold chunk. The result is 202 questions written and **162 items from 52 pairs** (40 rejected: form missing or not a question).
+
+   **How each pair was made.** Every pair comes from the mined alias table (part 1: quotes checked by code against the book). Each item is tagged `origin` = `real` (parts 1-2, a real NovelHopQA question swapped by code) or `part3` (LLM-written question, swapped by code). The same model also labelled each of the 66 verified pairs as the same person or not: 49 YES, 17 NO. **These labels are provisional** until Zeinab checks `results/v2_steps/S3/alias_check_50.md`; the "pair YES" columns depend on them.
+
+   **Result (saved v1 NovelHopQA state, HR@10, original → swapped, drop):**
+
+| Method | Real questions (286) | LLM-written (162) | All, pair YES (313, provisional) |
+|---|---|---|---|
+| BM25 | 20.6 → 19.2 (+1.4) | 69.1 → 44.4 (**+24.7**) | 40.6 → 28.4 (**+12.1**) |
+| Contextual Retrieval | 23.1 → 20.3 (**+2.8**) | 69.1 → 46.9 (**+22.2**) | 41.5 → 30.7 (**+10.9**) |
+| v1 | 22.0 → 19.9 (**+2.1**) | 70.4 → 39.5 (**+30.9**) | 41.5 → 26.5 (**+15.0**) |
+| S1 / frozen | 22.0 → 19.6 / 23.1 → 19.6 | 67.3 → 48.8 (**+18.5**) / 67.3 → 49.4 (**+17.9**) | 40.9 → 31.9 / 40.9 → 31.6 |
+| S2b / frozen | 22.0 → 19.6 / 22.7 → 19.2 | 66.0 → 48.8 (**+17.3**) / 66.0 → 47.5 (**+18.5**) | 40.3 → 31.9 / 40.6 → 30.7 |
+
+   **Reading.** On questions where the name matters, the swap costs BM25 24.7 points. S1 and S2b lose 6 to 7 points less, and v1 loses 6 points more than BM25, because its memory channel is z-scored against the text. All pooled 448 items: drop of S2b minus drop of BM25 = -2.0 [-6.5, +1.5]; on the probe build, **-3.6 [-6.8, -1.6]**. But **frozen records protect as much as live ones**: live minus frozen on the swapped question is -0.6 (S1) and +1.3 (S2b) on the LLM-written items, and -0.2 / +0.7 on all items, all inside ±2. The protection comes from the name field holding both forms from the moment the record was written. The plan's caveat applies: the books are famous, so the indexing model knows the aliases. The alias-swap column of TABLE.md still reports the real questions (parts 1-2). Part 3 is reported here and in `results/v2_steps/S3/numbers.md`.
