@@ -75,7 +75,62 @@
     "v1": 0.143
    }
   },
-  "note": "relative cost = system / CR; cached input priced at the given fraction, output at 4; v1 input modelled from S6's overhead"
+  "note": "relative cost = system / CR; cached input priced at the given fraction, output at 4; v1 input modelled from S6's overhead",
+  "break_even": {
+   "cr_chunk_tokens": 128.2,
+   "cr_call_extra_tokens": 189.2,
+   "cr_output_per_call": 93.2,
+   "s6_cost_per_doc_token": {
+    "0.1": 22.935,
+    "0.25": 23.145,
+    "0.5": 23.496,
+    "1.0": 24.197
+   },
+   "doc_tokens_where_s6_equals_cr": {
+    "0.1": 23771,
+    "0.25": 9616,
+    "0.5": 4898,
+    "1.0": 2539
+   },
+   "relative_cost_s6_over_cr_by_doc_tokens": {
+    "8000": {
+     "0.1": 2.158,
+     "0.25": 1.158,
+     "0.5": 0.66,
+     "1.0": 0.362
+    },
+    "16000": {
+     "0.1": 1.359,
+     "0.25": 0.65,
+     "0.5": 0.352,
+     "1.0": 0.187
+    },
+    "32000": {
+     "0.1": 0.781,
+     "0.25": 0.346,
+     "0.5": 0.182,
+     "1.0": 0.095
+    },
+    "64000": {
+     "0.1": 0.422,
+     "0.25": 0.179,
+     "0.5": 0.092,
+     "1.0": 0.048
+    },
+    "128000": {
+     "0.1": 0.22,
+     "0.25": 0.091,
+     "0.5": 0.047,
+     "1.0": 0.024
+    },
+    "256000": {
+     "0.1": 0.112,
+     "0.25": 0.046,
+     "0.5": 0.023,
+     "1.0": 0.012
+    }
+   }
+  }
  },
  "qasper_64k": {
   "docs": 2,
@@ -188,6 +243,61 @@
     "v1": 0.072
    }
   },
-  "note": "relative cost = system / CR; cached input priced at the given fraction, output at 4; v1 input modelled from S6's overhead"
+  "note": "relative cost = system / CR; cached input priced at the given fraction, output at 4; v1 input modelled from S6's overhead",
+  "break_even": {
+   "cr_chunk_tokens": 123.5,
+   "cr_call_extra_tokens": 184.5,
+   "cr_output_per_call": 103.4,
+   "s6_cost_per_doc_token": {
+    "0.1": 16.469,
+    "0.25": 16.694,
+    "0.5": 17.068,
+    "1.0": 17.817
+   },
+   "doc_tokens_where_s6_equals_cr": {
+    "0.1": 14359,
+    "0.25": 5855,
+    "0.5": 3020,
+    "1.0": 1602
+   },
+   "relative_cost_s6_over_cr_by_doc_tokens": {
+    "8000": {
+     "0.1": 1.455,
+     "0.25": 0.794,
+     "0.5": 0.458,
+     "1.0": 0.256
+    },
+    "16000": {
+     "0.1": 0.925,
+     "0.25": 0.448,
+     "0.5": 0.245,
+     "1.0": 0.133
+    },
+    "32000": {
+     "0.1": 0.536,
+     "0.25": 0.24,
+     "0.5": 0.127,
+     "1.0": 0.068
+    },
+    "64000": {
+     "0.1": 0.291,
+     "0.25": 0.124,
+     "0.5": 0.065,
+     "1.0": 0.034
+    },
+    "128000": {
+     "0.1": 0.152,
+     "0.25": 0.063,
+     "0.5": 0.033,
+     "1.0": 0.017
+    },
+    "256000": {
+     "0.1": 0.078,
+     "0.25": 0.032,
+     "0.5": 0.016,
+     "1.0": 0.009
+    }
+   }
+  }
  }
 }

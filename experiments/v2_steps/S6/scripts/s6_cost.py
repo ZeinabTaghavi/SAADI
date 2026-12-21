@@ -66,6 +66,19 @@ def main():
         r = {"docs": len(docs), "s6": s6, "v1_modelled_input": v1, "cr": cr, "s6_prompt_overhead_per_call": round(overhead, 1)}
         r["relative_cost"] = {f"cached_{p}": {k: round(cost(v["input"], v["cached"], v["output"], p) / cost(cr["input"], cr["cached"], cr["output"], p), 3) for k, v in (("s6", s6), ("v1", v1))} for p in (0.1, 0.25, 0.5, 1.0)}
         r["note"] = "relative cost = system / CR; cached input priced at the given fraction, output at 4; v1 input modelled from S6's overhead"
+        # break-even curve (per document of T tokens), from the measured per-call averages of this dataset:
+        #   S6 per document token: (calls/doc_token) x [uncached input + p x cached input + 4 x output] per call  -> constant in T
+        #   CR per document token: (1/chunk_tokens) x [p x T + (prompt - prefix) + 4 x output] per call           -> grows with T
+        n_tok_docs = win_tokens
+        s6_per_tok = {p: cost(s6["input"], s6["cached"], s6["output"], p) / n_tok_docs for p in (0.1, 0.25, 0.5, 1.0)}
+        rows = [json.loads(l) for l in open(f"outputs/rebuttal/C1_contextual_retrieval/{ds}/contexts.jsonl") if json.loads(l)["doc_id"] in docs]
+        c_tok = float(np.mean([x["prompt_tokens"] - x["prefix_tokens"] for x in rows])); c_out = float(np.mean([x["generated_tokens"] for x in rows]))
+        chunk_tok = n_tok_docs / max(1, len(rows))
+        def cr_per_tok(T, p): return (p * T + c_tok + OUT_W * c_out) / chunk_tok
+        r["break_even"] = {"cr_chunk_tokens": round(chunk_tok, 1), "cr_call_extra_tokens": round(c_tok, 1), "cr_output_per_call": round(c_out, 1),
+                           "s6_cost_per_doc_token": {str(p): round(v, 3) for p, v in s6_per_tok.items()},
+                           "doc_tokens_where_s6_equals_cr": {str(p): round((s6_per_tok[p] * chunk_tok - c_tok - OUT_W * c_out) / p) for p in s6_per_tok},
+                           "relative_cost_s6_over_cr_by_doc_tokens": {str(T): {str(p): round(s6_per_tok[p] / cr_per_tok(T, p), 3) for p in s6_per_tok} for T in (8000, 16000, 32000, 64000, 128000, 256000)}}
         out[ds] = r
         print(ds, json.dumps(r)[:900], flush=True)
     (registry.RESULTS / "S6" / f"cost_{a.part}.json").write_text(json.dumps(out, indent=1))
