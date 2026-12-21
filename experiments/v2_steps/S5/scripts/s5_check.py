@@ -67,7 +67,10 @@ Answer with one line per pair, in this form and nothing else:
 PAIR = """{n}. X = "{x}" — {xs}
    Y = "{y}"{ya} — {ys}"""
 BOOKS = {"B04": "Oliver Twist", "B18": "Tess of the d'Urbervilles", "B26": "Uncle Tom's Cabin", "B27": "Mansfield Park", "B31": "The Adventures of Huckleberry Finn",
-         "B34": "Emma", "B37": "Pride and Prejudice", "B43": "Wuthering Heights", "B44": "Jane Eyre", "B61": "Dead Souls"}
+         "B34": "Emma", "B37": "Pride and Prejudice", "B43": "Wuthering Heights", "B44": "Jane Eyre", "B61": "Dead Souls",
+         # NovelHopQA dev books (S5 merge test)
+         "B05": "The Idiot", "B12": "Great Expectations", "B15": "Crime and Punishment", "B24": "Anne of Green Gables", "B42": "Les Misérables",
+         "B54": "Middlemarch", "B62": "Anna Karenina"}
 
 
 def ctx(s: str, n: int = 300) -> str:
@@ -102,12 +105,13 @@ def main() -> int:
     ap.add_argument("--model-path", required=True)
     ap.add_argument("--tp", type=int, default=4)
     ap.add_argument("--version", default="v1", choices=("v1", "v2", "v3"))
+    ap.add_argument("--pairs", default="pending_pairs.jsonl", help="pair file in results/v2_steps/S5 (dev_pairs.jsonl for the merge test)")
     a = ap.parse_args()
-    sfx = "" if a.version == "v1" else f"_{a.version}"
+    sfx = ("" if a.version == "v1" else f"_{a.version}") + ("" if a.pairs == "pending_pairs.jsonl" else "_" + a.pairs.split("_")[0])
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
 
-    pairs = [json.loads(l) for l in (OUT / "pending_pairs.jsonl").open()]
+    pairs = [json.loads(l) for l in (OUT / a.pairs).open()]
     calls = build_calls(pairs) if a.version == "v1" else build_calls_v2(pairs, a.version)
     tok = AutoTokenizer.from_pretrained(a.model_path)
     prompts = [tok.apply_chat_template([{"role": "system", "content": SYSTEM}, {"role": "user", "content": c["user"]}], tokenize=False, add_generation_prompt=True) for c in calls]
