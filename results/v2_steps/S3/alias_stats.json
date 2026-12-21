@@ -1,0 +1,36 @@
+{
+ "replies": 60,
+ "items": 178,
+ "unique_pairs": 159,
+ "verified_pairs": 44,
+ "per_book": {
+  "B04": 8,
+  "B18": 4,
+  "B26": 6,
+  "B31": 5,
+  "B37": 7,
+  "B43": 3,
+  "B44": 2,
+  "B61": 9
+ },
+ "kinds": {
+  "role": 22,
+  "nickname": 7,
+  "other_name": 14,
+  "title": 1
+ },
+ "failed_checks": {
+  "replies_parsed": 19,
+  "quote_b_not_in_book": 11,
+  "generic_form": 11,
+  "link_quote_not_in_book": 116,
+  "quote_b_lacks_form": 16,
+  "forms_share_a_word": 1,
+  "link_quote_lacks_a_form": 19,
+  "quote_a_not_in_book": 6,
+  "form_without_content_word": 26,
+  "replies_unparsed": 41,
+  "quote_a_lacks_form": 9
+ },
+ "strict_match_all_three": 31
+}

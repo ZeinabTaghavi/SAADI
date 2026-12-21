@@ -85,6 +85,7 @@ def main() -> int:
     ap.add_argument("--model-path", default=None)
     ap.add_argument("--tp", type=int, default=4)
     ap.add_argument("--books", nargs="*", default=list(BOOKS))
+    ap.add_argument("--pass2", action="store_true", help="non-thinking mode with a presence penalty (pass 1 looped in its reasoning on 34 of 60 windows)")
     a = ap.parse_args()
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
@@ -96,20 +97,23 @@ def main() -> int:
         text = (BOOK_DIR / b / "original.txt").read_text(encoding="utf-8")
         for w, (s, e) in enumerate(windows(text, tok)):
             msgs = [{"role": "user", "content": PROMPT.format(title=BOOKS[b], text=text[s:e])}]
-            prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True)
+            prompt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True, enable_thinking=not a.pass2)
             jobs.append({"book": b, "window": w, "start": s, "end": e, "prompt": prompt, "n_in": len(tok.encode(prompt, add_special_tokens=False))})
     print(f"[S3] {len(jobs)} windows over {len(a.books)} books; input tokens {sum(j['n_in'] for j in jobs)}; longest {max(j['n_in'] for j in jobs)}", flush=True)
     llm = LLM(model=path, tensor_parallel_size=a.tp, max_model_len=WINDOW + MAX_OUT + 2048, seed=SEED, gpu_memory_utilization=0.90,
               enable_prefix_caching=False, limit_mm_per_prompt={"image": 0, "video": 0})
-    sp = SamplingParams(temperature=0.6, top_p=0.95, top_k=20, max_tokens=MAX_OUT, seed=SEED)
+    if a.pass2:
+        sp = SamplingParams(temperature=0.7, top_p=0.8, top_k=20, presence_penalty=1.5, max_tokens=8000, seed=SEED)
+    else:
+        sp = SamplingParams(temperature=0.6, top_p=0.95, top_k=20, max_tokens=MAX_OUT, seed=SEED)
     t0 = time.time()
     outs = llm.generate([j["prompt"] for j in jobs], sp)
     CACHE.mkdir(parents=True, exist_ok=True)
-    raw = CACHE / "alias_raw.jsonl"
+    raw = CACHE / ("alias_raw_pass2.jsonl" if a.pass2 else "alias_raw.jsonl")
     with raw.open("w") as f:
         for j, o in zip(jobs, outs):
             r = o.outputs[0]
-            f.write(json.dumps({"book": j["book"], "window": j["window"], "start": j["start"], "end": j["end"], "model": MODEL, "seed": SEED,
+            f.write(json.dumps({"book": j["book"], "window": j["window"], "start": j["start"], "end": j["end"], "model": MODEL, "seed": SEED, "pass": 2 if a.pass2 else 1,
                                 "n_in": j["n_in"], "n_out": len(r.token_ids), "finish": r.finish_reason, "text": r.text}) + "\n")
     print(f"[S3] {len(jobs)} calls in {time.time() - t0:.0f} s; output tokens {sum(len(o.outputs[0].token_ids) for o in outs)}; "
           f"truncated {sum(o.outputs[0].finish_reason == 'length' for o in outs)}; wrote {raw}", flush=True)

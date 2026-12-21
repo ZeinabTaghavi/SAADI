@@ -10,6 +10,7 @@ source "$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/env.sh"
 D="${V2_REPO}/experiments/v2_steps/S3/scripts"; LOG_DIR="${V2_REPO}/experiments/v2_steps/S3/logs"; mkdir -p "${LOG_DIR}"
 export V2_WORKERS="${V2_WORKERS:-10}"
 [[ -s "${V2_CACHE}/S3/alias_raw.jsonl" ]] || bash "${V2_REPO}/experiments/v2_steps/S3/run_mine.sh"
+[[ -s "${V2_CACHE}/S3/alias_raw_pass2.jsonl" ]] || bash "${V2_REPO}/experiments/v2_steps/S3/run_mine.sh" --pass2
 "${PYTHON}" "${D}/s3.py" verify 2>&1 | tee "${LOG_DIR}/02_verify.log" | grep "^\[S3"
 "${PYTHON}" "${D}/s3.py" build 2>&1 | tee "${LOG_DIR}/03_build.log" | grep "^\[S3"
 "${PYTHON}" "${D}/s3.py" run > "${LOG_DIR}/04_run.log" 2>&1

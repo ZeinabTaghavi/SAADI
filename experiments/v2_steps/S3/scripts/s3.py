@@ -107,7 +107,7 @@ def parse_reply(text: str) -> list[dict]:
 
 
 def cmd_verify(_a) -> int:
-    raw = [json.loads(l) for l in (CACHE / "alias_raw.jsonl").open()]
+    raw = [json.loads(l) for f in ("alias_raw.jsonl", "alias_raw_pass2.jsonl") if (CACHE / f).exists() for l in (CACHE / f).open()]
     books = {b: (BOOK_DIR / b / "original.txt").read_text(encoding="utf-8") for b in BOOKS}
     bw = {b: words(t) for b, t in books.items()}
     bs = {b: strict_norm(t) for b, t in books.items()}
