@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 21 Dec 2026, 16:58 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 21 Dec 2026, 17:06 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -27,6 +27,7 @@ Contents: [Progress log](#progress-log) · [Results table](#results-table) · [S
 | 21 Dec 2026, 16:44 | Target 2, loop 1 | Running | Oracle on dev: later information in the records can add at most +0.0 / +1.2 / +0.9 HR@10 (MuSiQue / QASPER / NovelHopQA) against +21.1 on the probe; the null is a property of the benchmarks. Three idea/judge rounds: build a DetectiveQA dev gate (real novels, clues at 32% of the book, reveal at 83%); split and gate fixed before the build. Decision: the gate build is counted as rebuild 1 of 4 (honest count). | DetectiveQA dev build queued after S3 part 3 and the S5 check. |
 | 21 Dec 2026, 16:49 | Target 1 (S3 part 3 + S4) | Done | 162 LLM-written alias-swap items from 52 pairs (provisional pair labels from Qwen3.5-27B: 49 YES, 17 NO). Where the name matters the swap costs BM25 24.7 points, S1 18.5, S2b 17.3, v1 30.9; frozen records protect as much as live (live-frozen within ±1.3). S4 stays yellow; S2b is the default hop. | Target 2 DetectiveQA gate (queued), target 3 loop round 2. |
 | 21 Dec 2026, 16:58 | Target 3 | Done (loop 1) | RM3 beats the hop on QASPER because the questions name no entity: the hop pivots on generic records, and memory feedback is worse than RM3 (-1.7 dev, dropped by its pre-check). G-hop lost MuSiQue (-1.8). The stack S1 + RM3 + S2b was not adopted on dev (QASPER -1.0), but its one test print is the best MuSiQue-32K so far (83.4, +5.0 over v1) and -0.5 vs RM3 on QASPER. | S5 check v2 + provisional labels queued after the DetectiveQA build. |
+| 21 Dec 2026, 17:06 | S5 check, S6 code | Running | S5 check v1 fails its gate: probe recall 24% (12/50) after fixing my gold labels (family D links a person to their boat, so those pairs are not identities). Check v2 (passage shown, one pair per call) written before any v2 number and queued with provisional labels (Qwen3.5-27B). S6 code: 500-token windows built by the unchanged runner, records mapped to the v1 100-token chunks by character offsets; free check on 2+2 dev documents gates the test build. | Queue: DetectiveQA build, S5 check v2, S6. |
 
 ## Results table
 
