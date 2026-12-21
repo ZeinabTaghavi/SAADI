@@ -58,13 +58,15 @@ def main():
         with ProcessPoolExecutor(int(registry.os.environ.get("V2_WORKERS", "12"))) as ex:
             for o in ex.map(job, [(ds, d, l) for d, l in sorted(by.items())]):
                 for m, r in o.items(): merged[m].update(r)
+        if a.part == "test":  # test: the CR + RM3 control and the union diagnostic only (RRF is not a candidate setting)
+            merged = {m: merged[m] for m in ("cr", "cr_rm3", "s1_rm3", "bm25_rm3")}
         H = {m: [float(evalx.hit(q, merged[m][q["query_id"]], 10)) for q in qs] for m in merged}
         H["union_cr_s1"] = [max(x, y) for x, y in zip(H["cr_rm3"], H["s1_rm3"])]
         H["union_cr_bm25"] = [max(x, y) for x, y in zip(H["cr_rm3"], H["bm25_rm3"])]  # step 0 controls: is the S1 union special?
         H["union_crrm3_cr"] = [max(x, y) for x, y in zip(H["cr_rm3"], H["cr"])]
         docs = [q["doc_id"] for q in qs]
         r = {"n": len(qs), "hr": {m: round(100 * np.mean(h), 2) for m, h in H.items()},
-             "vs": {f"{x}-{y}": evalx.cluster_bootstrap_diff(H[x], H[y], docs) for x, y in [("s1_rm3", "cr_rm3"), ("rrf_cr_s1", "cr_rm3"), ("rrf_cr_bm25", "cr_rm3"), ("rrf_cr_s1", "rrf_cr_bm25"), ("union_cr_s1", "cr_rm3"), ("cr_rm3", "cr"), ("union_cr_s1", "union_cr_bm25"), ("union_cr_s1", "union_crrm3_cr")]}}
+             "vs": {f"{x}-{y}": evalx.cluster_bootstrap_diff(H[x], H[y], docs) for x, y in [z for z in [("s1_rm3", "cr_rm3"), ("rrf_cr_s1", "cr_rm3"), ("rrf_cr_bm25", "cr_rm3"), ("rrf_cr_s1", "rrf_cr_bm25"), ("union_cr_s1", "cr_rm3"), ("cr_rm3", "cr"), ("union_cr_s1", "union_cr_bm25"), ("union_cr_s1", "union_crrm3_cr")] if z[0] in H and z[1] in H]}}
         res[ds] = r
         print(a.part, ds, r["hr"], flush=True)
         for k, v in r["vs"].items(): print("   ", k, evalx.fmt_diff(v), flush=True)
