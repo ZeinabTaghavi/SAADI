@@ -47,6 +47,7 @@ def build() -> str:
         "",
     ]
     reports = sorted(RESULTS.glob("S*_REPORT.md"), key=lambda p: int(re.match(r"S(\d+)", p.name).group(1)))
+    reports += sorted(RESULTS.glob("T*_REPORT.md"), key=lambda p: int(re.match(r"T(\d+)", p.name).group(1)))  # target reports (new working mode)
     for p in reports:
         title = p.read_text().splitlines()[0].lstrip("# ").strip()
         parts += [f"### {title}", "", f"Source: [{p.name}]({p.name})", "", _body(p, drop_title=True, levels=2), ""]
