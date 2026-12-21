@@ -21,7 +21,7 @@ Working mode: Zeinab's instruction of 21 Dec in ZEINABS_INSTRUCTIONS.md (never s
 7. S7 only if time remains.
 
 ## Rebuild budget
-4 rebuilds on GPUs 0-3. Used: 1 (DetectiveQA dev gate). Used 2: S6 test build (its check passed). Not spent: DetectiveQA test (gate failed), S5 probe rebuild (decided against).
+4 rebuilds on GPUs 0-3. Used: 2 (DetectiveQA dev gate; S6 test build, after its check passed). Not spent: DetectiveQA test (gate failed), S5 probe rebuild (decided against).
 
 ## Final deliverables
 `results/v2_steps/SUMMARY.md` (draft; finish after S5 and S6), REPORT.md (rebuilt by `python -m v2.report_md`), TABLE.md.
