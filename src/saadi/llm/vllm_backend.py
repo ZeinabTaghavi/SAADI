@@ -62,4 +62,29 @@ class VLLMBackend(RenderedStringBackend):
                 out_texts.append("")
                 continue
             out_texts.append(str(getattr(outputs[0], "text", "") or ""))
+        _log_usage(outs, max_tokens, prompts)
         return out_texts
+
+
+def _log_usage(outs, max_tokens: int, prompts: list[str]) -> None:
+    """Opt-in token ledger (SAADI_USAGE_LOG=path): one JSON line per request with prompt, cached and output token
+    counts. Reads the finished outputs only, so generation is unchanged."""
+    import hashlib
+    import json
+    import os
+
+    path = os.environ.get("SAADI_USAGE_LOG")
+    if not path:
+        return
+    with open(path, "a", encoding="utf-8") as f:
+        for i, out in enumerate(outs):
+            outputs = getattr(out, "outputs", None) or []
+            head = prompts[i][:400] if i < len(prompts) else ""
+            f.write(json.dumps({
+                "kind": hashlib.sha1(head.encode("utf-8")).hexdigest()[:8],  # same system prompt -> same kind
+                "prompt_tokens": len(getattr(out, "prompt_token_ids", None) or []),
+                "cached_tokens": getattr(out, "num_cached_tokens", None),
+                "output_tokens": len(getattr(outputs[0], "token_ids", None) or []) if outputs else 0,
+                "max_tokens": max_tokens,
+                "finish_reason": getattr(outputs[0], "finish_reason", None) if outputs else None,
+            }) + "\n")

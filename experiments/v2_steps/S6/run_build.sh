@@ -15,6 +15,7 @@ export SADI_OUTPUT_DIR=/mnt/cache/taghavi/saadi_v2/builds TMPDIR=/mnt/cache/tagh
 $PYTHON experiments/v2_steps/S6/scripts/s6_prep.py
 for ds in musique_32k qasper_64k; do
   start=$(date +%s)
+  export SAADI_USAGE_LOG=/mnt/cache/taghavi/saadi_v2/s6/usage_${ds}_${PART}.jsonl   # token ledger for the cost model
   $PYTHON scripts/run_study.py --suite probe_bridge --profile published --datasets s6_${ds}_w500_${PART} --retrievers bm25 --stage ingest --tensor-parallel-size 4 ${DRY:+--dry-run} \
     > experiments/v2_steps/S6/logs/build_${ds}_${PART}.log 2>&1
   echo "{\"dataset\": \"${ds}\", \"part\": \"${PART}\", \"seconds\": $(( $(date +%s) - start ))}" >> experiments/v2_steps/S6/logs/build_times.jsonl

@@ -14,5 +14,6 @@ export TMPDIR=/mnt/cache/taghavi/saadi_v2/tmp
 mkdir -p experiments/v2_steps/T2/logs
 $PYTHON experiments/v2_steps/T2/scripts/dqa_prep_test.py
 start=$(date +%s)
+export SAADI_USAGE_LOG=/mnt/cache/taghavi/saadi_v2/dqa/usage_test.jsonl   # token ledger
 $PYTHON scripts/run_study.py --suite probe_bridge --profile published --datasets detectiveqa_test --retrievers bm25 --stage ingest --tensor-parallel-size 4 ${DRY:+--dry-run} 2>&1 | tee experiments/v2_steps/T2/logs/02_dqa_test_build.log | grep -v -i "warn" | tail -40
 echo "{\"seconds\": $(( $(date +%s) - start ))}" > experiments/v2_steps/T2/logs/02_dqa_test_build.time.json
