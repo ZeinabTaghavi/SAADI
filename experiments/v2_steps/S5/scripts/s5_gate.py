@@ -40,7 +40,7 @@ def read_labels() -> dict[str, str]:
 def main() -> int:
     pairs = {json.loads(l)["pair_id"]: json.loads(l) for l in (OUT / "pending_pairs.jsonl").open()}
     import sys
-    sfx = "_v2" if "v2" in sys.argv[1:] else ""
+    sfx = next((f"_{v}" for v in ("v2", "v3") if v in sys.argv[1:]), "")
     ans = {json.loads(l)["pair_id"]: json.loads(l)["answer"] for l in (OUT / f"check_answers{sfx}.jsonl").open()}
     probe = [p for p in pairs.values() if p["set"] == "probe"]
     same = [p for p in probe if p["gold"] == "SAME"]

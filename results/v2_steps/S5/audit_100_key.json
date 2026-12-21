@@ -1,0 +1,402 @@
+{
+ "P00074": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P02555": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P02466": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00076": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P03708": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02118": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00035": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P03009": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00261": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00256": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00275": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P01735": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P03223": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00508": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P01245": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P02549": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P02605": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P02683": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P03745": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P00416": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00788": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P00785": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P03556": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00755": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P02431": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01305": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00484": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00786": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P01522": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02501": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02649": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P03225": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P00458": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P01716": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P03141": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01398": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01518": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01401": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02258": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P02750": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01721": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00485": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02725": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P03727": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P00095": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P03057": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00429": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02586": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P03580": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P02516": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P03050": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P03272": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P01801": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00769": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P01217": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02856": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P01422": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00265": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P02940": {
+  "check_v2": "NO",
+  "provisional": "S"
+ },
+ "P03142": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P03147": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P02428": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00854": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00701": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01209": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02976": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01462": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00985": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00312": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P03419": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01062": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02842": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01861": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00092": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P00988": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00259": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00883": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01663": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P03653": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02773": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01754": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02897": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02730": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P03132": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P01015": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02643": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02962": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00968": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P01730": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00370": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P01247": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P01692": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02972": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P00316": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P01140": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P02095": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P03329": {
+  "check_v2": "YES",
+  "provisional": "D"
+ },
+ "P01286": {
+  "check_v2": "YES",
+  "provisional": "S"
+ },
+ "P01788": {
+  "check_v2": "NO",
+  "provisional": "D"
+ },
+ "P00808": {
+  "check_v2": "YES",
+  "provisional": "D"
+ }
+}

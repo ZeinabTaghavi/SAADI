@@ -13,3 +13,8 @@ Changing the gate after two failures is honest only as a declared third attempt;
 
 ## Free replay (`experiments/v2_steps/S5/scripts/s5_replay.py`, `results/v2_steps/S5/replay.json`)
 Causal co-mention E holds for 50/50 probe SAME pairs (the evidence exists; v2's passage missed half) and for 52% of real pairs (63% of provisional SAME, 55% of provisional DIFFERENT). v2 with E=0 -> UNSURE: probe recall 26% (same), 7 wrong in the first 40 real YES (worse), 1,966 calls instead of 3,783.
+
+## Round 2 ideas (idea agent): 1 write S5 up as a negative now (+ 100-pair human audit sheet), 2 one diagnostic rerun with a causal passage builder (co-mention sentences first; decision: <= 3 wrong in 40, precision >= 0.85, <= 2 hard-negative YES), 3 fresh probe set only if 2 passes
+## Round 2 judge (fresh): 1: 6, 2: 4, 3: 2
+"0.90 needed" is not derived; 0.73 is unmeasured against the real alternative (no merge). Most informative: an offline merge ablation (no merge / check-YES / label-SAME oracle / all pending) scored on dev retrieval.
+Offline fact: the v3 passage builder (`s5_evidence.evidence_v3`) puts both names in the passage for 42 of 50 probe SAME pairs (v2: 25).

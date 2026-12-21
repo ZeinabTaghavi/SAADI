@@ -33,3 +33,34 @@ def evidence(p, limit=700):
     r = doc["records"].get(p["y"]) or {}
     ds = " ".join(d for d, _ in sorted(r.get("descs", []), key=lambda d: d[1])[:4])
     return ds[:limit] or "(no passage)"
+
+
+# ---- check v3 (S5 loop round 2, idea 2): only the passage builder changes ----
+_sent_cache = {}
+
+def _sentences(book):
+    """(step, sentence) in text order for the whole book (the caller keeps only steps read so far)."""
+    if book not in _sent_cache:
+        _sent_cache[book] = [(c["step"], s.strip()) for c in _doc(book)["chunks"] for s in SENT.split(re.sub(r"\s+", " ", c["text"])) if s.strip()]
+    return _sent_cache[book]
+
+def evidence_v3(p, limit=700):
+    """Causal passage: first every sentence of the text read so far (steps <= the pair's step) that names both X and
+    Y, most recent first; then v2's passage (the pair's chunk sentences naming X or Y, or the record's descriptions).
+    Capped at `limit` characters. Fixed before the v3 run (results/v2_steps/S5/loop.md)."""
+    fx = [tuple(tokenize(p["x"]))]
+    fy = [tuple(tokenize(p["y"]))] + [tuple(tokenize(a)) for a in (p.get("y_aliases") or [])]
+    fx = [f for f in fx if f]; fy = [f for f in fy if f]
+    step = p.get("step")
+    both = [s for st, s in _sentences(p["book"]) if (step is None or st <= int(step)) and _hits(s, fx) and _hits(s, fy)]
+    out = ""
+    for s in reversed(both):
+        if len(out) + len(s) + 1 > limit:
+            break
+        out += (" " if out else "") + s
+    rest = evidence(p, limit)
+    if rest and rest != "(no passage)" and rest not in out and len(out) + len(rest) + 1 <= limit:
+        out += (" " if out else "") + rest
+    elif not out:
+        out = rest
+    return out[:limit]

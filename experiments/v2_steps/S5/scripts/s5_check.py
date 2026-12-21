@@ -39,8 +39,10 @@ Using the passage and the descriptions, are X and Y two names for the same indiv
 Answer with one word: YES, NO or UNSURE."""
 
 
-def build_calls_v2(pairs: list[dict]) -> list[dict]:
-    from s5_evidence import evidence
+def build_calls_v2(pairs: list[dict], version: str = "v2") -> list[dict]:
+    from s5_evidence import evidence, evidence_v3
+    if version == "v3":
+        evidence = evidence_v3  # noqa: F811  (check v3: causal co-mention sentences first; prompt unchanged)
 
     calls = []
     for p in pairs:
@@ -99,14 +101,14 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--model-path", required=True)
     ap.add_argument("--tp", type=int, default=4)
-    ap.add_argument("--version", default="v1", choices=("v1", "v2"))
+    ap.add_argument("--version", default="v1", choices=("v1", "v2", "v3"))
     a = ap.parse_args()
-    sfx = "" if a.version == "v1" else "_v2"
+    sfx = "" if a.version == "v1" else f"_{a.version}"
     from transformers import AutoTokenizer
     from vllm import LLM, SamplingParams
 
     pairs = [json.loads(l) for l in (OUT / "pending_pairs.jsonl").open()]
-    calls = build_calls(pairs) if a.version == "v1" else build_calls_v2(pairs)
+    calls = build_calls(pairs) if a.version == "v1" else build_calls_v2(pairs, a.version)
     tok = AutoTokenizer.from_pretrained(a.model_path)
     prompts = [tok.apply_chat_template([{"role": "system", "content": SYSTEM}, {"role": "user", "content": c["user"]}], tokenize=False, add_generation_prompt=True) for c in calls]
     n_in = [len(tok.encode(p, add_special_tokens=False)) for p in prompts]
