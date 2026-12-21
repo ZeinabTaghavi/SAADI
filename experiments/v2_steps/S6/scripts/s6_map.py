@@ -17,15 +17,18 @@ NS = "llm_cache/novelhopqa/hierarchical/branching_factor_5/chunk_500/AE_5_2_3/Qw
 norm = lambda s: re.sub(r"\s+", " ", s).strip()
 
 def locate(full, windows):
+    """window spans in the normalized document text; search starts a little before the previous window's end
+    (the chunker may add a space between sentence units, so a window's text can be longer than its span)."""
     spans, pos, miss = [], 0, 0
     for w in windows:
-        t = norm(w); key = t[:60]
-        i = full.find(key, pos)
+        t = norm(w); key = t.lstrip(".,;:'\"!?)]} ")[:60] or t[:60]
+        back = max(0, pos - 200)
+        i = full.find(key, back)
         if i < 0:
-            i = full.find(key[:25], pos)
+            i = full.find(key[:25], back)
         if i < 0:
             miss += 1; i = pos
-        spans.append((i, i + len(t))); pos = max(pos, i + max(1, len(t) - 5))
+        spans.append((i, i + len(t))); pos = max(pos, i + max(1, len(t) - 20))
     return spans, miss
 
 def main():
@@ -44,8 +47,8 @@ def main():
             # v1 chunk spans in the same normalized text
             cs, pos = [], 0
             for c in v1[d]["chunks"]:
-                t = norm(c["text"]); i = full.find(t[:60], pos); i = pos if i < 0 else i
-                cs.append((i, i + len(t))); pos = i + len(t)
+                t = norm(c["text"]); i = full.find(t[:60], max(0, pos - 200)); i = pos if i < 0 else i
+                cs.append((i, i + len(t))); pos = max(pos, i + len(t) - 20)
             wspans, miss = locate(full, [x["text"] for x in w["chunks"]])
             wstarts = [s for s, _ in wspans]
             owner = [max(0, bisect.bisect_right(wstarts, s) - 1) for s, _ in cs]  # window holding the chunk's first character
