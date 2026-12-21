@@ -1,0 +1,13 @@
+{
+ "pass": true,
+ "per_dataset": {
+  "musique_32k": {
+   "locate_ok": true,
+   "s1_drop_ok": true
+  },
+  "qasper_64k": {
+   "locate_ok": true,
+   "s1_drop_ok": true
+  }
+ }
+}

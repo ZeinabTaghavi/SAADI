@@ -62,7 +62,7 @@ def main():
         ms = json.loads((registry.RESULTS / "S6" / f"map_stats_{st}.json").read_text())
         r["map"] = ms
         if a.part == "check":
-            r["gate"] = {"locate_ok": ms["window_locate_misses"] <= 0.02 * ms["windows"], "s1_drop_ok": r["s1_live"]["w500"] >= r["s1_live"]["tied100"] - 5.0}
+            r["gate"] = {"locate_ok": bool(ms["window_locate_misses"] <= 0.02 * ms["windows"]), "s1_drop_ok": bool(r["s1_live"]["w500"] >= r["s1_live"]["tied100"] - 5.0)}
         out[ds] = r
         print(st, {k: (round(v["w500"], 1), round(v["tied100"], 1), evalx.fmt_diff(v["diff"])) for k, v in r.items() if isinstance(v, dict) and "w500" in v}, "| live-frozen w500", evalx.fmt_diff(r["live_minus_frozen_w500"]), "|", r.get("gate"), flush=True)
     (registry.RESULTS / "S6" / f"scores_{a.part}.json").write_text(json.dumps(out, indent=1, default=float))

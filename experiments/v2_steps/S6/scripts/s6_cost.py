@@ -38,15 +38,18 @@ def v1_ledger(ds, docs, overhead, sum_prompt):
     return {k: int(v) for k, v in r.items()}
 
 def main():
+    import argparse
+    ap = argparse.ArgumentParser(); ap.add_argument("--part", default="test"); a = ap.parse_args()
     out = {}
     for ds in ("musique_32k", "qasper_64k"):
-        docs = sorted({q["doc_id"] for q in M.select(ds, "test")})
-        led = registry.CACHE / "s6" / f"usage_{ds}_test.jsonl"
+        texts_all = json.loads((registry.CACHE / "s6" / ds / f"documents_{a.part}.json").read_text())
+        docs = sorted(texts_all)
+        led = registry.CACHE / "s6" / f"usage_{ds}_{a.part}.jsonl"
         if not led.exists():
             print(ds, "no S6 ledger yet"); continue
         U = [json.loads(l) for l in open(led)]
         s6 = {"calls": len(U), "input": sum(u["prompt_tokens"] for u in U), "cached": sum(u["cached_tokens"] or 0 for u in U), "output": sum(u["output_tokens"] for u in U)}
-        texts = json.loads((registry.CACHE / "s6" / ds / "documents_test.json").read_text())
+        texts = texts_all
         win_tokens = sum(n_tok(t) for t in texts.values())
         from collections import Counter
         kinds = Counter(u["kind"] for u in U); chunk_kind = kinds.most_common(1)[0][0]
@@ -65,7 +68,7 @@ def main():
         r["note"] = "relative cost = system / CR; cached input priced at the given fraction, output at 4; v1 input modelled from S6's overhead"
         out[ds] = r
         print(ds, json.dumps(r)[:900], flush=True)
-    (registry.RESULTS / "S6" / "cost.json").write_text(json.dumps(out, indent=1))
+    (registry.RESULTS / "S6" / f"cost_{a.part}.json").write_text(json.dumps(out, indent=1))
 
 if __name__ == "__main__":
     main()

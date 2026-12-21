@@ -1,0 +1,12 @@
+{
+ "docs": 2,
+ "windows": 139,
+ "v1_chunks": 776,
+ "window_locate_misses": 0,
+ "record_window_links": 686,
+ "mapped_by_form": 577,
+ "window_fallback": 109,
+ "chunk_links": 1468,
+ "v1_chunk_links_same_docs": 2890,
+ "v1_records_same_docs": 2039
+}

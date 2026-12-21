@@ -1,0 +1,193 @@
+{
+ "musique_32k": {
+  "docs": 2,
+  "s6": {
+   "calls": 170,
+   "input": 682207,
+   "cached": 139488,
+   "output": 431015,
+   "chunk_calls": 139,
+   "summary_calls": 31,
+   "kinds": {
+    "6394b076": 139,
+    "a0c13825": 1,
+    "59699684": 1,
+    "efcf8aa3": 1,
+    "a526b6dc": 1,
+    "b4edb849": 1,
+    "e193f78a": 1,
+    "4f4ef847": 1,
+    "2e9b9d96": 1,
+    "ac5f04fc": 1,
+    "0a35152d": 1,
+    "f316ab4e": 1,
+    "e2537407": 1,
+    "f3d94272": 1,
+    "8f4f0f3a": 1,
+    "9b7b2022": 1,
+    "4731a8bf": 1,
+    "19996d52": 1,
+    "f38dc7ed": 1,
+    "55d0a277": 1,
+    "464ec4a7": 1,
+    "5fb37761": 1,
+    "e30d57ce": 1,
+    "9ea68069": 1,
+    "4771641b": 1,
+    "2a67e11f": 1,
+    "1ca11c53": 1,
+    "1acf1026": 1,
+    "59f7709d": 1,
+    "810d06e0": 1,
+    "5cac479f": 1,
+    "3088f53f": 1
+   }
+  },
+  "v1_modelled_input": {
+   "calls": 967,
+   "input": 3413720,
+   "cached": 0,
+   "output": 544708,
+   "summary_calls": 191
+  },
+  "cr": {
+   "calls": 776,
+   "input": 38755943,
+   "cached": 38521712,
+   "output": 72315
+  },
+  "s6_prompt_overhead_per_call": 3436.1,
+  "relative_cost": {
+   "cached_0.1": {
+    "s6": 0.521,
+    "v1": 1.278
+   },
+   "cached_0.25": {
+    "s6": 0.227,
+    "v1": 0.551
+   },
+   "cached_0.5": {
+    "s6": 0.118,
+    "v1": 0.283
+   },
+   "cached_1.0": {
+    "s6": 0.062,
+    "v1": 0.143
+   }
+  },
+  "note": "relative cost = system / CR; cached input priced at the given fraction, output at 4; v1 input modelled from S6's overhead"
+ },
+ "qasper_64k": {
+  "docs": 2,
+  "s6": {
+   "calls": 336,
+   "input": 1278572,
+   "cached": 273440,
+   "output": 494000,
+   "chunk_calls": 270,
+   "summary_calls": 66,
+   "kinds": {
+    "6394b076": 270,
+    "a5bca334": 1,
+    "06e71d9e": 1,
+    "4df1c856": 1,
+    "bafcb4d6": 1,
+    "3d580f65": 1,
+    "0d7eec81": 1,
+    "b2c36d5f": 1,
+    "f20d3f8a": 1,
+    "c878ab89": 1,
+    "37e7a9e0": 1,
+    "f4b4855a": 1,
+    "53b11dbd": 1,
+    "32953a14": 1,
+    "3cf8eff1": 1,
+    "c8d2e9d4": 1,
+    "9e39b219": 1,
+    "7e99aee5": 1,
+    "45cfb975": 1,
+    "9f86c028": 1,
+    "e1f83c6e": 1,
+    "8b42a791": 1,
+    "65e64b4a": 1,
+    "d20d772a": 1,
+    "98d39507": 1,
+    "9236f70d": 1,
+    "2babf253": 1,
+    "22cf723c": 1,
+    "f485732e": 1,
+    "a8113fe2": 1,
+    "55974ed7": 1,
+    "ba748cd4": 1,
+    "24cf3eba": 1,
+    "c5fe7fcb": 1,
+    "c7bd6bcf": 1,
+    "f3133830": 1,
+    "1081fe58": 1,
+    "66aa4cf0": 1,
+    "0cd6ed23": 1,
+    "dc16801e": 1,
+    "52bedb2d": 1,
+    "98ac79bf": 1,
+    "23559015": 1,
+    "b96adbad": 1,
+    "e96c0bb7": 1,
+    "902a3d9b": 1,
+    "959379ed": 1,
+    "6cbc90a1": 1,
+    "5ce94b2a": 1,
+    "01b36226": 1,
+    "974e1e27": 1,
+    "a728d350": 1,
+    "0f0f829d": 1,
+    "484fae5d": 1,
+    "3670bfbb": 1,
+    "12f47aef": 1,
+    "e9abdffa": 1,
+    "2abfabcd": 1,
+    "54fed725": 1,
+    "35ad572d": 1,
+    "23af09bd": 1,
+    "c99228c2": 1,
+    "3f311757": 1,
+    "98c0a74e": 1,
+    "03471813": 1,
+    "48eb7673": 1,
+    "0fdd1e4c": 1
+   }
+  },
+  "v1_modelled_input": {
+   "calls": 1844,
+   "input": 6196236,
+   "cached": 0,
+   "output": 914642,
+   "summary_calls": 365
+  },
+  "cr": {
+   "calls": 1479,
+   "input": 135368947,
+   "cached": 134925376,
+   "output": 152959
+  },
+  "s6_prompt_overhead_per_call": 3321.0,
+  "relative_cost": {
+   "cached_0.1": {
+    "s6": 0.207,
+    "v1": 0.677
+   },
+   "cached_0.25": {
+    "s6": 0.088,
+    "v1": 0.283
+   },
+   "cached_0.5": {
+    "s6": 0.046,
+    "v1": 0.144
+   },
+   "cached_1.0": {
+    "s6": 0.024,
+    "v1": 0.072
+   }
+  },
+  "note": "relative cost = system / CR; cached input priced at the given fraction, output at 4; v1 input modelled from S6's overhead"
+ }
+}
