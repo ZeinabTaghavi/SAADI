@@ -20,7 +20,8 @@
     "value": 3.3333333333333335
    },
    "live_minus_frozen": "M -0.3 [-1.0, +0.3] / Q +0.1 [-0.8, +0.8] / N +0.0 [-0.9, +0.8]",
-   "calls": "at most 1.25"
+   "calls": "at most 1.25",
+   "alias_swap": "19.9 (drop **+2.1 [+0.7, +3.7]**)"
   },
   "decision": "reference",
   "sentence": "The saved v1 states reproduce the paper's full-set HR@10 hit for hit on all four datasets; on the test split v1 is MuSiQue-32K 78.4, QASPER-64K 27.4, NovelHopQA 21.2, live and frozen records are indistinguishable, and on the probe live HR@10 is 3% (cells 1-3)."
@@ -40,7 +41,8 @@
     "value": 5.555555555555555
    },
    "live_minus_frozen": "probe +2.2 [-2.2, +6.7]",
-   "calls": "same as v1"
+   "calls": "same as v1",
+   "alias_swap": "19.9 (drop **+3.8 [+1.4, +7.5]**, probe build)"
   },
   "decision": "reference",
   "sentence": "The candidate-first ledger was built on the 10 probe books only (no real-data state exists); on the probe it gives live HR@10 6% against 3% frozen in cells 1-3 under the v1 fusion.",
@@ -127,7 +129,8 @@
     }
    },
    "live_minus_frozen": "M -0.5 [-1.1, +0.0] / Q +0.2 [-0.3, +0.9] / N -0.4 [-2.1, +1.3] / probe +21.1",
-   "calls": "same as v1 (query time only)"
+   "calls": "same as v1 (query time only)",
+   "alias_swap": "19.6 (drop **+2.4 [+0.6, +5.2]**)"
   },
   "decision": "drop (dev: above v1 on 2 of 4, worst -0.67)",
   "sentence": "Scoring each chunk as one BM25F document (text, record names, best record description, level-1 summary; idf from the text) lifts the probe from 5.6% to 24.4% (frozen 3.3%) and MuSiQue-32K by +3.5, but ties Contextual Retrieval on real data, live minus frozen stays about 0, and it misses the dev keep rule by 0.17 points on NovelHopQA, so it is dropped by the rule."
@@ -795,7 +798,8 @@
     }
    },
    "live_minus_frozen": "M -0.3 [-1.5, +0.8] / Q +1.0 [-0.1, +2.0] / N -1.1 [-2.2, +0.0] / probe +38.9",
-   "calls": "same as v1 (query time only)"
+   "calls": "same as v1 (query time only)",
+   "alias_swap": "19.9 (drop +0.7 [+0.0, +2.0])"
   },
   "decision": "keep by the plan's rule (dev: beats BM25 + RM3 on MuSiQue-32K); costs about 1 point against S1 on real dev data",
   "sentence": "Adding up to 8 names reached through records named in the query (weight 0.25) lifts the probe from 24.4% to 42.2% (frozen hop 3.3%) and recovers 26 of the 39 wrong-direction joins, but is neutral on real data (+0.0 / +0.3 / -0.7) and loses to S1 + RM3 there."
@@ -950,7 +954,8 @@
     }
    },
    "live_minus_frozen": "M +0.3 / Q +0.6 / N +0.0 / probe +35.6",
-   "calls": "same as v1 (query time only)"
+   "calls": "same as v1 (query time only)",
+   "alias_swap": "19.6 (drop **+2.4 [+0.6, +5.2]**)"
   },
   "decision": "keep by its dev rule (dev mean 57.0 vs S1 56.4, S2 55.6); not the plan's primary",
   "sentence": "Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0)."
@@ -1020,7 +1025,8 @@
    "probe": {
     "value": 3.3333333333333335
    },
-   "calls": "0"
+   "calls": "0",
+   "alias_swap": "19.2 (drop +1.4 [+0.0, +5.3])"
   },
   "decision": "control"
  },
@@ -1088,7 +1094,8 @@
    },
    "probe": {
     "value": 3.3333333333333335
-   }
+   },
+   "alias_swap": "19.6 (drop **+3.5 [+1.5, +7.1]**)"
   },
   "decision": "control"
  },
@@ -1225,7 +1232,8 @@
    "probe": {
     "value": 3.3333333333333335
    },
-   "calls": "0"
+   "calls": "0",
+   "alias_swap": "19.2 (drop +1.7 [+0.0, +5.4])"
   },
   "decision": "control"
  },
@@ -1294,7 +1302,8 @@
    "probe": {
     "value": 24.444444444444443
    },
-   "calls": "0"
+   "calls": "0",
+   "alias_swap": "19.9 (drop **+2.4 [+0.6, +4.9]**)"
   },
   "decision": "control"
  },
@@ -1361,7 +1370,8 @@
     }
    },
    "probe": "not built",
-   "calls": "1 per chunk (whole document in the prompt)"
+   "calls": "1 per chunk (whole document in the prompt)",
+   "alias_swap": "20.3 (drop **+2.8 [+1.0, +5.7]**)"
   },
   "decision": "control"
  },

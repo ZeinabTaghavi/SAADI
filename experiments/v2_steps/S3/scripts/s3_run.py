@@ -193,7 +193,7 @@ LABEL = {"bm25": "BM25", "rm3_text": "BM25 + RM3", "cr": "Contextual Retrieval",
 
 
 def _hits(st, m, its, side):
-    r = runs.load_run(STEP, st, m)
+    r = runs.load_run(STEP, st, m)["rankings"]
     return [float(evalx.hit(it, r[f"{it['item_id']}|{side}"], 10)) for it in its]
 
 
@@ -259,6 +259,19 @@ def cmd_report() -> int:
         md.append("")
     (OUT / "numbers.json").write_text(json.dumps(num, indent=1, default=float))
     (OUT / "numbers.md").write_text("\n".join(md) + "\n")
+    # alias-swap column of the results table: HR@10 on the swapped questions, and the drop from the original question
+    rowmap = {"S0_v1": ("novelhopqa", "v1_live"), "S0_p1b": ("probe_p1b", "v1_live"), "S1": ("novelhopqa", "s1_live"), "S2": ("novelhopqa", "s2_live"),
+              "S2b": ("novelhopqa", "s2b_live"), "C_bm25": ("novelhopqa", "bm25"), "C_frozen_S1": ("novelhopqa", "s1_frozen"), "C_rm3": ("novelhopqa", "rm3_text"),
+              "C_rm3_s1": ("novelhopqa", "s1_rm3"), "C_cr": ("novelhopqa", "cr")}
+    rows = table.load_rows()
+    for r in rows:
+        if r["id"] in rowmap:
+            st, m = rowmap[r["id"]]
+            d = num.get(st, {}).get(m, {}).get("all")
+            if d:
+                r["cells"]["alias_swap"] = f"{d['swap']:.1f} (drop {evalx.fmt_diff(d['drop'])}{', probe build' if st != 'novelhopqa' else ''})"
+    table.ROWS.write_text(json.dumps(rows, indent=1))
+    table.render()
     print("\n".join(md))
     return 0
 

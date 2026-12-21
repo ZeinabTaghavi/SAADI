@@ -1,36 +1,39 @@
 {
- "replies": 60,
- "items": 178,
- "unique_pairs": 159,
- "verified_pairs": 44,
+ "replies": 120,
+ "items": 539,
+ "unique_pairs": 397,
+ "verified_pairs": 66,
  "per_book": {
-  "B04": 8,
-  "B18": 4,
-  "B26": 6,
+  "B04": 13,
+  "B18": 3,
+  "B26": 7,
   "B31": 5,
-  "B37": 7,
+  "B37": 9,
   "B43": 3,
-  "B44": 2,
-  "B61": 9
+  "B44": 5,
+  "B61": 13,
+  "B27": 4,
+  "B34": 4
  },
  "kinds": {
-  "role": 22,
-  "nickname": 7,
-  "other_name": 14,
-  "title": 1
+  "role": 26,
+  "nickname": 15,
+  "other_name": 19,
+  "title": 6
  },
  "failed_checks": {
-  "replies_parsed": 19,
-  "quote_b_not_in_book": 11,
-  "generic_form": 11,
-  "link_quote_not_in_book": 116,
-  "quote_b_lacks_form": 16,
-  "forms_share_a_word": 1,
-  "link_quote_lacks_a_form": 19,
-  "quote_a_not_in_book": 6,
-  "form_without_content_word": 26,
-  "replies_unparsed": 41,
-  "quote_a_lacks_form": 9
+  "replies_parsed": 71,
+  "quote_b_not_in_book": 41,
+  "generic_form": 17,
+  "link_quote_not_in_book": 368,
+  "quote_b_lacks_form": 52,
+  "forms_share_a_word": 92,
+  "link_quote_lacks_a_form": 124,
+  "quote_a_not_in_book": 21,
+  "form_without_content_word": 65,
+  "replies_unparsed": 49,
+  "quote_a_lacks_form": 51,
+  "form_names_two_characters": 6
  },
- "strict_match_all_three": 31
+ "strict_match_all_three": 35
 }
