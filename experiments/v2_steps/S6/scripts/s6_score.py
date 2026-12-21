@@ -6,26 +6,34 @@ the 165 check questions)."""
 import argparse, json, sys
 import numpy as np
 sys.path.insert(0, "experiments/v2_steps/S2/scripts")
-from s2 import s1_setting
-from v2 import registry, state, evalx
-from v2.scorer import DocIndex, active_fields, query_terms, rank
+from s2 import s1_setting, rm3_terms
+from v2 import registry, state, evalx, runs
+from v2.scorer import DocIndex, active_fields, query_terms, rank, tokenize
 from v2.hop import build_graph, expansions, expanded_terms
 
 W1, SPEC = s1_setting(); F = active_fields(W1); IDF = ("text",)
 PB = json.loads((registry.RESULTS / "S2/primary_S2b.json").read_text())["setting"]
+RM = json.loads((registry.RESULTS / "S2/primary_S2.json").read_text())["settings"]["rm3_s1"]
 OWN = ("alias_of_pivot", "named_in_pivot_desc")
 
-def score(st, qs):
+def score(st, qs, keep=None):
+    """hits per method; with keep (a dict), also the top-200 rankings per method and query."""
     docs = state.load_documents(st, sorted({q["doc_id"] for q in qs}))
-    H = {k: [] for k in ("s1_live", "s1_frozen", "s2b_live")}
+    H = {k: [] for k in ("s1_live", "s1_frozen", "s2b_live", "s1_rm3")}
+    def put(k, q, ids):
+        H[k].append((q["query_id"], float(evalx.hit(q, ids, 10))))
+        if keep is not None: keep.setdefault(k, {})[q["query_id"]] = ids[:200]
     for d, doc in docs.items():
         L = DocIndex(doc, records="live", desc_mode=SPEC["desc_mode"]); Fz = DocIndex(doc, records="frozen", desc_mode=SPEC["desc_mode"]); g = build_graph(doc)
         for q in [q for q in qs if q["doc_id"] == d]:
             qt = query_terms(q["question"])
             for k, idx, qq in (("s1_live", L, qt), ("s1_frozen", Fz, qt)):
-                H[k].append((q["query_id"], float(evalx.hit(q, [idx.chunk_ids[i] for i in rank(idx.components(qq, F, IDF).chunk_scores(W1), 10)], 10))))
+                put(k, q, [idx.chunk_ids[i] for i in rank(idx.components(qq, F, IDF).chunk_scores(W1), 200)])
             qh, _ = expanded_terms(q["question"], expansions(g, q["question"], max_names=PB["n"], max_reach=PB["R"], kinds=OWN), PB["lam"])
-            H["s2b_live"].append((q["query_id"], float(evalx.hit(q, [L.chunk_ids[i] for i in rank(L.components(qh, F, IDF).chunk_scores(W1), 10)], 10))))
+            put("s2b_live", q, [L.chunk_ids[i] for i in rank(L.components(qh, F, IDF).chunk_scores(W1), 200)])
+            s1 = L.components(qt, F, IDF).chunk_scores(W1); q4 = dict(qt)
+            for t, v in rm3_terms(L, s1, set(tokenize(q["question"])), RM["fb"]): q4[t] = RM["lam"] * v
+            put("s1_rm3", q, [L.chunk_ids[i] for i in rank(L.components(q4, F, IDF).chunk_scores(W1), 200)])
     return {k: dict(v) for k, v in H.items()}
 
 def main():
@@ -36,7 +44,15 @@ def main():
         if not (registry.state_dir(st) / "queries.json.gz").exists():
             continue
         qs = [q for q in state.load_queries(st) if evalx.eligible(q)]
-        w = score(st, qs); t = score(ds, qs)
+        if a.part == "test":
+            assert (registry.RESULTS / "S6/primary_S6.json").exists(), "hash primary_S6.json first"
+            want = {q["query_id"] for q in __import__("v2.metrics", fromlist=["select"]).select(ds, "test")}
+            qs = [q for q in qs if q["query_id"] in want]
+        keep = {}
+        w = score(st, qs, keep); t = score(ds, qs)
+        if a.part == "test":
+            for k, rows in keep.items():
+                runs.save_run("S6", ds, "s6_" + k, rows, {"state": st, "settings": "primary_S6.json"})
         ids = [q["query_id"] for q in qs]; dd = [q["doc_id"] for q in qs]
         r = {"n": len(qs)}
         for k in w:

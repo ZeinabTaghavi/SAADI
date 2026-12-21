@@ -1,0 +1,28 @@
+{
+ "check_gate": "2 dev documents per dataset: windows located (misses <= 2%) and S1 at most 5 points below S1 on the v1 state (tied 100)",
+ "decoding_note": "v1 states were built with temperature 0.6; the S6 build is greedy (seed 42)",
+ "keep_rule": "plan: S6 (S1 scoring) drops less than 3 HR@10 points against the v1 state (tied 100) on MuSiQue-32K and QASPER-64K test",
+ "no_tuning": "S6 reuses fixed settings; nothing is tuned on S6",
+ "non_inferiority": "results/v2_steps/T6/primary_T6_noninf.json, primary system S6 + RM3 (method s6_s1_rm3)",
+ "settings": {
+  "rm3_s1": {
+   "fb": 10,
+   "lam": 0.25
+  },
+  "s1": "bm25f_live_item_idftext",
+  "s1_weights": "results/v2_steps/primary.json",
+  "s2b": {
+   "R": 5,
+   "kinds": "own",
+   "lam": 0.25,
+   "n": 4
+  }
+ },
+ "step": "S6: read 500-word windows, retrieve 100-word chunks (records mapped to the v1 chunks by character offsets)",
+ "test_methods": [
+  "s6_s1_live",
+  "s6_s1_frozen",
+  "s6_s2b_live",
+  "s6_s1_rm3"
+ ]
+}
