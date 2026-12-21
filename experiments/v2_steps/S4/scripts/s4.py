@@ -22,6 +22,10 @@ MAIN = ("musique_32k", "qasper_64k", "novelhopqa")
 
 
 def main() -> int:
+    global LIVE, FROZEN, OUT
+    if len(sys.argv) > 1 and sys.argv[1] == "--s2b":
+        LIVE, FROZEN = ("S2b", "s2b_live"), ("S2b", "s2b_frozen")
+        OUT = RESULTS / "S4" / "s2b"
     df = pd.read_parquet(registry.E2B_PER_QUERY)
     bridge = {ds: frozenset(df[(df.dataset == ds) & df.bridge_query].query_id.astype(str)) for ds in MAIN}
     res: dict = {"primary": {"live": LIVE, "frozen": FROZEN}, "green": {}, "yellow": {}}
