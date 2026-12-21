@@ -1,0 +1,183 @@
+{
+ "state": "dqa_dev",
+ "n_questions": 71,
+ "n_novels": 8,
+ "results": {
+  "question/recall@10": {
+   "bm25": 24.87,
+   "summary_only": 27.38,
+   "s1_live": 27.46,
+   "s1_frozen": 27.36,
+   "s1_oracle": 29.51,
+   "rm3_text": 23.99,
+   "rm3_s1": 28.43,
+   "oracle_minus_frozen": {
+    "diff": 2.1533044420368364,
+    "lo": 0.18094286014942654,
+    "hi": 4.97020585048754,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.0478
+   },
+   "live_minus_frozen": {
+    "diff": 0.099313831708198,
+    "lo": -1.442307692307692,
+    "hi": 2.0943097997892517,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.955
+   },
+   "s1_live_minus_bm25": {
+    "diff": 2.5889017086200186,
+    "lo": -1.310948805120733,
+    "hi": 7.031176874926875,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.3206
+   },
+   "s1_live_minus_rm3_text": {
+    "diff": 3.465185049692092,
+    "lo": 0.24590163934426224,
+    "hi": 7.239409503904368,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.0244
+   }
+  },
+  "question/hit@10": {
+   "bm25": 70.42,
+   "summary_only": 64.79,
+   "s1_live": 64.79,
+   "s1_frozen": 66.2,
+   "s1_oracle": 69.01,
+   "rm3_text": 67.61,
+   "rm3_s1": 66.2,
+   "oracle_minus_frozen": {
+    "diff": 2.816901408450704,
+    "lo": 0.0,
+    "hi": 8.955223880597014,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.6896
+   },
+   "live_minus_frozen": {
+    "diff": -1.408450704225352,
+    "lo": -6.451612903225806,
+    "hi": 3.225806451612903,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.7572
+   },
+   "s1_live_minus_bm25": {
+    "diff": -5.633802816901408,
+    "lo": -13.513513513513514,
+    "hi": 0.0,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.198
+   },
+   "s1_live_minus_rm3_text": {
+    "diff": -2.816901408450704,
+    "lo": -9.303100775193798,
+    "hi": 3.125,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.5432
+   }
+  },
+  "question_options/recall@10": {
+   "bm25": 28.98,
+   "summary_only": 31.75,
+   "s1_live": 31.52,
+   "s1_frozen": 31.27,
+   "s1_oracle": 32.39,
+   "rm3_text": 28.98,
+   "rm3_s1": 31.52,
+   "oracle_minus_frozen": {
+    "diff": 1.1166650251157293,
+    "lo": 0.3275205806851376,
+    "hi": 2.4039713541666647,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.0004
+   },
+   "live_minus_frozen": {
+    "diff": 0.25021926430377134,
+    "lo": -1.0319599769479155,
+    "hi": 2.1696252465483234,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.7106
+   },
+   "s1_live_minus_bm25": {
+    "diff": 2.542375464910677,
+    "lo": -2.344167132302725,
+    "hi": 6.626104976757586,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.2846
+   },
+   "s1_live_minus_rm3_text": {
+    "diff": 2.542375464910677,
+    "lo": -2.344167132302725,
+    "hi": 6.626104976757586,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.2846
+   }
+  },
+  "question_options/hit@10": {
+   "bm25": 73.24,
+   "summary_only": 71.83,
+   "s1_live": 71.83,
+   "s1_frozen": 73.24,
+   "s1_oracle": 73.24,
+   "rm3_text": 73.24,
+   "rm3_s1": 71.83,
+   "oracle_minus_frozen": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 1.0
+   },
+   "live_minus_frozen": {
+    "diff": -1.408450704225352,
+    "lo": -4.0,
+    "hi": 0.0,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.6772
+   },
+   "s1_live_minus_bm25": {
+    "diff": -1.408450704225352,
+    "lo": -9.523809523809524,
+    "hi": 5.797101449275362,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.8778
+   },
+   "s1_live_minus_rm3_text": {
+    "diff": -1.408450704225352,
+    "lo": -9.523809523809524,
+    "hi": 5.797101449275362,
+    "n_queries": 71,
+    "n_docs": 8,
+    "p_two_sided": 0.8778
+   }
+  }
+ },
+ "gate": {
+  "rule": "oracle - frozen recall@10 >= +3.0 and 95% lower bound > 0 (question only)",
+  "value": {
+   "diff": 2.1533044420368364,
+   "lo": 0.18094286014942654,
+   "hi": 4.97020585048754,
+   "n_queries": 71,
+   "n_docs": 8,
+   "p_two_sided": 0.0478
+  },
+  "pass": false
+ }
+}

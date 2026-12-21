@@ -1,0 +1,109 @@
+{
+ "question": {
+  "questions": 71,
+  "with_word_missing_from_clue_text": 61,
+  "with_early_memory_word": 25,
+  "with_late_only_word": 14,
+  "examples": [
+   [
+    "128_hu_001",
+    "Who manipulates others through psychological suggestion to commit crimes in the text?",
+    [
+     "psychological",
+     "suggestion",
+     "text"
+    ]
+   ],
+   [
+    "128_hu_002",
+    "What is the truth behind the Colonel Luttrell's shooting incident?",
+    [
+     "shoot"
+    ]
+   ],
+   [
+    "241_hu_003",
+    "Based on the current clues, who killed Henry?",
+    [
+     "kill"
+    ]
+   ],
+   [
+    "114_AI_000",
+    "Who has a motive to commit murder? ( )",
+    [
+     "motive"
+    ]
+   ],
+   [
+    "114_AI_002",
+    "Stephen Farr's true identity is ( ).",
+    [
+     "identity"
+    ]
+   ],
+   [
+    "114_AI_004",
+    "When investigating the theft of the diamond, who was the first suspect ( )",
+    [
+     "theft"
+    ]
+   ]
+  ]
+ },
+ "question_options": {
+  "questions": 71,
+  "with_word_missing_from_clue_text": 70,
+  "with_early_memory_word": 47,
+  "with_late_only_word": 24,
+  "examples": [
+   [
+    "128_hu_000",
+    "What was the cause of death for Mrs. Franklin? Natural Death Accidental Poisoning Suicide Murder",
+    [
+     "suicide"
+    ]
+   ],
+   [
+    "128_hu_001",
+    "Who manipulates others through psychological suggestion to commit crimes in the text? Stephen Norton John Franklin Hercu",
+    [
+     "psychological",
+     "suggestion",
+     "text"
+    ]
+   ],
+   [
+    "128_hu_002",
+    "What is the truth behind the Colonel Luttrell's shooting incident? Lieutenant Colonel Luttrell deliberately shot his wif",
+    [
+     "line",
+     "shoot",
+     "someone"
+    ]
+   ],
+   [
+    "144_hu_000",
+    "How did Bond know the location of the 'Seven Clocks' meeting? She learned through a police informant. She accidentally o",
+    [
+     "jimmy",
+     "receiv"
+    ]
+   ],
+   [
+    "241_hu_003",
+    "Based on the current clues, who killed Henry? Roger Sylvia Lichfield Dr. Nicholasson",
+    [
+     "kill"
+    ]
+   ],
+   [
+    "114_AI_000",
+    "Who has a motive to commit murder? ( ) Alfred Lee Harry Lee George Lee David Lee",
+    [
+     "motive"
+    ]
+   ]
+  ]
+ }
+}

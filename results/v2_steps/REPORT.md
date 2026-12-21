@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 21 Dec 2026, 17:27 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 21 Dec 2026, 18:26 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -30,6 +30,7 @@ Contents: [Progress log](#progress-log) · [Results table](#results-table) · [S
 | 21 Dec 2026, 17:06 | S5 check, S6 code | Running | S5 check v1 fails its gate: probe recall 24% (12/50) after fixing my gold labels (family D links a person to their boat, so those pairs are not identities). Check v2 (passage shown, one pair per call) written before any v2 number and queued with provisional labels (Qwen3.5-27B). S6 code: 500-token windows built by the unchanged runner, records mapped to the v1 100-token chunks by character offsets; free check on 2+2 dev documents gates the test build. | Queue: DetectiveQA build, S5 check v2, S6. |
 | 21 Dec 2026, 17:20 | Target 6 (tie with CR), loop 1 | Done | Plain answer: no v2 setting is ahead of CR. The QASPER +2.1 was RM3's (CR + RM3 control added; S1 + RM3 minus CR + RM3 on test: +0.3 / +0.0 / -1.3). Memory and CR miss different questions (union +3.9/+2.9 over the control union), but RRF does not use it. Non-inferiority margins fixed on dev and hashed (MuSiQue 3.71, QASPER 1.86); S1 + RM3 passes them (exploratory). DetectiveQA novels all fit CR's window, so the long-book regime does not occur there. | DetectiveQA gate when its build ends; S5 check v2; S6 (confirmatory non-inferiority on S6 + RM3). |
 | 21 Dec 2026, 17:27 | S6 prep | Ready | Token ledger added to the build backend (opt-in, outputs unchanged) for S6's cost model; S6 settings hashed (primary_S6.json) before any S6 number; DetectiveQA test build prepared (runs only if the dev gate passes). | DetectiveQA dev gate (~19:00), then S5 check v2 and S6. |
+| 21 Dec 2026, 18:26 | Target 2 (stateful gap), DetectiveQA gate | Done (negative) | DetectiveQA dev build (8 novels, 93 min): clue recall@10 live - frozen +0.1, oracle - frozen +2.2 [+0.2, +5.0], under the +3.0 gate fixed before the build, so the test build (rebuild) was not run. Late-only record words are generic (kill, motive), not names. Rebuilds used: 1 of 4. | S5 check v2 (running next), then S6. |
 
 ## Results table
 
@@ -58,6 +59,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | S2 | + one hop through the memory (on S1) | S1 (base) | 82.0 (+0.0 [-1.6, +1.6]) | 28.2 (+0.3 [-0.6, +1.3]) | 20.6 (-0.7 [-2.0, +0.6]) | 19.9 (drop +0.7 [+0.0, +2.0]) | 42.2 (**+17.8 [+10.0, +25.6]**) | M -0.3 [-1.5, +0.8] / Q +1.0 [-0.1, +2.0] / N -1.1 [-2.2, +0.0] / probe +38.9 | same as v1 (query time only) | keep by the plan's rule (dev: beats BM25 + RM3 on MuSiQue-32K); costs about 1 point against S1 on real dev data |
 | S2 (2x2) | + one hop on v1 fusion (names at weight 1) | v1 | 77.5 (-1.0 [-3.4, +1.3]) | 22.0 (**-5.4 [-7.7, -3.0]**) | 17.1 (**-4.2 [-7.9, -1.1]**) |  | 53.3 |  |  | information (2x2) |
 | S2b (variant) | + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions | S1 (base) | 82.6 (+0.6 [-0.8, +2.1]) | 27.6 (-0.3 [-1.3, +0.6]) | 21.4 (+0.2 [-0.5, +0.9]) | 19.6 (drop **+2.4 [+0.6, +5.2]**) | 38.9 (**+14.4 [+7.8, +22.2]**) | M +0.3 / Q +0.6 / N +0.0 / probe +35.6 | same as v1 (query time only) | keep by its dev rule (dev mean 57.0 vs S1 56.4, S2 55.6); not the plan's primary |
+| T2 | Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels) | S1 frozen (same build) |  |  |  |  |  | DetectiveQA dev clue recall@10: live - frozen +0.1 [-1.4, +2.1]; oracle - frozen +2.2 [+0.2, +5.0] | 1 build of 1,048 chunks (dev only) | gate failed (oracle +2.2 < +3.0); no test build |
 | T3 (target 3, variant) | S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking) | S1 + RM3 (control) | 83.4 (+0.8 [-0.3, +2.0]) | 29.1 (-0.5 [-1.7, +0.4]) | 21.4 (+0.2 [-0.7, +1.2]) |  | not run | not run (query-time stack; hop part as S2b) | same as v1 (query time only) | not adopted on dev (QASPER dev -1.0 [-2.7, +0.3] vs S1 + RM3, under the -1.0 margin); test printed once |
 | T6 | S1 + RM3 against CR + RM3 (memory against CR, both with RM3) | CR + RM3 (control) | 82.6 (+0.3 [-2.4, +2.8]) | 29.6 (+0.0 [-2.1, +2.1]) | 21.2 (-1.3 [-3.7, +1.2]) |  |  |  |  | tie: no dataset ahead |
 | control | BM25 (chunk text) | v1 | 75.4 (**-3.1 [-5.7, -0.5]**) | 22.7 (**-4.6 [-6.5, -2.6]**) | 20.1 (-1.1 [-2.1, +0.0]) | 19.2 (drop +1.4 [+0.0, +5.3]) | 3.3 |  | 0 | control |
@@ -85,6 +87,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 - **S2, + one hop through the memory (on S1).** Adding up to 8 names reached through records named in the query (weight 0.25) lifts the probe from 24.4% to 42.2% (frozen hop 3.3%) and recovers 26 of the 39 wrong-direction joins, but is neutral on real data (+0.0 / +0.3 / -0.7) and loses to S1 + RM3 there.
 - **S2 (2x2), + one hop on v1 fusion (names at weight 1).** On v1 fusion the same hop helps the probe even more (53%) but costs 4 to 5 points on QASPER-64K and NovelHopQA, because v1 can only add the names at full weight.
 - **S2b (variant), + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions.** Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0).
+- **T2, Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels).** On DetectiveQA, where clues come at 32% of a novel and the answer at 83%, the live memory finds clue chunks no better than frozen records (+0.1); even the oracle bound is +2.2, because what the memory learns late enters as generic words (kill, motive, theft) that the questions use but BM25 weights low.
 - **T3 (target 3, variant), S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking).** Target 3: the hop and RM3 were stacked in one query. On test it gives the best MuSiQue-32K so far (83.4, +0.8 over S1 + RM3, +5.0 over v1) and is 0.5 below S1 + RM3 on QASPER-64K [-1.7, +0.4]; on dev it missed the QASPER no-harm margin, so it is not adopted. Memory feedback (records of the top 10 as feedback) and a specificity-gated hop were dropped on dev.
 - **T6, S1 + RM3 against CR + RM3 (memory against CR, both with RM3).** With RM3 on both sides, the memory ties Contextual Retrieval on every dataset (MuSiQue-32K +0.3, QASPER-64K +0.0, NovelHopQA -1.3, all intervals across 0); the two miss different questions (the union of hits is +3.9 and +2.9 above the BM25 + RM3 union control), but no tested fusion turns that into a gain.
 - **control, Contextual Retrieval + RM3 (8 terms, λ 0.5, no tuning).** CR + RM3 is the control for every RM3 row (target 6): RM3 lifts CR by +2.1 on QASPER-64K test, so the earlier +2.1 of S1 + RM3 over CR was RM3's gain.
@@ -327,6 +330,61 @@ Continue with S5 as the plan says, measured on the probe and on alias-swap, beca
 **Questions for Zeinab:** (1) Continue on yellow (S5, then S6)? (2) Primary setting for S5 and S6: S2 (plan) or S2b (kept by its own dev rule, no real-data cost)?
 
 **Update, 21 Dec (new working mode).** I am no longer waiting for an answer after S4. Decision, logged in PROGRESS.md: continue on yellow, with S2b as the default hop. It keeps the probe gain (38.9% vs 3.3% frozen) and does not cost real data, whereas S2 costs MuSiQue 2.3 points live vs frozen on the bridge list. S3 part 3 adds this: on LLM-written questions where the name matters, field scoring protects against the swap (drop 17-18 vs BM25 24.7), but frozen records protect equally, so the alias-swap evidence supports the memory's fields, not the stateful part. Targets 2 and 3 (`results/v2_steps/T2/loop.md`, `results/v2_steps/T3/loop.md`) take this up.
+
+### Target 2 report: the stateful gap on real data
+
+Source: [T2_REPORT.md](T2_REPORT.md)
+
+1. **Question.** On the bridge probe, the memory's live records lift HR@10 from 3.3% (frozen records) to about 40%. On real benchmarks, live minus frozen is about 0, which is the main reason the paper was rejected. Why, and can it change?
+
+2. **Plain answer.**
+   - **On the standard benchmarks the stateful gain cannot appear.** Even an oracle that gives the gold chunks their final records and every other chunk its frozen records gains at most +1.2 HR@10 on dev:
+
+     | Dataset (dev) | Oracle minus frozen |
+     |---|---|
+     | MuSiQue-32K | +0.0 |
+     | QASPER-64K | +1.2 [+0.2, +2.3] |
+     | NovelHopQA | +0.9 [+0.2, +2.1] |
+     | Probe | +21.1 |
+
+   - **DetectiveQA does not show it either.** It is a real corpus built around late reveals: clues at a median 32% of each novel, the answer at 83%. On its dev novels, the oracle bound for clue recall is only **+2.2 [+0.2, +5.0]**, under the gate of +3.0 fixed before the build. Live minus frozen is **+0.1 [-1.4, +2.1]**.
+   - **So the test build was not run** (the rebuild was saved). The stateful mechanism is real (the probe), but it needs queries that use information learned after the evidence passage. In the real data we tested, that information arrives as common words, not as rare names.
+
+3. **Loop.** Each round used a Claude idea agent and a fresh Claude judge agent; the judge saw only the state, the constraints and the ideas (full log in `results/v2_steps/T2/loop.md`). Three rounds. Dev variants for target 2: 3 (the oracle bound on 3 datasets, the late-terms census, the DetectiveQA gate with 7 methods and 2 query forms). Rebuilds used: 1 (the DetectiveQA dev build, 8 novels, 1,048 chunks, 93 minutes on GPUs 0-3).
+
+| Idea | Round 1 | Round 2 | Round 3 | Decision | Result |
+|---|---|---|---|---|---|
+| Oracle headroom, then a census of late-only words | 7 | 7 | 6 | Run (free) | Oracle bound at most +1.2 on the benchmarks. Late-only capitalised names in gold-linked records on dev: MuSiQue 8 of 279 questions, QASPER 0 of 401, NovelHopQA 22 of 451 |
+| A field for late descriptions | 4 | dropped | - | Dropped (the oracle bound caps it) | - |
+| Retrospective re-reading pass | 5.5 | 3.5 | - | Dropped (the oracle bound caps it; it costs calls) | - |
+| Placeholder records for unnamed mentions | - | 6.5 | 4 | Not run (its own gate needs more headroom than the census shows) | - |
+| **Real reveal corpus: DetectiveQA clue retrieval** | 7.5 | 5.5 | **7** | **Built as a gated dev build; gate failed** | Clue recall@10, question only (dev, 71 questions, 8 novels): BM25 24.9, summary only 27.4, S1 live 27.5, S1 frozen 27.4, oracle 29.5, BM25+RM3 24.0, S1+RM3 28.4. Oracle minus frozen +2.2 [+0.2, +5.0] (gate +3.0): **fail**. With options: oracle +1.1, live minus frozen +0.3 |
+
+4. **Expected movement (written before the build).** Oracle bound +3 to +8; live minus frozen +1 to +3; BM25 clue recall@10 under 25%. Observed: oracle +2.2, live minus frozen +0.1, BM25 24.9. The BM25 prediction was right; the two memory predictions were too high.
+
+5. **Why it fails on DetectiveQA (`results/v2_steps/T2/dqa_late_terms.json`).**
+   - In 61 of 71 dev questions, some question word is missing from the clue chunk's text.
+   - Records linked to the clue chunk supply such a word early in 25 questions, and only late (after the chunk) in 14.
+   - The late-only words are generic: "kill", "motive", "theft", "identity", "suggestion", "shoot".
+   - The questions name the victim or the detective, who are known from the start, and ask for the culprit. The late reveal is the answer, not a word of the question.
+   - BM25 gives the late words low weight, and they occur in many records. So the oracle gains little and the live records gain nothing.
+   - On the probe the query uses the late-revealed name itself, which is rare and decisive.
+
+6. **Controls in the same code.** BM25, summary-only, S1 frozen, S1 oracle, BM25 + RM3, S1 + RM3, all on the same build. Bootstrap over novels.
+   - Secondary result: S1 live beats BM25 + RM3 on clue recall, +3.5 [+0.2, +7.2]. This comes from the records as a whole, not from their late state.
+
+7. **Learned (input to the next loop).**
+   - The memory's state matters only when a query uses a rare token (a name or an identity) that the text gives the passage only later.
+   - Benchmarks, even detective novels, ask with early names and generic words. A stateful advantage would need queries written in the late vocabulary, which is what the probe and the alias-swap test do.
+   - On the alias-swap test, frozen records already hold both names for well-known books (S3).
+   - The honest claim is a mechanism shown on controlled data, plus no loss on real data.
+
+8. **Files and command.** `experiments/v2_steps/T2/`:
+   - `run_dqa_dev_build.sh` (GPUs 0-3, 93 min);
+   - `scripts/dqa_prep.py`, `dqa_state.py --part dev`, `dqa_gate.py --part dev`, `dqa_late_terms.py`;
+   - `oracle_headroom.py`, `diag_late_terms.py`.
+
+   Results are in `results/v2_steps/T2/`. The test build (`run_dqa_test_build.sh`) is prepared but was not run.
 
 ### Target 3 report: why S1 + RM3 beats the memory hop on QASPER-64K, and a hop that works with RM3
 

@@ -63,3 +63,5 @@ R1: the proxy must require co-reference with a gold-chunk entity; only sets with
 - Scoring: S1 (primary.json), unchanged; live vs frozen from the same build; oracle = frozen everywhere, live on gold chunks.
 - Gate: oracle minus frozen recall@10 >= +3.0 with the 95% interval (bootstrap over novels, 10,000 resamples, seed 42) above 0. Pass: full test build (counts as a rebuild). Fail: report it and stop F2.
 - Predictions: oracle bound +3 to +8; live minus frozen +1 to +3; BM25 recall@10 below 25% (questions such as "Who is the murderer?" carry few words).
+
+## F2 result (21 Dec, 18:40): gate FAILED. Oracle minus frozen clue recall@10 +2.2 [+0.2, +5.0] (< +3.0); live minus frozen +0.1. Test build not run. Late-only words are generic (kill, motive, theft). Report: results/v2_steps/T2_REPORT.md.

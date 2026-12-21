@@ -961,6 +961,20 @@
   "sentence": "Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0)."
  },
  {
+  "id": "T2_dqa",
+  "order": 55,
+  "step": "T2",
+  "change": "Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels)",
+  "kind": "variant",
+  "vs": "S1 frozen (same build)",
+  "cells": {
+   "live_minus_frozen": "DetectiveQA dev clue recall@10: live - frozen +0.1 [-1.4, +2.1]; oracle - frozen +2.2 [+0.2, +5.0]",
+   "calls": "1 build of 1,048 chunks (dev only)"
+  },
+  "decision": "gate failed (oracle +2.2 < +3.0); no test build",
+  "sentence": "On DetectiveQA, where clues come at 32% of a novel and the answer at 83%, the live memory finds clue chunks no better than frozen records (+0.1); even the oracle bound is +2.2, because what the memory learns late enters as generic words (kill, motive, theft) that the questions use but BM25 weights low."
+ },
+ {
   "id": "T3_stack",
   "order": 61,
   "step": "T3 (target 3, variant)",
