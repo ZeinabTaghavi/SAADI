@@ -83,7 +83,7 @@ def cmd_gen(a) -> int:
     chat = lambda u: tok.apply_chat_template([{"role": "user", "content": u}], tokenize=False, add_generation_prompt=True, enable_thinking=False)
     qp = [chat(Q_PROMPT.format(title=BOOKS[j["book"]], sentence=j["sentence"], form=j["form_in_text"])) for j in jobs]
     lp = [chat(L_PROMPT.format(title=BOOKS[p["book"]], a=p["form_a"], b=p["form_b"], quote=p["link_quote"])) for p in pairs]
-    llm = LLM(model=a.model_path, tensor_parallel_size=a.tp, max_model_len=4096, seed=SEED, gpu_memory_utilization=0.90, limit_mm_per_prompt={"image": 0, "video": 0})
+    llm = LLM(model=a.model_path, tensor_parallel_size=a.tp, max_model_len=8192, seed=SEED, gpu_memory_utilization=0.90, limit_mm_per_prompt={"image": 0, "video": 0})
     outs = llm.generate(qp + lp, SamplingParams(temperature=0.0, max_tokens=96, seed=SEED))
     CACHE.mkdir(parents=True, exist_ok=True)
     with (CACHE / "part3_raw.jsonl").open("w") as fh:

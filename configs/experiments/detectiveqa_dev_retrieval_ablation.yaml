@@ -1,0 +1,20 @@
+# SAADI v2, target 2 idea F2 (experiments/v2_steps/T2): one of the declared files outside the v2 folders.
+# Indexes the 8 DetectiveQA dev novels (split fixed in results/v2_steps/T2/dqa_split.json) through the
+# standard runner with the published profile, exactly as the bridge probe was built.
+extends: ../methods/sadi.yaml
+output_dir: ${SADI_OUTPUT_DIR}/detectiveqa_dev
+dataset:
+  name: novelhopqa
+  source: files
+  documents_json: /mnt/cache/taghavi/saadi_v2/dqa/documents_dev.json
+  qa_json: /mnt/cache/taghavi/saadi_v2/dqa/qa_dev.json
+  split: test
+  config_name: all
+  qa_n: all
+  qa_selection_method: first
+ingest:
+  chunk_size: 500
+model:
+  model_id: Qwen/Qwen3-30B-A3B-Instruct-2507
+  alias: Qwen3-30B-A3B-Instruct-2507
+  gpu_memory_utilization: 0.85

@@ -1,0 +1,164 @@
+{
+ "musique_32k": {
+  "queries": 279,
+  "with_missing_word": 273,
+  "with_early_memory_word": 109,
+  "with_late_only_word": 31,
+  "lmf_all": -0.36,
+  "lmf_late_only": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "hr_live_late": 80.6,
+  "hr_frozen_late": 80.6,
+  "examples": [
+   [
+    "170",
+    [
+     "county"
+    ]
+   ],
+   [
+    "1845",
+    [
+     "river"
+    ]
+   ],
+   [
+    "2085",
+    [
+     "locat"
+    ]
+   ],
+   [
+    "1402",
+    [
+     "gain"
+    ]
+   ]
+  ]
+ },
+ "qasper_64k": {
+  "queries": 401,
+  "with_missing_word": 361,
+  "with_early_memory_word": 175,
+  "with_late_only_word": 38,
+  "lmf_all": 0.5,
+  "lmf_late_only": [
+   2.63,
+   -7.14,
+   11.36
+  ],
+  "hr_live_late": 18.4,
+  "hr_frozen_late": 15.8,
+  "examples": [
+   [
+    "236",
+    [
+     "use",
+     "word2vec"
+    ]
+   ],
+   [
+    "310",
+    [
+     "evaluate"
+    ]
+   ],
+   [
+    "626",
+    [
+     "where"
+    ]
+   ],
+   [
+    "514",
+    [
+     "simplifi"
+    ]
+   ]
+  ]
+ },
+ "novelhopqa": {
+  "queries": 451,
+  "with_missing_word": 443,
+  "with_early_memory_word": 357,
+  "with_late_only_word": 221,
+  "lmf_all": 0.22,
+  "lmf_late_only": [
+   0.45,
+   -2.26,
+   2.17
+  ],
+  "hr_live_late": 22.2,
+  "hr_frozen_late": 21.7,
+  "examples": [
+   [
+    "hop_1:3",
+    [
+     "reason"
+    ]
+   ],
+   [
+    "hop_1:209",
+    [
+     "mention"
+    ]
+   ],
+   [
+    "hop_1:412",
+    [
+     "relat"
+    ]
+   ],
+   [
+    "hop_1:413",
+    [
+     "being",
+     "current"
+    ]
+   ]
+  ]
+ },
+ "probe_p1b": {
+  "queries": 90,
+  "with_missing_word": 90,
+  "with_early_memory_word": 28,
+  "with_late_only_word": 32,
+  "lmf_all": 21.11,
+  "lmf_late_only": [
+   59.38,
+   40.62,
+   75.0
+  ],
+  "hr_live_late": 62.5,
+  "hr_frozen_late": 3.1,
+  "examples": [
+   [
+    "c1_B31_002",
+    [
+     "ilmataren"
+    ]
+   ],
+   [
+    "c1_B43_005",
+    [
+     "natsumiye"
+    ]
+   ],
+   [
+    "c3_B43_004",
+    [
+     "stay"
+    ]
+   ],
+   [
+    "c3_B37_007",
+    [
+     "metehanli"
+    ]
+   ]
+  ]
+ }
+}

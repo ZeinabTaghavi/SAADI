@@ -1,0 +1,353 @@
+{
+ "qasper_64k": {
+  "n": 401,
+  "pivot": 262,
+  "names_added": 2076,
+  "rm3_terms": 3208,
+  "rm3_in_gold": 1776,
+  "hop_names_in_gold": 614,
+  "gold_in_feedback": 171,
+  "rm3_gain": 6,
+  "rm3_loss": 4,
+  "top_rm3_words": [
+   [
+    "model",
+    213
+   ],
+   [
+    "thi",
+    179
+   ],
+   [
+    "are",
+    164
+   ],
+   [
+    "our",
+    117
+   ],
+   [
+    "word",
+    113
+   ],
+   [
+    "not",
+    79
+   ],
+   [
+    "train",
+    76
+   ],
+   [
+    "task",
+    74
+   ],
+   [
+    "data",
+    50
+   ],
+   [
+    "learn",
+    48
+   ],
+   [
+    "result",
+    45
+   ],
+   [
+    "question",
+    44
+   ],
+   [
+    "language",
+    40
+   ],
+   [
+    "bas",
+    39
+   ],
+   [
+    "can",
+    39
+   ]
+  ],
+  "top_hop_names": [
+   [
+    "ml model",
+    25
+   ],
+   [
+    "forgetful feature encod",
+    22
+   ],
+   [
+    "eval split",
+    21
+   ],
+   [
+    "area under the roc curve",
+    18
+   ],
+   [
+    "10 fold cv",
+    17
+   ],
+   [
+    "bon model",
+    16
+   ],
+   [
+    "rl model",
+    16
+   ],
+   [
+    "plm",
+    16
+   ],
+   [
+    "extreme gradient boost",
+    15
+   ],
+   [
+    "fig figref21",
+    15
+   ]
+  ],
+  "gain_examples": [
+   [
+    "Do they use skip-gram word2vec?",
+    [
+     "word",
+     "representation",
+     "noise",
+     "model",
+     "distribution",
+     "used",
+     "vector",
+     "sampl"
+    ]
+   ],
+   [
+    "How is quality of the word vectors measured?",
+    [
+     "thi",
+     "distribution",
+     "between",
+     "sub",
+     "sampl",
+     "are",
+     "relationship",
+     "our"
+    ]
+   ],
+   [
+    "did they crowdsource annotations?",
+    [
+     "ets",
+     "fge",
+     "agreement",
+     "are",
+     "not",
+     "made",
+     "sentenc",
+     "stance"
+    ]
+   ],
+   [
+    "Why does wider beam search hurt NMT?",
+    [
+     "translation",
+     "problem",
+     "thi",
+     "inlineform0",
+     "system",
+     "model",
+     "can",
+     "are"
+    ]
+   ],
+   [
+    "What inter-annotator agreement did they obtain?",
+    [
+     "annotation",
+     "than",
+     "corpu",
+     "kappa",
+     "articl",
+     "chinese",
+     "wikipedia",
+     "adposition"
+    ]
+   ]
+  ]
+ },
+ "musique_32k": {
+  "n": 279,
+  "pivot": 244,
+  "names_added": 1554,
+  "rm3_terms": 2232,
+  "rm3_in_gold": 1329,
+  "hop_names_in_gold": 677,
+  "gold_in_feedback": 230,
+  "rm3_gain": 4,
+  "rm3_loss": 3,
+  "top_rm3_words": [
+   [
+    "was",
+    159
+   ],
+   [
+    "stat",
+    46
+   ],
+   [
+    "unit",
+    41
+   ],
+   [
+    "first",
+    38
+   ],
+   [
+    "american",
+    36
+   ],
+   [
+    "are",
+    34
+   ],
+   [
+    "population",
+    32
+   ],
+   [
+    "releas",
+    24
+   ],
+   [
+    "album",
+    23
+   ],
+   [
+    "area",
+    20
+   ],
+   [
+    "new",
+    20
+   ],
+   [
+    "also",
+    19
+   ],
+   [
+    "county",
+    18
+   ],
+   [
+    "city",
+    17
+   ],
+   [
+    "film",
+    17
+   ]
+  ],
+  "top_hop_names": [
+   [
+    "ad daw a",
+    12
+   ],
+   [
+    "river ekulu",
+    8
+   ],
+   [
+    "unit stat",
+    8
+   ],
+   [
+    "david dacko",
+    8
+   ],
+   [
+    "blood stain child",
+    7
+   ],
+   [
+    "gumti water fountain",
+    7
+   ],
+   [
+    "palma castle",
+    7
+   ],
+   [
+    "razgrad municipality",
+    7
+   ],
+   [
+    "lesnoye sanatorium",
+    6
+   ],
+   [
+    "udt",
+    5
+   ]
+  ],
+  "gain_examples": [
+   [
+    "What other recognition did the Oscar winner for Best Actor in 2006 receive?",
+    [
+     "award",
+     "film",
+     "actres",
+     "support",
+     "nominat",
+     "won",
+     "academy",
+     "win"
+    ]
+   ],
+   [
+    "In what year did the founder of the Presbyterian Church die?",
+    [
+     "scotland",
+     "was",
+     "london",
+     "reform",
+     "also",
+     "denomination",
+     "england",
+     "form"
+    ]
+   ],
+   [
+    "What worldwide ranking does the university that Pedro Ramirez Vasquez attended h",
+    [
+     "world",
+     "was",
+     "has",
+     "harvard",
+     "education",
+     "ranking",
+     "league",
+     "spanish"
+    ]
+   ],
+   [
+    "What is the name of the castle in the city where the performer of A Collection 1",
+    [
+     "song",
+     "birth",
+     "mandolin",
+     "releas",
+     "georgia",
+     "written",
+     "great",
+     "version"
+    ]
+   ]
+  ]
+ }
+}
