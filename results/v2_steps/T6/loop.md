@@ -14,3 +14,16 @@ Paired bootstrap over documents, exact McNemar, Holm over the three real dataset
 | CR as a field | +0.5 | +0.1 | +0.2 | -0.1 |
 
 Reading so far: v1 was significantly behind CR on MuSiQue-32K; v2 closes that gap (S1 +0.3, S2b +1.0, stack +1.8), but no v2 setting is significantly ahead of CR on any real dataset after Holm. The one bootstrap interval above zero (S1 + RM3 on QASPER) is RM3's gain, not the memory's. If nothing else changes this, the plain statement is: v2 ties Contextual Retrieval on retrieval quality on the three benchmarks; its case rests on cost (target 5, S6) and on information order (target 2, DetectiveQA).
+
+## Round 1 ideas (idea agent): 1 matched index cost (S6 vs a CR-500 control), 2 memory + CR fusion (RRF), 3 documents longer than CR's window (DetectiveQA, CR-W), 4 lexical-gap subset fixed in advance, 5 TOST equivalence framing
+## Round 1 judge (fresh): 1 7, 3 6, 5 5, 4 4, 2 3
+CR-500 with one shared context is half a strawman: use batched CR-500 (one call per window writing 5 contexts) and price CR with its cached prefix. RRF is an ensemble trick (two indexes); keep only the union headroom as a diagnostic. A +-2 TOST margin is unreachable with 16 papers / 9 books.
+
+## Dev results (CPU, `results/v2_steps/T6/fusion_dev.json`)
+| Dev HR@10 | CR | CR + RM3 | S1 + RM3 | RRF(CR+RM3, S1+RM3) | RRF(CR+RM3, BM25+RM3) | union of hits |
+|---|---|---|---|---|---|---|
+| MuSiQue-32K | 83.5 | 83.2 | 82.4 (-0.7 vs CR+RM3) | 82.4 | 77.8 | 87.1 (**+3.9**) |
+| QASPER-64K | 25.7 | 29.4 (**+3.7** over CR) | 27.4 (-2.0) | 27.7 | 25.7 | 35.7 (**+6.2**) |
+| NovelHopQA | 21.1 | 21.1 | 22.0 (+0.9) | 22.2 (**+1.1**) | 21.3 | 23.7 |
+| LooGLE | 94.1 | 93.9 | 94.3 | 94.1 | 94.1 | 95.1 |
+RM3 lifts CR as much as S1 on QASPER, so the test "+2.1 over CR" of S1 + RM3 is RM3's gain. Against CR + RM3, v2 is behind on dev for MuSiQue and QASPER. The two systems fail on different questions (union +3.9 / +6.2), but RRF does not turn that into a gain.
