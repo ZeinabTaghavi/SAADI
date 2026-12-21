@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 21 Dec 2026, 17:06 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 21 Dec 2026, 17:20 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -28,6 +28,7 @@ Contents: [Progress log](#progress-log) · [Results table](#results-table) · [S
 | 21 Dec 2026, 16:49 | Target 1 (S3 part 3 + S4) | Done | 162 LLM-written alias-swap items from 52 pairs (provisional pair labels from Qwen3.5-27B: 49 YES, 17 NO). Where the name matters the swap costs BM25 24.7 points, S1 18.5, S2b 17.3, v1 30.9; frozen records protect as much as live (live-frozen within ±1.3). S4 stays yellow; S2b is the default hop. | Target 2 DetectiveQA gate (queued), target 3 loop round 2. |
 | 21 Dec 2026, 16:58 | Target 3 | Done (loop 1) | RM3 beats the hop on QASPER because the questions name no entity: the hop pivots on generic records, and memory feedback is worse than RM3 (-1.7 dev, dropped by its pre-check). G-hop lost MuSiQue (-1.8). The stack S1 + RM3 + S2b was not adopted on dev (QASPER -1.0), but its one test print is the best MuSiQue-32K so far (83.4, +5.0 over v1) and -0.5 vs RM3 on QASPER. | S5 check v2 + provisional labels queued after the DetectiveQA build. |
 | 21 Dec 2026, 17:06 | S5 check, S6 code | Running | S5 check v1 fails its gate: probe recall 24% (12/50) after fixing my gold labels (family D links a person to their boat, so those pairs are not identities). Check v2 (passage shown, one pair per call) written before any v2 number and queued with provisional labels (Qwen3.5-27B). S6 code: 500-token windows built by the unchanged runner, records mapped to the v1 100-token chunks by character offsets; free check on 2+2 dev documents gates the test build. | Queue: DetectiveQA build, S5 check v2, S6. |
+| 21 Dec 2026, 17:20 | Target 6 (tie with CR), loop 1 | Done | Plain answer: no v2 setting is ahead of CR. The QASPER +2.1 was RM3's (CR + RM3 control added; S1 + RM3 minus CR + RM3 on test: +0.3 / +0.0 / -1.3). Memory and CR miss different questions (union +3.9/+2.9 over the control union), but RRF does not use it. Non-inferiority margins fixed on dev and hashed (MuSiQue 3.71, QASPER 1.86); S1 + RM3 passes them (exploratory). DetectiveQA novels all fit CR's window, so the long-book regime does not occur there. | DetectiveQA gate when its build ends; S5 check v2; S6 (confirmatory non-inferiority on S6 + RM3). |
 
 ## Results table
 
@@ -57,12 +58,14 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | S2 (2x2) | + one hop on v1 fusion (names at weight 1) | v1 | 77.5 (-1.0 [-3.4, +1.3]) | 22.0 (**-5.4 [-7.7, -3.0]**) | 17.1 (**-4.2 [-7.9, -1.1]**) |  | 53.3 |  |  | information (2x2) |
 | S2b (variant) | + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions | S1 (base) | 82.6 (+0.6 [-0.8, +2.1]) | 27.6 (-0.3 [-1.3, +0.6]) | 21.4 (+0.2 [-0.5, +0.9]) | 19.6 (drop **+2.4 [+0.6, +5.2]**) | 38.9 (**+14.4 [+7.8, +22.2]**) | M +0.3 / Q +0.6 / N +0.0 / probe +35.6 | same as v1 (query time only) | keep by its dev rule (dev mean 57.0 vs S1 56.4, S2 55.6); not the plan's primary |
 | T3 (target 3, variant) | S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking) | S1 + RM3 (control) | 83.4 (+0.8 [-0.3, +2.0]) | 29.1 (-0.5 [-1.7, +0.4]) | 21.4 (+0.2 [-0.7, +1.2]) |  | not run | not run (query-time stack; hop part as S2b) | same as v1 (query time only) | not adopted on dev (QASPER dev -1.0 [-2.7, +0.3] vs S1 + RM3, under the -1.0 margin); test printed once |
+| T6 | S1 + RM3 against CR + RM3 (memory against CR, both with RM3) | CR + RM3 (control) | 82.6 (+0.3 [-2.4, +2.8]) | 29.6 (+0.0 [-2.1, +2.1]) | 21.2 (-1.3 [-3.7, +1.2]) |  |  |  |  | tie: no dataset ahead |
 | control | BM25 (chunk text) | v1 | 75.4 (**-3.1 [-5.7, -0.5]**) | 22.7 (**-4.6 [-6.5, -2.6]**) | 20.1 (-1.1 [-2.1, +0.0]) | 19.2 (drop +1.4 [+0.0, +5.3]) | 3.3 |  | 0 | control |
 | control | S1 scoring, frozen records (own dev weights) | v1 | 80.0 (+1.6 [-0.6, +3.7]) | 27.3 (-0.1 [-1.6, +1.3]) | 21.7 (+0.4 [-0.9, +1.8]) | 19.6 (drop **+3.5 [+1.5, +7.1]**) | 3.3 |  |  | control |
 | control | Summary-only (text + level-1 summary, summary_only_idftext) | v1 | 81.0 (+2.6 [-0.3, +5.4]) | 26.1 (-1.3 [-3.1, +0.6]) | 19.7 (**-1.5 [-2.5, -0.6]**) |  | 3.3 |  |  | control |
 | control | BM25 + RM3 (text, 8 terms) | v1 | 75.0 (**-3.4 [-6.4, -0.7]**) | 24.6 (**-2.8 [-4.4, -0.9]**) | 20.6 (-0.7 [-1.9, +0.6]) | 19.2 (drop +1.7 [+0.0, +5.4]) | 3.3 |  | 0 | control |
 | control | S1 + RM3 (8 terms) | v1 | 82.6 (**+4.2 [+1.3, +6.6]**) | 29.6 (**+2.3 [+0.4, +4.0]**) | 21.2 (+0.0 [-1.6, +1.6]) | 19.9 (drop **+2.4 [+0.6, +4.9]**) | 24.4 |  | 0 | control |
 | control | Contextual Retrieval, standard (context + chunk, one field) | v1 | 81.6 (**+3.2 [+1.0, +5.3]**) | 27.5 (+0.1 [-2.1, +2.3]) | 22.3 (+1.1 [-0.7, +3.4]) | 20.3 (drop **+2.8 [+1.0, +5.7]**) | not built |  | 1 per chunk (whole document in the prompt) | control |
+| control | Contextual Retrieval + RM3 (8 terms, λ 0.5, no tuning) | v1 | 82.3 (**+3.9 [+1.3, +6.3]**) | 29.6 (+2.3 [-0.2, +4.7]) | 22.5 (+1.3 [-0.5, +3.6]) |  |  |  | CR's calls (one per chunk, whole document cached) | control |
 | control | Contextual Retrieval, context as a field (cr_field) | v1 | 82.1 (**+3.7 [+1.6, +5.8]**) | 27.6 (+0.2 [-1.9, +2.4]) | 22.5 (+1.3 [-0.4, +3.5]) |  | not built |  |  | control |
 | control | Reciprocal rank fusion of v1's three channels | v1 | 79.5 (+1.1 [-1.4, +3.5]) | 28.2 (+0.9 [-0.8, +2.5]) | 19.7 (-1.5 [-3.9, +0.7]) |  | 3.3 |  |  | control |
 
@@ -82,6 +85,8 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 - **S2 (2x2), + one hop on v1 fusion (names at weight 1).** On v1 fusion the same hop helps the probe even more (53%) but costs 4 to 5 points on QASPER-64K and NovelHopQA, because v1 can only add the names at full weight.
 - **S2b (variant), + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions.** Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0).
 - **T3 (target 3, variant), S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking).** Target 3: the hop and RM3 were stacked in one query. On test it gives the best MuSiQue-32K so far (83.4, +0.8 over S1 + RM3, +5.0 over v1) and is 0.5 below S1 + RM3 on QASPER-64K [-1.7, +0.4]; on dev it missed the QASPER no-harm margin, so it is not adopted. Memory feedback (records of the top 10 as feedback) and a specificity-gated hop were dropped on dev.
+- **T6, S1 + RM3 against CR + RM3 (memory against CR, both with RM3).** With RM3 on both sides, the memory ties Contextual Retrieval on every dataset (MuSiQue-32K +0.3, QASPER-64K +0.0, NovelHopQA -1.3, all intervals across 0); the two miss different questions (the union of hits is +3.9 and +2.9 above the BM25 + RM3 union control), but no tested fusion turns that into a gain.
+- **control, Contextual Retrieval + RM3 (8 terms, λ 0.5, no tuning).** CR + RM3 is the control for every RM3 row (target 6): RM3 lifts CR by +2.1 on QASPER-64K test, so the earlier +2.1 of S1 + RM3 over CR was RM3's gain.
 
 ### Notes
 
@@ -354,4 +359,56 @@ Source: [T3_REPORT.md](T3_REPORT.md)
 7. **Learned (input to the next loop).** The real-data gains of the memory come from entity links on entity-centred questions (MuSiQue); on topic questions (QASPER) the memory has no handle, and adding its words hurts. Stateful gains need data where an entity's later-learned name or role is what the question uses: that is target 2's DetectiveQA test, not QASPER.
 
 8. **Files and command.** `experiments/v2_steps/T3/scripts/` (`diag_rm3_vs_hop.py`, `t3_feedback.py`, `t3_ghop.py`); results in `results/v2_steps/T3/`. Dev: `python experiments/v2_steps/T3/scripts/t3_ghop.py --part dev`; test (once): `--part test --only s2b,stack_s2b`. CPU only, about 10 minutes.
+
+### Target 6 report: the tie with Contextual Retrieval
+
+Source: [T6_REPORT.md](T6_REPORT.md)
+
+1. **Question.** Is any v2 setting clearly ahead of Contextual Retrieval (CR) on real data? If not, say it plainly.
+
+2. **Plain answer: no.** No v2 setting is clearly ahead of CR on real data.
+   - **The earlier QASPER-64K gap was RM3's.** S1 + RM3 was +2.1 [+0.1, +4.1] over CR on QASPER-64K test, but RM3 lifts CR by the same amount (+2.1 [+0.7, +3.5] on test, +3.7 on dev).
+   - **Against CR + RM3, the memory ties on every dataset** (test, printed once):
+
+     | Dataset | S1 + RM3 minus CR + RM3 |
+     |---|---|
+     | MuSiQue-32K | +0.3 [-2.4, +2.8] |
+     | QASPER-64K | +0.0 [-2.1, +2.1] |
+     | NovelHopQA | -1.3 [-3.7, +1.2] |
+     | LooGLE | +0.2 [-0.3, +0.7] |
+
+   - **What can be claimed:** non-inferiority within margins fixed on dev. It holds for S1 + RM3, but only as an exploratory result, because its test numbers were seen before the margins were set (section 5). The memory's measured advantage stays on the synthetic probe with later-revealed names (42% against 3% for frozen records).
+
+3. **Loop.** Each round used a Claude idea agent and a fresh Claude judge agent; the judge saw only the state, the constraints and the ideas. Three rounds, about 40 minutes. Dev variants tried for target 6: 7 (CR + RM3, BM25 + RM3, two RRF fusions, three hit unions), plus one subset diagnostic. Test was printed once, for the CR + RM3 control. The non-inferiority margins were hashed before any S6 test number.
+
+| Idea | Round 1 | Round 2 | Round 3 | Decision | Result |
+|---|---|---|---|---|---|
+| Fusion of memory and CR (RRF of CR+RM3 and S1+RM3) | 3 | dropped | - | Dropped: an ensemble of two indexes; the union of hits is kept as a diagnostic | Dev: RRF 82.4 / 27.7 / 22.2 against CR+RM3 83.2 / 29.4 / 21.1 (MuSiQue / QASPER / NovelHopQA). Hit unions on test beat the BM25+RM3 union control by **+3.9 [+2.4, +5.3]** (MuSiQue) and **+2.9 [+1.6, +4.4]** (QASPER): the memory and CR miss different questions |
+| Index cost at matched calls (S6 against a CR-500 control) | 7 | merged into S6-ctx | 5 | Not built now (score below 7). The S6 build is queued; S6-ctx with a window-only ablation is the candidate if S6 holds | - |
+| Books longer than CR's window | 6 | 7 (DetectiveQA) | 2 (NovelHopQA) | Dropped: the regime does not occur or cannot be tested | DetectiveQA novels are 61K-183K tokens, under the model's 262K window. NovelHopQA: 7 of 16 books exceed it, but on the 137 dev questions whose evidence spans CR segments every method scores 0% under the strict rule. Test has 45 such questions in 2 books, under the 80-question, 4-book bar fixed in round 3 |
+| Lexical-gap subset | 4 | dropped | - | Dropped (reads as fishing under a full-set tie) | - |
+| Non-inferiority against CR + RM3, pre-registered | 5 | 6 | **7** | **Built**: margins fixed on dev and hashed (`primary_T6_noninf.json`, sha256 1f3df262) | Exploratory (S1 + RM3, test already seen): non-inferior on MuSiQue-32K (diff +0.3, one-sided lower bound -1.9 > -3.71, Holm p 0.004) and QASPER-64K (+0.0, -1.7 > -1.86, Holm p 0.04). The confirmatory test is reserved for S6 + RM3 |
+
+4. **Expected movement (written before the runs).**
+   - Idea agent: RRF +1 to +2.5 over CR + RM3; union headroom +4 to +6.
+   - Judge: S1 + RM3 likely non-inferior on MuSiQue-32K, borderline on QASPER-64K.
+   - Observed: RRF gave no gain; the headroom was +3.9 / +6.2 on dev and +6.0 / +6.0 on test; non-inferiority went as the judge expected.
+
+5. **Non-inferiority (pre-registered, `results/v2_steps/T6/primary_T6_noninf.json`).**
+   - **Margins:** δ = half of the lower 95% bound of CR + RM3's gain over BM25 + RM3 on dev. That gives MuSiQue-32K 3.71 (dev gain +10.4, lower bound +7.4) and QASPER-64K 1.86 (gain +6.5, lower bound +3.7).
+   - **NovelHopQA is descriptive only.** CR shows no gain over BM25 there (+0.0), so δ would be 0 and the test would mean nothing.
+   - **Test rule:** one-sided, documents resampled, Holm over the two datasets.
+   - **Primary system:** S6 + RM3, once its test build exists.
+
+6. **Controls in the same code.** CR, CR + RM3, BM25 + RM3, S1 + RM3, union with BM25 + RM3, union with CR. The frozen and summary-only controls are in the table's control rows.
+
+7. **Learned (input to the next loop).** CR and the memory are two forms of document expansion that tie on average but help different questions. Neither a rank fusion nor a feedback step captures that: the question-level complementarity is real but not yet usable without an LLM at query time. The one place the memory is structurally ahead, later-revealed identity, does not occur in these benchmarks (target 2), and the longer-than-window regime is untestable under the strict rule.
+
+8. **Files and command.** `experiments/v2_steps/T6/scripts/`:
+   - `t6_fusion.py --part dev|test`: CR + RM3, fusions, unions.
+   - `t6_segments.py`: the window subsets.
+   - `t6_noninf.py --margins | --evaluate STEP METHOD`.
+   - `t6_vs_cr.py`.
+
+   Results are in `results/v2_steps/T6/`. CPU only, about 25 minutes.
 

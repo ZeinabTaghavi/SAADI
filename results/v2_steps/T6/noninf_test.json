@@ -1,0 +1,28 @@
+{
+ "S1 + RM3 (exploratory: test seen before the margins)": {
+  "musique_32k": {
+   "diff": 0.32,
+   "lower95_one_sided": -1.93,
+   "delta": 3.71,
+   "p": 0.0019,
+   "holm_p": 0.0038,
+   "non_inferior": true
+  },
+  "qasper_64k": {
+   "diff": 0.0,
+   "lower95_one_sided": -1.73,
+   "delta": 1.86,
+   "p": 0.0401,
+   "holm_p": 0.0401,
+   "non_inferior": true
+  },
+  "novelhopqa": {
+   "diff": -1.31,
+   "lower95_one_sided": -3.36
+  },
+  "loogle": {
+   "diff": 0.17,
+   "lower95_one_sided": -0.25
+  }
+ }
+}

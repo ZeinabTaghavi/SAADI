@@ -27,3 +27,8 @@ CR-500 with one shared context is half a strawman: use batched CR-500 (one call 
 | NovelHopQA | 21.1 | 21.1 | 22.0 (+0.9) | 22.2 (**+1.1**) | 21.3 | 23.7 |
 | LooGLE | 94.1 | 93.9 | 94.3 | 94.1 | 94.1 | 95.1 |
 RM3 lifts CR as much as S1 on QASPER, so the test "+2.1 over CR" of S1 + RM3 is RM3's gain. Against CR + RM3, v2 is behind on dev for MuSiQue and QASPER. The two systems fail on different questions (union +3.9 / +6.2), but RRF does not turn that into a gain.
+
+## Round 2 (idea agent revised; fresh judge): DetectiveQA vs CR at the true window 7, S6-ctx 6, non-inferiority 6
+Step 0 (dev): the S1 union beats the BM25 union (+2.5 MuSiQue, +3.2 QASPER) and the CR-pair union (+1.8, +4.7), so the complementarity is not just two rankers disagreeing.
+## Facts before round 3: DetectiveQA novels 61K-183K tokens (< 262K window: CR sees every book); NovelHopQA 7 of 16 books exceed CR's window (5 in dev, 2 in test); cross-segment dev questions: 0% for every method under the strict rule.
+## Round 3 (fresh judge): non-inferiority 7, S6-ctx 5, cross-segment subset 2. Built: non-inferiority (margins hashed). Report: results/v2_steps/T6_REPORT.md.
