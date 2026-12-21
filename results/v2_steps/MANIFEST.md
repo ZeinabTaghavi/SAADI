@@ -6,7 +6,7 @@ One line each: path, size, checksum (sha256; a directory: sha256 over its sorted
 | Path | Size | sha256 | Recreate with |
 |---|---|---|---|
 | /mnt/cache/taghavi/saadi_v2/S3 | 5.1 MB | 1ed5fb8fcd2bebf1922481b3679b4025e4a6b195fc09e44184b8a363e9ab63cb | `bash experiments/v2_steps/S3/run_all.sh` |
-| /mnt/cache/taghavi/saadi_v2/S5 | 6.0 MB | e469d4cad6eb432c5d697740b30b8ff38560c1fcc82df0e4ccd88fae7b369200 | `bash experiments/v2_steps/S5/run_check.sh; bash experiments/v2_steps/S5/run_check_v2.sh` |
+| /mnt/cache/taghavi/saadi_v2/S5 | 11.2 MB | 1bf1d5ea5e1217ff14b8ddd42959b73facf15d276f5d3e6c7eff6a50a1f7d0d0 | `bash experiments/v2_steps/S5/run_check.sh; bash experiments/v2_steps/S5/run_check_v2.sh; bash experiments/v2_steps/S5/run_dev_merge.sh` |
 | /mnt/cache/taghavi/saadi_v2/builds/detectiveqa_dev | 13.3 MB | 7728950beed25fae01c287a0c8990da7b6a636a3630b96eb5a9acd77d15e1beb | `bash experiments/v2_steps/T2/run_dqa_dev_build.sh` |
 | /mnt/cache/taghavi/saadi_v2/dqa | 72.9 MB | d8097f1a3c45ecadcae1b918f226ef722c8a027ca98ac1c82c97103388864b5b | `bash experiments/v2_steps/T2/run_dqa_dev_build.sh (dqa_prep.py writes it; Phospheneser/DetectiveQA snapshot 001e5c59)` |
 | /mnt/cache/taghavi/saadi_v2/runs/S0 | 61.3 MB | 308cb89f35fbbfbdd78a1fe397f9a464eaae47921e9907686731d440249f9564 | `bash experiments/v2_steps/S0/run_all.sh (v1, engine)` |

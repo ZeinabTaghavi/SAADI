@@ -20,7 +20,7 @@
 - **S5 (identity check).** Both offline gates failed:
   - probe recall 24-26% against 70%, partly a passage bug (fixed: 42 of 50 pairs now carry their evidence);
   - real-pair precision about 0.73 (provisional labels).
-  - S5's rebuild was not spent. An offline merge test on the NovelHopQA dev books measures whether merges help retrieval at all: merging every candidate gives -0.7. *(Remaining arms pending.)*
+  - S5's rebuild was not spent. An offline merge test on the NovelHopQA dev books shows that merges do not help retrieval on real novels: SAME merges (provisional labels) -0.7, no better than a matched DIFFERENT placebo (identity value -0.4 [-1.5, +0.4]). The merges join main-character hub records whose names the questions already use.
 - **S6 (500-token windows).** *(pending)* Retrieval stays at 100-token chunks.
   - Output budget raised to 8,192 tokens, because the published 2,048 cut most window replies.
   - Calls are about 18% of v1's.

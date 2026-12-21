@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 21 Dec 2026, 20:15 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 21 Dec 2026, 20:39 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -26,7 +26,7 @@ Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table
 - **S5 (identity check).** Both offline gates failed:
   - probe recall 24-26% against 70%, partly a passage bug (fixed: 42 of 50 pairs now carry their evidence);
   - real-pair precision about 0.73 (provisional labels).
-  - S5's rebuild was not spent. An offline merge test on the NovelHopQA dev books measures whether merges help retrieval at all: merging every candidate gives -0.7. *(Remaining arms pending.)*
+  - S5's rebuild was not spent. An offline merge test on the NovelHopQA dev books shows that merges do not help retrieval on real novels: SAME merges (provisional labels) -0.7, no better than a matched DIFFERENT placebo (identity value -0.4 [-1.5, +0.4]). The merges join main-character hub records whose names the questions already use.
 - **S6 (500-token windows).** *(pending)* Retrieval stays at 100-token chunks.
   - Output budget raised to 8,192 tokens, because the published 2,048 cut most window replies.
   - Calls are about 18% of v1's.
@@ -66,6 +66,7 @@ Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table
 | 21 Dec 2026, 19:07 | S5 (target 4) loop | Running | Three idea/judge rounds. Check v3 (causal co-mention passage) puts the evidence in the passage for 42 of 50 probe pairs (v2: 25), but real-pair precision stays near 0.73. Decision, fixed before numbers: no probe rebuild for S5; an offline merge test on the 7 NovelHopQA dev books instead (5,248 candidate pairs by a fixed token rule; arms: none / check-YES / label-SAME / all / placebo). First arm: merging all candidates -0.7 HR@10 (1 up, 4 down). Human audit sheet: results/v2_steps/S5/audit_100.md. | Labels and check on the dev pairs after S6 (queued), then the remaining arms. |
 | 21 Dec 2026, 19:27 | S6 check build | Running | MuSiQue-32K check build done (2 dev documents, 139 windows, 43 min; 170 calls against 776 v1 chunks). With the 8192 output budget, 13 of 139 window replies still reach the cap (long copies of the window text, not loops); the published 2048 would cut most of them. QASPER-64K check build running. | S6 gate, then the test build. |
 | 21 Dec 2026, 20:15 | S6 free check | Passed | Check on 2+2 dev documents (gate fixed before): windows located 100%; S1 HR@10 at window 500 vs tied 100: MuSiQue-32K -2.5 (40 q), QASPER-64K -4.8 (125 q; limit -5). Cost on these documents: S6 makes 18% of v1's calls with 20% of its input tokens; relative to CR (cached input at 0.1x, output at 4x) S6 costs 0.52 (MuSiQue) and 0.21 (QASPER), v1 1.28 and 0.68. Test build queued (rebuild 2 of 4). | S5 merge test (running), then the S6 test build. |
+| 21 Dec 2026, 20:39 | S5 (target 4) | Done (dropped) | Offline merge test on 7 NovelHopQA dev books (5,248 candidate pairs; labels provisional): check-YES merges +0.0, label-SAME merges -0.7 [-1.5, +0.4], placebo -0.2; identity value -0.4. Losses come from merging hub records of main characters (Betsy, Dolly, Marius, Dorothea), which dilutes names the questions already use. S5 probe rebuild not spent. Report: S5_REPORT.md. | S6 test build (running), then S6 scoring and non-inferiority. |
 
 ## Results table
 
@@ -94,6 +95,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | S2 | + one hop through the memory (on S1) | S1 (base) | 82.0 (+0.0 [-1.6, +1.6]) | 28.2 (+0.3 [-0.6, +1.3]) | 20.6 (-0.7 [-2.0, +0.6]) | 19.9 (drop +0.7 [+0.0, +2.0]) | 42.2 (**+17.8 [+10.0, +25.6]**) | M -0.3 [-1.5, +0.8] / Q +1.0 [-0.1, +2.0] / N -1.1 [-2.2, +0.0] / probe +38.9 | same as v1 (query time only) | keep by the plan's rule (dev: beats BM25 + RM3 on MuSiQue-32K); costs about 1 point against S1 on real dev data |
 | S2 (2x2) | + one hop on v1 fusion (names at weight 1) | v1 | 77.5 (-1.0 [-3.4, +1.3]) | 22.0 (**-5.4 [-7.7, -3.0]**) | 17.1 (**-4.2 [-7.9, -1.1]**) |  | 53.3 |  |  | information (2x2) |
 | S2b (variant) | + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions | S1 (base) | 82.6 (+0.6 [-0.8, +2.1]) | 27.6 (-0.3 [-1.3, +0.6]) | 21.4 (+0.2 [-0.5, +0.9]) | 19.6 (drop **+2.4 [+0.6, +5.2]**) | 38.9 (**+14.4 [+7.8, +22.2]**) | M +0.3 / Q +0.6 / N +0.0 / probe +35.6 | same as v1 (query time only) | keep by its dev rule (dev mean 57.0 vs S1 56.4, S2 55.6); not the plan's primary |
+| S5 | Identity check at index time (pending links + short check); offline merge test on NovelHopQA dev (7 books) | no merge (A0, same code) |  |  |  |  |  | dev merge test (labels provisional): check-YES merges +0.0 [-0.6, +0.6]; label-SAME merges -0.7 [-1.5, +0.4]; identity value (SAME - matched DIFFERENT placebo) -0.4 [-1.5, +0.4] | check: about 0.7 short calls per candidate record (5,248 on 7 dev books) | dropped: both plan gates failed (probe recall 24-26% < 70%); no probe rebuild spent |
 | T2 | Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels) | S1 frozen (same build) |  |  |  |  |  | DetectiveQA dev clue recall@10: live - frozen +0.1 [-1.4, +2.1]; oracle - frozen +2.2 [+0.2, +5.0] | 1 build of 1,048 chunks (dev only) | gate failed (oracle +2.2 < +3.0); no test build |
 | T3 (target 3, variant) | S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking) | S1 + RM3 (control) | 83.4 (+0.8 [-0.3, +2.0]) | 29.1 (-0.5 [-1.7, +0.4]) | 21.4 (+0.2 [-0.7, +1.2]) |  | not run | not run (query-time stack; hop part as S2b) | same as v1 (query time only) | not adopted on dev (QASPER dev -1.0 [-2.7, +0.3] vs S1 + RM3, under the -1.0 margin); test printed once |
 | T6 | S1 + RM3 against CR + RM3 (memory against CR, both with RM3) | CR + RM3 (control) | 82.6 (+0.3 [-2.4, +2.8]) | 29.6 (+0.0 [-2.1, +2.1]) | 21.2 (-1.3 [-3.7, +1.2]) |  |  |  |  | tie: no dataset ahead |
@@ -122,6 +124,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 - **S2, + one hop through the memory (on S1).** Adding up to 8 names reached through records named in the query (weight 0.25) lifts the probe from 24.4% to 42.2% (frozen hop 3.3%) and recovers 26 of the 39 wrong-direction joins, but is neutral on real data (+0.0 / +0.3 / -0.7) and loses to S1 + RM3 there.
 - **S2 (2x2), + one hop on v1 fusion (names at weight 1).** On v1 fusion the same hop helps the probe even more (53%) but costs 4 to 5 points on QASPER-64K and NovelHopQA, because v1 can only add the names at full weight.
 - **S2b (variant), + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions.** Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0).
+- **S5, Identity check at index time (pending links + short check); offline merge test on NovelHopQA dev (7 books).** A short identity check cannot reach the plan's gate (probe recall 26%, real precision about 0.7), and on real novels even merges a stronger model calls correct do not help retrieval (-0.7 on dev, no better than a matched placebo), because they join main-character hub records whose names the questions already use.
 - **T2, Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels).** On DetectiveQA, where clues come at 32% of a novel and the answer at 83%, the live memory finds clue chunks no better than frozen records (+0.1); even the oracle bound is +2.2, because what the memory learns late enters as generic words (kill, motive, theft) that the questions use but BM25 weights low.
 - **T3 (target 3, variant), S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking).** Target 3: the hop and RM3 were stacked in one query. On test it gives the best MuSiQue-32K so far (83.4, +0.8 over S1 + RM3, +5.0 over v1) and is 0.5 below S1 + RM3 on QASPER-64K [-1.7, +0.4]; on dev it missed the QASPER no-harm margin, so it is not adopted. Memory feedback (records of the top 10 as feedback) and a specificity-gated hop were dropped on dev.
 - **T6, S1 + RM3 against CR + RM3 (memory against CR, both with RM3).** With RM3 on both sides, the memory ties Contextual Retrieval on every dataset (MuSiQue-32K +0.3, QASPER-64K +0.0, NovelHopQA -1.3, all intervals across 0); the two miss different questions (the union of hits is +3.9 and +2.9 above the BM25 + RM3 union control), but no tested fusion turns that into a gain.
@@ -365,6 +368,91 @@ Continue with S5 as the plan says, measured on the probe and on alias-swap, beca
 **Questions for Zeinab:** (1) Continue on yellow (S5, then S6)? (2) Primary setting for S5 and S6: S2 (plan) or S2b (kept by its own dev rule, no real-data cost)?
 
 **Update, 21 Dec (new working mode).** I am no longer waiting for an answer after S4. Decision, logged in PROGRESS.md: continue on yellow, with S2b as the default hop. It keeps the probe gain (38.9% vs 3.3% frozen) and does not cost real data, whereas S2 costs MuSiQue 2.3 points live vs frozen on the bridge list. S3 part 3 adds this: on LLM-written questions where the name matters, field scoring protects against the swap (drop 17-18 vs BM25 24.7), but frozen records protect equally, so the alias-swap evidence supports the memory's fields, not the stateful part. Targets 2 and 3 (`results/v2_steps/T2/loop.md`, `results/v2_steps/T3/loop.md`) take this up.
+
+### S5 report: identity at index time (target 4)
+
+Source: [S5_REPORT.md](S5_REPORT.md)
+
+1. **What changed.** S5 tested a short LLM check that decides whether two records name the same character (pending links instead of the model's NEW / SAME AS, plan part 3). Both offline gates of the plan failed, so the probe rebuild was not spent. Instead, an offline merge test on the 7 NovelHopQA dev books measured what identity merges do to retrieval at all.
+
+2. **Expected movement (written before the runs).**
+   - **Plan:** links on the probe from 24 to 32-40 of 90; at most 2 wrong in 30 audited real merges.
+   - **Merge test** (`S5/loop.md`, before any number): the effect is below what 7 books can detect. Report identity value = A2 - A4, check value = A1 - A0, harm = A3 - A0. Close S5 with these numbers; do not spend the rebuild.
+
+3. **Setup.**
+   - Check model: Qwen3-30B-A3B-Instruct-2507 (the indexing model), greedy.
+   - Provisional labels: Qwen3.5-27B, a different model; every number that uses them is **provisional**.
+   - Scoring: S1 (`primary.json`, sha e9a96af7). Dev split only; no test number was printed for S5.
+   - Loop: Claude idea agent plus a fresh Claude judge agent each round (Agent tool), 3 rounds. Dev variants tried for target 4: **8** (check v1, v2, v2 with an evidence gate, v3 passage; merge arms A1-A4).
+   - Commit of this report: see the git log ("S5 report").
+
+4. **Result.**
+
+   **Offline gate of the plan** (probe pairs plus 1,325 real pairs with provisional labels):
+
+   | Check | Probe recall (need >= 70%) | Wrong in first 40 real YES (need <= 4) | Hard negatives YES (need <= 2) | Gate |
+   |---|---|---|---|---|
+   | v1 (up to 3 pairs per call) | 24% | 6 | 1 | fail |
+   | v2 (one pair, passage <= 700 chars) | 26% | 5 | 0 | fail |
+   | v2 + evidence gate (no call without a causal co-mention) | 26% | 7 | - | fail |
+   | v3 passage (co-mention sentences first; offline only) | passage holds both names for 42 of 50 probe pairs (v2: 25) | precision 0.65 against labels on 5,248 dev pairs | - | not a gate run |
+
+   **Merge test**, 7 NovelHopQA dev books, S1 scoring:
+   - 5,248 candidate pairs from a fixed token rule; 449 of 451 questions are touched.
+   - Columns: HR@10 on all 451 questions; difference with its document-bootstrap interval; per-question sign-flip p; questions gained / lost.
+
+   | Arm | Pairs merged | Records | HR@10 | vs | Difference | p | + / - |
+   |---|---|---|---|---|---|---|---|
+   | A0 no merge | 0 | 4,019 | 22.2 | | | | |
+   | A1 check v3 says YES | 328 | 3,740 | 22.2 | A0 | +0.0 [-0.6, +0.6] | 1.0 | 2 / 2 |
+   | A2 label SAME (provisional) | 255 | 3,794 | 21.5 | A0 | -0.7 [-1.5, +0.4] | 0.38 | 1 / 4 |
+   | A3 all candidates | 5,248 | 2,947 | 21.5 | A0 | -0.7 [-1.9, +0.3] | 0.37 | 1 / 4 |
+   | A4 placebo (DIFFERENT, matched on link counts) | 255 | 3,791 | 22.0 | A0 | -0.2 [-0.8, +0.6] | 1.0 | 1 / 2 |
+   | **Identity value** A2 - A4 | | | | | **-0.4 [-1.5, +0.4]** | 0.62 | 1 / 3 |
+
+5. **Reading.**
+   - **The check:** it cannot reach the plan's gate. On the probe it misses most true pairs, because the evidence often isn't in the passage it sees (fixed in v3: 42 of 50). On real books its precision is about 0.65-0.73.
+   - **The merges:** even "correct" merges do not help retrieval on real books. Merging the provisional SAME pairs moves 5 of 451 questions, 4 of them down, and is no better than merging matched DIFFERENT pairs.
+   - **Why the 4 losses happen:** each one is about a main character: Betsy and Dolly in Anna Karenina, Marius in Les Misérables, Dorothea in Middlemarch. Merging pulled a hub record ("Anna's friend", "Mrs. Casaubon", "Dodo") into a name the question already uses. That record already links to hundreds of chunks, so the merge spreads its words over more chunks and dilutes the score.
+   - **Why the probe is different:** there, identity helped because the second name was rare and late. NovelHopQA questions name characters as the text names them, so there is nothing for identity to bridge.
+   - **Consistency with S2b:** this is the same reason the gated hop works only through records linked to at most 5 chunks.
+
+6. **Decision.** S5 is **dropped**: both plan gates failed, and identity value = -0.4 on dev. The S5 probe rebuild was **not spent** (rebuild budget unchanged). The human audit sheet (`results/v2_steps/S5/audit_100.md`, 50 provisional YES and 50 NO, blind) is ready for Zeinab. If her labels change the precision a lot, the gate rows above are re-read; the merge test does not depend on them except arms A2 and A4.
+
+7. **Cost.**
+   - Check calls (Qwen3-30B, 4 GPUs):
+     - v1: 1,971 calls (0.52M input / 14k output tokens, 128 s).
+     - v2: 3,783 calls (1.00M / 7.6k, 181 s).
+     - v3 on dev: 5,248 calls (1.32M / 10.5k, 198 s).
+   - As an index-time step on the 7 dev books, v3 would add 5,248 short calls: about 0.7 per candidate record, and far below one call per chunk.
+   - Provisional labels (Qwen3.5-27B): 6,573 pairs.
+   - GPU time: about 1.5 hours in total, including model loading.
+
+8. **Files and command.**
+   - Scripts: `experiments/v2_steps/S5/scripts/`:
+     - `s5_check.py --version v1|v2|v3 [--pairs dev_pairs.jsonl]`
+     - `s5_gate.py`
+     - `s5_replay.py`
+     - `s5_dev_pairs.py`
+     - `s5_label_provisional.py`
+     - `s5_merge.py`
+   - Results: `results/v2_steps/S5/`: `gate.json`, `gate_v2.json`, `replay.json`, `dev_pairs.jsonl`, `check_answers_v3_dev.jsonl`, `labels_provisional_dev.jsonl`, `merge_test.json`, `loop.md`.
+   - Reproduce the merge test: `bash experiments/v2_steps/S5/run_dev_merge.sh` (GPUs 0-3, seed 42; about 40 minutes).
+
+**Loop table**
+
+| Idea | Round 1 | Round 2 | Round 3 | Decision | Result |
+|---|---|---|---|---|---|
+| Reframe S5 as a precision filter | 8 | merged | - | merged into the merge test | - |
+| Evidence gate (no call without a co-mention) | 7 | - | - | built (replay, free) | recall 26%, 7 wrong in 40: no better |
+| Better passage (causal co-mention sentences) | 6 | 4 (as a rerun) | - | built offline (v3) | evidence in the passage 42/50 (v2: 25); dev precision 0.65 |
+| Change the gate after two failures | 5 | - | - | dropped (honesty) | - |
+| Pointer prompt + log-prob threshold | 4 | - | - | dropped | - |
+| Write S5 up as negative + human audit sheet | - | 6 | - | built | `audit_100.md` |
+| Fresh probe set | - | 2 | - | dropped | - |
+| Offline merge test with placebo arm | - | (judge's proposal) | 6 | **built** (best score below 7, so one idea only) | identity value -0.4 [-1.5, +0.4] |
+
+**Learned.** On real novels, identity merges touch main characters whose records are already hubs. A merge adds matches where the question's name already matches, so it dilutes the score rather than bridging. The memory's identity work can only pay off for rare, late-revealed names; the evaluation sets must contain such questions before any S5-like change can show anything.
 
 ### Target 2 report: the stateful gap on real data
 

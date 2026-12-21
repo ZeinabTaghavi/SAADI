@@ -6,7 +6,7 @@ import json, random, sys
 from collections import defaultdict
 from copy import deepcopy
 import numpy as np
-sys.path.insert(0, "experiments/v2_steps/S2/scripts")
+sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parents[2] / "S2/scripts"))
 from s2 import s1_setting
 from v2 import registry, state, evalx, metrics as M
 from v2.scorer import DocIndex, active_fields, query_terms, rank
@@ -63,7 +63,7 @@ def signflip_p(d, n=10000, seed=42):
     d = np.asarray(d, float); obs = d.mean()
     if not d.any(): return 1.0
     s = np.random.default_rng(seed).choice([-1.0, 1.0], size=(n, d.size))
-    return float(((s * d).mean(1) >= abs(obs)).mean() + ((s * d).mean(1) <= -abs(obs)).mean())
+    return float((np.abs((s * d).mean(1)) >= abs(obs) - 1e-12).mean())  # two-sided
 
 def main():
     split = json.loads((registry.RESULTS / "splits/novelhopqa.json").read_text())
@@ -87,7 +87,7 @@ def main():
             if not cand: break
             best = min(cand, key=lambda q: abs(L(q) - L(p))); used.add(best["pair_id"]); a4.append(best)
         arms["A4"] = a4
-    res = {"n_pairs": len(pairs), "arm_pairs": {k: len(v) for k, v in arms.items()}, "touched": len(touched), "questions": len(qs)}
+    res = {"n_pairs": len(pairs), "arm_pairs": {k: len(v) for k, v in arms.items()}, "n_touched": len(touched), "questions": len(qs)}
     H, G = {}, {}
     for k, v in arms.items():
         md = merged_docs(docs, v); H[k], G[k] = score(md, qs)

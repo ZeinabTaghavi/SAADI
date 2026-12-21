@@ -961,6 +961,20 @@
   "sentence": "Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0)."
  },
  {
+  "id": "S5_merge",
+  "order": 45,
+  "step": "S5",
+  "change": "Identity check at index time (pending links + short check); offline merge test on NovelHopQA dev (7 books)",
+  "kind": "variant",
+  "vs": "no merge (A0, same code)",
+  "cells": {
+   "live_minus_frozen": "dev merge test (labels provisional): check-YES merges +0.0 [-0.6, +0.6]; label-SAME merges -0.7 [-1.5, +0.4]; identity value (SAME - matched DIFFERENT placebo) -0.4 [-1.5, +0.4]",
+   "calls": "check: about 0.7 short calls per candidate record (5,248 on 7 dev books)"
+  },
+  "decision": "dropped: both plan gates failed (probe recall 24-26% < 70%); no probe rebuild spent",
+  "sentence": "A short identity check cannot reach the plan's gate (probe recall 26%, real precision about 0.7), and on real novels even merges a stronger model calls correct do not help retrieval (-0.7 on dev, no better than a matched placebo), because they join main-character hub records whose names the questions already use."
+ },
+ {
   "id": "T2_dqa",
   "order": 55,
   "step": "T2",
