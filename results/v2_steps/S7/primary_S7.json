@@ -1,0 +1,51 @@
+{
+ "step": "S7",
+ "written": "21 Dec 2026, before any S7 reader call (dev or test)",
+ "reader": {
+  "model": "Qwen/Qwen3-30B-A3B-Instruct-2507",
+  "temperature": 0,
+  "seed": 42,
+  "max_tokens": 64,
+  "prompt": "c5_common.build_messages (C5 template)",
+  "score": "c5_common.score_answer (SQuAD F1)"
+ },
+ "dataset": "musique_32k",
+ "splits": "results/v2_steps/splits/musique_32k.json (dev 279, test 621)",
+ "packaging": {
+  "budget_primary": 3000,
+  "budget_secondary": 1000,
+  "plain": "ranked chunks, raw text, added while they fit",
+  "nb": "each ranked chunk with its previous and next chunk, document order, chunks already shown skipped",
+  "fixed_after": "dev coverage only (no reader output seen)"
+ },
+ "rankings": {
+  "s2b": "runs/S2b/musique_32k__s2b_live",
+  "s1": "runs/S1/musique_32k__bm25f_live_item_idftext",
+  "cr": "runs/S0/musique_32k__cr",
+  "cr_rm3": "runs/S7/musique_32k__cr_rm3 (= T6 code)",
+  "bm25": "runs/S0/musique_32k__bm25",
+  "s6": "runs/S6/musique_32k__s6_s2b_live (test only)"
+ },
+ "primary_family_holm": {
+  "C1 (primary)": "s2b_nb_3000 - cr_nb_3000",
+  "C2": "s2b_plain_3000 - cr_plain_3000",
+  "C3": "s2b_nb_3000 - cr_rm3_nb_3000",
+  "C4": "s2b_nb_3000 - s1_nb_3000 (hop isolation)"
+ },
+ "statistics": "document bootstrap (10,000, seed 42), two-sided p, Holm over C1-C4; coverage (all evidence in context) McNemar exact per contrast; F1 by hop count (2/3/4) reported",
+ "noninferiority_test_only": {
+  "S6": "s6_nb_3000 - cr_nb_3000, margin -1.0 F1, one-sided 95% lower bound (document bootstrap) > -1.0"
+ },
+ "note_rule_dev": "plan: keep the memory note only if s2b_note_3000 - s2b_nb_3000 >= +1 F1 with the 95% interval above zero on dev; cr_note_3000 (CR context as the note) is its control",
+ "mechanism_only": "sets by coverage at 3K nb: (a) S2b covers all evidence, CR not; (b) reverse; both; neither. Reported separately, no pooled test; the F1 gap in (a) and (b) follows by construction",
+ "noise_ceiling": "diag_gold (gold only) vs g2_s2b / g2_cr (gold + that system's top non-gold chunks to 3K, document order): interpretive bound",
+ "expected": {
+  "C1": "+1 to +2 F1 (dev cannot detect it; SE about 2)",
+  "C2": "+2 to +4",
+  "C3": "+0 to +1.5",
+  "C4": "about 0",
+  "S6_noninf": "S6 within 1 F1 of CR is uncertain (S6 S1 was -2.5 / -4.8 HR@10 on the check documents)",
+  "diag": "gold - top10 on the all-gold subset +10 to +15; gold + neighbours vs gold about 0",
+  "note": "0 to +1 (likely dropped)"
+ }
+}
