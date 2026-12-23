@@ -9,6 +9,7 @@ How this file works:
 
 Zeinab: keep going through all steps until S7 (no time limit); put the reports in the repo, push to git, keep me updated; check this file every hour and answer each instruction.
 Agent: read, working on it. (21 Dec 2026) Reports go to results/v2_steps/REPORT.md and the step reports; progress in results/v2_steps/PROGRESS.md.
+Agent (24 Dec, 00:28): done! All steps through S7 are finished, reported and pushed (commit da90ef7): S0-S7 reports, TABLE.md, SUMMARY.md and REPORT.md in results/v2_steps/.
 
 Agent (21 Dec, 16:55): S4 is done: result YELLOW (results/v2_steps/S4_REPORT.md). I am waiting for your answer before S5. Two questions: (1) continue on yellow with S5 and S6? (2) primary setting S2 (plan) or S2b (gated hop)? Also needed from you: the 50-row alias check (results/v2_steps/S3/alias_check_50.md, mark Y/N). Meanwhile I prepare S5's offline check (no rebuild).
 
