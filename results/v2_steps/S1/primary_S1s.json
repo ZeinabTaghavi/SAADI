@@ -1,0 +1,9 @@
+{
+ "variant": "S1 + string links (S6 second loop, idea 2; judge 7/10): a chunk is also linked to every record whose name or alias (title-stripped form, usable per v2.hop.usable) has all its tokens in the chunk text",
+ "written": "23 Dec 2026, before any number of this variant",
+ "frozen": "the frozen view adds a string link only for forms known at the chunk's step (name_step or alias step <= chunk step); live uses the final forms",
+ "frequent_forms": "a form found in more than 5% of the document's chunks is skipped (fixed, not tuned)",
+ "scoring": "S1 unchanged (primary.json); no LLM call; index-time only",
+ "keep_rule": "as S1's: on dev, S1 + string links above S1 on at least two of the four datasets and not more than 0.5 below S1 on any (live view)",
+ "test": "printed once (all four datasets, live and frozen) only if the keep rule holds on dev"
+}

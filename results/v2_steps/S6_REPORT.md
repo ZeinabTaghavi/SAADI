@@ -72,7 +72,7 @@
   | Idea | Judge score | Decision | Result |
   |---|---|---|---|
   | Re-parse the stored replies without the cap | 8 | built (S6u, `primary_S6u.json`, sha d6c808b7, written before any number) | see below |
-  | String links: link each chunk to every record whose name or alias appears in it (frozen: forms known at the chunk's step) | 7 | run on dev as a general variant on the v1 states (it applies to any state) | see TABLE row "S1 + string links" when run |
+  | String links: link each chunk to every record whose name or alias appears in it (frozen: forms known at the chunk's step) | 7 | run on dev as a general variant on the v1 states (it applies to any state; rule in `S1/primary_S1s.json`) | not kept: dev +0.7 (MuSiQue-32K), -1.7 (QASPER-64K), +0.2 (NovelHopQA), +0.0 (LooGLE); no test print |
   | Rebuild with a prompt that states the limits | 6 | not built (no gain shown that would need a clean confirmation) | - |
   | Better fallback mapping | 4 | dropped | - |
   | Extra 100-token calls for chunks with no record | 4 | dropped | - |

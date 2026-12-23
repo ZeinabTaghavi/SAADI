@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 23 Dec 2026, 22:30 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 23 Dec 2026, 22:31 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -70,6 +70,7 @@ Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table
 | 23 Dec 2026, 22:13 | S6 (target 5) | Done (dropped) | Test, printed once: S1 on the 500-token-window state is -5.0 (MuSiQue-32K) and -3.1 (QASPER-64K) HR@10 below the v1 state; S6 + RM3 is not non-inferior to CR + RM3 (pre-registered, Holm p 1.0). Cost: 18% of v1's calls, 20% of its input; relative cost to CR 0.46 / 0.21 at cached input 0.1x. Cause: the model names about 4 new entities per window against about 13 in five 100-token calls, so 16% of gold chunks link to no record. | S7 test. |
 | 23 Dec 2026, 22:13 | S7 dev | Read | Dev, MuSiQue-32K, reader F1 at 3K tokens: S2b with neighbours 29.1, CR 29.3 (primary -0.2 [-2.8, +2.2]): the memory's coverage edge (48.7% vs 41.9% all evidence in context) does not become F1. The memory note passes the plan's keep rule: +3.2 [+1.8, +4.8] (CR's context as the note: -2.6). Leakage audit: no question has its answer only in a note; the gain sits on questions whose answer is already in a shown chunk. Exploratory controls added after dev (question-matched CR note, random-record memory note) run on dev and test with the test run. | S7 test (running). |
 | 23 Dec 2026, 22:30 | S6 second loop | Done | Idea agent found (and I verified) that the published parser keeps only 5 entities per reply: 1,982 of 2,128 S6 window replies were cut, 19,575 names written, 10,428 kept. Re-parsing the stored replies without the cap (S6u, zero calls, pre-registered, validated to reproduce S6 at cap 5): test S1 78.3 / 25.5, i.e. -3.7 / -2.4 against v1 (S6: -5.0 / -3.1). Still dropped on MuSiQue-32K. The cap also applies to the published 500-token states (NovelHopQA, LooGLE, DetectiveQA). | S7 test (running); string links on the v1 dev states. |
+| 23 Dec 2026, 22:31 | S1 + string links (dev) | Not kept | Linking each chunk to every record whose name or alias it contains (no LLM; rule pre-registered in S1/primary_S1s.json): dev +0.7 MuSiQue-32K, -1.7 QASPER-64K (links more than double), +0.2 NovelHopQA, +0.0 LooGLE. Fails the keep rule; no test print. | S7 test. |
 
 ## Results table
 
@@ -86,6 +87,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | Step | Change | vs | MuSiQue-32K | QASPER-64K | NovelHopQA | Alias-swap | Probe (cells 1-3) | Live minus frozen | Calls per chunk | Decision |
 |---|---|---|---|---|---|---|---|---|---|---|
 | S0 | v1, published |  | 78.4 | 27.4 | 21.2 | 19.9 (drop **+2.1 [+0.7, +3.7]**) | 3.3 | M -0.3 [-1.0, +0.3] / Q +0.1 [-0.8, +0.8] / N +0.0 [-0.9, +0.8] | at most 1.25 | reference |
+| S1b (variant) | S1 + string links: each chunk also linked to every record whose name or alias appears in its text (frozen: forms known at the chunk's step; forms in > 5% of chunks skipped) | S1 (dev only) | dev +0.7 [-1.1, +2.4] | dev -1.7 [-3.6, +0.0] | dev +0.2 [-1.0, +1.4] |  |  | dev: M +0.4 / Q -1.2 / N -0.2 | 0 (index-time string matching) | not kept (dev: QASPER-64K -1.75 < -0.5); no test print |
 | S0 | p1b ledger | v1 (probe) | no state | no state | no state | 19.9 (drop **+3.8 [+1.4, +7.5]**, probe build) | 5.6 | probe +2.2 [-2.2, +6.7] | same as v1 | reference |
 | S1 | Per-word field scoring | v1 | 82.0 (**+3.5 [+0.8, +5.9]**) | 27.9 (+0.5 [-1.1, +2.2]) | 21.2 (+0.0 [-1.7, +2.0]) | 19.6 (drop **+2.4 [+0.6, +5.2]**) | 24.4 (**+18.9 [+11.1, +27.8]**) | M -0.5 [-1.1, +0.0] / Q +0.2 [-0.3, +0.9] / N -0.4 [-2.1, +1.3] / probe +21.1 | same as v1 (query time only) | drop (dev: above v1 on 2 of 4, worst -0.67) |
 | S1 (variant) | Field scoring, plan's first design (all descriptions in one field, idf over all fields) | v1 | 81.5 (+3.1 [+0.0, +5.8]) | 25.2 (**-2.1 [-3.8, -0.3]**) | 16.2 (**-5.0 [-7.3, -3.3]**) |  |  |  |  | drop (dev: NovelHopQA -7.9) |
@@ -117,6 +119,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 ### One sentence per step
 
 - **S0, v1, published.** The saved v1 states reproduce the paper's full-set HR@10 hit for hit on all four datasets; on the test split v1 is MuSiQue-32K 78.4, QASPER-64K 27.4, NovelHopQA 21.2, live and frozen records are indistinguishable, and on the probe live HR@10 is 3% (cells 1-3).
+- **S1b (variant), S1 + string links: each chunk also linked to every record whose name or alias appears in its text (frozen: forms known at the chunk's step; forms in > 5% of chunks skipped).** Linking chunks to every record named in them (no LLM) adds up to 2.6 times the links; it helps MuSiQue-32K slightly on dev (+0.7) but dilutes QASPER-64K (-1.7), so cross-chunk inheritance by name alone is not a usable memory benefit.
 - **S0, p1b ledger.** The candidate-first ledger was built on the 10 probe books only (no real-data state exists); on the probe it gives live HR@10 6% against 3% frozen in cells 1-3 under the v1 fusion.
 - **S1, Per-word field scoring.** Scoring each chunk as one BM25F document (text, record names, best record description, level-1 summary; idf from the text) lifts the probe from 5.6% to 24.4% (frozen 3.3%) and MuSiQue-32K by +3.5, but ties Contextual Retrieval on real data, live minus frozen stays about 0, and it misses the dev keep rule by 0.17 points on NovelHopQA, so it is dropped by the rule.
 - **S1 (variant), Field scoring, plan's first design (all descriptions in one field, idf over all fields).** The plan's first design (all descriptions in one field, idf over every field) fails because saved v1 records hold up to 298 descriptions: NovelHopQA -5.0.
@@ -537,7 +540,7 @@ Source: [S6_REPORT.md](S6_REPORT.md)
   | Idea | Judge score | Decision | Result |
   |---|---|---|---|
   | Re-parse the stored replies without the cap | 8 | built (S6u, `primary_S6u.json`, sha d6c808b7, written before any number) | see below |
-  | String links: link each chunk to every record whose name or alias appears in it (frozen: forms known at the chunk's step) | 7 | run on dev as a general variant on the v1 states (it applies to any state) | see TABLE row "S1 + string links" when run |
+  | String links: link each chunk to every record whose name or alias appears in it (frozen: forms known at the chunk's step) | 7 | run on dev as a general variant on the v1 states (it applies to any state; rule in `S1/primary_S1s.json`) | not kept: dev +0.7 (MuSiQue-32K), -1.7 (QASPER-64K), +0.2 (NovelHopQA), +0.0 (LooGLE); no test print |
   | Rebuild with a prompt that states the limits | 6 | not built (no gain shown that would need a clean confirmation) | - |
   | Better fallback mapping | 4 | dropped | - |
   | Extra 100-token calls for chunks with no record | 4 | dropped | - |

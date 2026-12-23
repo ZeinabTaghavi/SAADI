@@ -27,6 +27,23 @@
   "sentence": "The saved v1 states reproduce the paper's full-set HR@10 hit for hit on all four datasets; on the test split v1 is MuSiQue-32K 78.4, QASPER-64K 27.4, NovelHopQA 21.2, live and frozen records are indistinguishable, and on the probe live HR@10 is 3% (cells 1-3)."
  },
  {
+  "id": "S1s",
+  "order": 13,
+  "step": "S1b (variant)",
+  "change": "S1 + string links: each chunk also linked to every record whose name or alias appears in its text (frozen: forms known at the chunk's step; forms in > 5% of chunks skipped)",
+  "kind": "variant",
+  "vs": "S1 (dev only)",
+  "cells": {
+   "musique_32k": "dev +0.7 [-1.1, +2.4]",
+   "qasper_64k": "dev -1.7 [-3.6, +0.0]",
+   "novelhopqa": "dev +0.2 [-1.0, +1.4]",
+   "live_minus_frozen": "dev: M +0.4 / Q -1.2 / N -0.2",
+   "calls": "0 (index-time string matching)"
+  },
+  "decision": "not kept (dev: QASPER-64K -1.75 < -0.5); no test print",
+  "sentence": "Linking chunks to every record named in them (no LLM) adds up to 2.6 times the links; it helps MuSiQue-32K slightly on dev (+0.7) but dilutes QASPER-64K (-1.7), so cross-chunk inheritance by name alone is not a usable memory benefit."
+ },
+ {
   "id": "S0_p1b",
   "order": 20,
   "step": "S0",
