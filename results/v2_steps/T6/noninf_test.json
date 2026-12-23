@@ -24,5 +24,23 @@
    "diff": 0.17,
    "lower95_one_sided": -0.25
   }
+ },
+ "S6 + RM3 (confirmatory)": {
+  "musique_32k": {
+   "diff": -4.83,
+   "lower95_one_sided": -7.42,
+   "delta": 3.71,
+   "p": 0.7657,
+   "holm_p": 1.0,
+   "non_inferior": false
+  },
+  "qasper_64k": {
+   "diff": -3.65,
+   "lower95_one_sided": -4.93,
+   "delta": 1.86,
+   "p": 0.9836,
+   "holm_p": 1.0,
+   "non_inferior": false
+  }
  }
 }

@@ -1,2 +1,4 @@
 {"dataset": "musique_32k", "part": "check", "seconds": 2563}
 {"dataset": "qasper_64k", "part": "check", "seconds": 3027}
+{"dataset": "musique_32k", "part": "test", "seconds": 11848}
+{"dataset": "qasper_64k", "part": "test", "seconds": 12264}

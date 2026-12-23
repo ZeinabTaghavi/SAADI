@@ -10,7 +10,7 @@ import argparse, hashlib, json, sys
 from collections import defaultdict
 import numpy as np
 sys.path.insert(0, "experiments/v2_steps/T6/scripts")
-from v2 import registry, metrics as M, evalx
+from v2 import runs, registry, metrics as M, evalx
 OUT = registry.RESULTS / "T6"
 FAMILY = ("musique_32k", "qasper_64k")
 
@@ -48,6 +48,8 @@ def margins():
 def evaluate(ref, label):
     pr = json.loads((OUT / "primary_T6_noninf.json").read_text()); out = {}
     for ds in FAMILY + ("novelhopqa", "loogle"):
+        if ds not in FAMILY and not runs.exists(ref[0], ds, ref[1]):
+            continue  # descriptive datasets the system was not built on (S6: MuSiQue-32K and QASPER-64K only)
         qs = M.select(ds, "test")
         a = M.hits(ref[0], ds, ref[1], qs); b = M.hits("T6", ds, "cr_rm3", qs)
         mean, means = boot(a, b, [q["doc_id"] for q in qs])

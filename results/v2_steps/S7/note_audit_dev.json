@@ -1,0 +1,46 @@
+{
+ "s2b_note_3000": {
+  "answer in a shown chunk": {
+   "n": 238,
+   "diff": 4.54
+  },
+  "all": {
+   "n": 279,
+   "diff": 3.25
+  },
+  "answer in the no-note context": {
+   "n": 246,
+   "diff": 4.17
+  },
+  "answer nowhere in context": {
+   "n": 41,
+   "diff": -4.27
+  },
+  "answer not in the no-note context": {
+   "n": 33,
+   "diff": -3.68
+  }
+ },
+ "cr_note_3000": {
+  "answer in a shown chunk": {
+   "n": 221,
+   "diff": -2.94
+  },
+  "all": {
+   "n": 279,
+   "diff": -2.61
+  },
+  "answer in the no-note context": {
+   "n": 231,
+   "diff": -3.4
+  },
+  "answer nowhere in context": {
+   "n": 58,
+   "diff": -1.38
+  },
+  "answer not in the no-note context": {
+   "n": 48,
+   "diff": 1.16
+  }
+ }
+}

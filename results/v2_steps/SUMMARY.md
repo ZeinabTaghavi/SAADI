@@ -21,10 +21,7 @@
   - probe recall 24-26% against 70%, partly a passage bug (fixed: 42 of 50 pairs now carry their evidence);
   - real-pair precision about 0.73 (provisional labels).
   - S5's rebuild was not spent. An offline merge test on the NovelHopQA dev books shows that merges do not help retrieval on real novels: SAME merges (provisional labels) -0.7, no better than a matched DIFFERENT placebo (identity value -0.4 [-1.5, +0.4]). The merges join main-character hub records whose names the questions already use.
-- **S6 (500-token windows).** *(pending)* Retrieval stays at 100-token chunks.
-  - Output budget raised to 8,192 tokens, because the published 2,048 cut most window replies.
-  - Calls are about 18% of v1's.
-  - Non-inferiority against CR + RM3 is pre-registered on S6 + RM3.
+- **S6 (500-token windows).** Cheap but worse: 18% of v1's calls and 20% of its input, about half of CR's cost at cached prices (break-even at 15-20K-token documents). But HR@10 falls by 5.0 / 3.1 against the v1 state, and S6 + RM3 is not non-inferior to CR + RM3 (pre-registered test). The model names a third as many entities per token in a window, so 16% of gold chunks link to no record.
 
 **Rebuilds used:** 1 of 4 (DetectiveQA dev gate), plus S6's test build if its check passes.
 **Next with another day:** *(to be written)*.

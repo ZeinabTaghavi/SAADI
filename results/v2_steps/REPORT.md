@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 21 Dec 2026, 21:10 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 23 Dec 2026, 22:13 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -27,10 +27,7 @@ Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table
   - probe recall 24-26% against 70%, partly a passage bug (fixed: 42 of 50 pairs now carry their evidence);
   - real-pair precision about 0.73 (provisional labels).
   - S5's rebuild was not spent. An offline merge test on the NovelHopQA dev books shows that merges do not help retrieval on real novels: SAME merges (provisional labels) -0.7, no better than a matched DIFFERENT placebo (identity value -0.4 [-1.5, +0.4]). The merges join main-character hub records whose names the questions already use.
-- **S6 (500-token windows).** *(pending)* Retrieval stays at 100-token chunks.
-  - Output budget raised to 8,192 tokens, because the published 2,048 cut most window replies.
-  - Calls are about 18% of v1's.
-  - Non-inferiority against CR + RM3 is pre-registered on S6 + RM3.
+- **S6 (500-token windows).** Cheap but worse: 18% of v1's calls and 20% of its input, about half of CR's cost at cached prices (break-even at 15-20K-token documents). But HR@10 falls by 5.0 / 3.1 against the v1 state, and S6 + RM3 is not non-inferior to CR + RM3 (pre-registered test). The model names a third as many entities per token in a window, so 16% of gold chunks link to no record.
 
 **Rebuilds used:** 1 of 4 (DetectiveQA dev gate), plus S6's test build if its check passes.
 **Next with another day:** *(to be written)*.
@@ -69,6 +66,9 @@ Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table
 | 21 Dec 2026, 20:39 | S5 (target 4) | Done (dropped) | Offline merge test on 7 NovelHopQA dev books (5,248 candidate pairs; labels provisional): check-YES merges +0.0, label-SAME merges -0.7 [-1.5, +0.4], placebo -0.2; identity value -0.4. Losses come from merging hub records of main characters (Betsy, Dolly, Marius, Dorothea), which dilutes names the questions already use. S5 probe rebuild not spent. Report: S5_REPORT.md. | S6 test build (running), then S6 scoring and non-inferiority. |
 | 21 Dec 2026, 20:53 | End of day (21 Dec) | Summary | **Best row so far:** S1 + RM3 + gated hop (T3 stack) MuSiQue-32K 83.4 / QASPER-64K 29.1 / NovelHopQA 21.4 (test; not adopted, QASPER dev -1.0); the kept rows are S2b (82.6 / 27.6 / 21.4) and the S1 + RM3 control (82.6 / 29.6 / 21.2). None is ahead of CR + RM3 (82.3 / 29.6 / 22.5). **Three most useful findings.** (1) The memory's state does not reach real data: live - frozen about 0 everywhere, and the oracle bound is small (DetectiveQA dev oracle +2.2, gate failed), because late information enters records as generic words, not names. (2) Identity work does not help real-book retrieval: even merges a stronger model calls correct give -0.7 on NovelHopQA dev, no better than a matched placebo; merges join hub records of main characters. (3) The memory and CR miss different questions (hit union +3.9 / +2.9 over the control union on test), but no rank fusion uses that. **Next:** S6 test build (running, rebuild 2 of 4), then S6 scoring and the pre-registered non-inferiority test; S7 reader packaging (dev contexts built, idea/judge loop running; reader on GPUs after S6). |
 | 21 Dec 2026, 21:10 | S7 (target 7) loop | Running | Three idea/judge rounds (35 min). Free coverage sweep on dev: at 3K tokens S2b has all evidence in context for 48.7% of questions with neighbours (CR 41.9%) and 42.3% without (CR 28.7%); the edge comes from S1 field scoring, not the hop. Entity-directed neighbours fail their free gate. Final design pre-registered (primary_S7.json, sha 3585c864): reader F1 for S2b / S1 / CR / CR+RM3 / BM25 at 3K with identical packaging, Holm over 4 contrasts, S6 non-inferiority to CR on test. Decision: no 4th round (best score 7; time box reached). | Dev reader queued after the S6 test build. |
+| 23 Dec 2026, 22:13 | Session | Restarted | My session ended on 22 Dec, about 42 hours of idle time; the queued GPU jobs finished on 22 Dec (S6 test build 03:12, S7 dev reader 03:51). | Score S6, continue S7. |
+| 23 Dec 2026, 22:13 | S6 (target 5) | Done (dropped) | Test, printed once: S1 on the 500-token-window state is -5.0 (MuSiQue-32K) and -3.1 (QASPER-64K) HR@10 below the v1 state; S6 + RM3 is not non-inferior to CR + RM3 (pre-registered, Holm p 1.0). Cost: 18% of v1's calls, 20% of its input; relative cost to CR 0.46 / 0.21 at cached input 0.1x. Cause: the model names about 4 new entities per window against about 13 in five 100-token calls, so 16% of gold chunks link to no record. | S7 test. |
+| 23 Dec 2026, 22:13 | S7 dev | Read | Dev, MuSiQue-32K, reader F1 at 3K tokens: S2b with neighbours 29.1, CR 29.3 (primary -0.2 [-2.8, +2.2]): the memory's coverage edge (48.7% vs 41.9% all evidence in context) does not become F1. The memory note passes the plan's keep rule: +3.2 [+1.8, +4.8] (CR's context as the note: -2.6). Leakage audit: no question has its answer only in a note; the gain sits on questions whose answer is already in a shown chunk. Exploratory controls added after dev (question-matched CR note, random-record memory note) run on dev and test with the test run. | S7 test (running). |
 
 ## Results table
 
@@ -98,6 +98,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | S2 (2x2) | + one hop on v1 fusion (names at weight 1) | v1 | 77.5 (-1.0 [-3.4, +1.3]) | 22.0 (**-5.4 [-7.7, -3.0]**) | 17.1 (**-4.2 [-7.9, -1.1]**) |  | 53.3 |  |  | information (2x2) |
 | S2b (variant) | + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions | S1 (base) | 82.6 (+0.6 [-0.8, +2.1]) | 27.6 (-0.3 [-1.3, +0.6]) | 21.4 (+0.2 [-0.5, +0.9]) | 19.6 (drop **+2.4 [+0.6, +5.2]**) | 38.9 (**+14.4 [+7.8, +22.2]**) | M +0.3 / Q +0.6 / N +0.0 / probe +35.6 | same as v1 (query time only) | keep by its dev rule (dev mean 57.0 vs S1 56.4, S2 55.6); not the plan's primary |
 | S5 | Identity check at index time (pending links + short check); offline merge test on NovelHopQA dev (7 books) | no merge (A0, same code) |  |  |  |  |  | dev merge test (labels provisional): check-YES merges +0.0 [-0.6, +0.6]; label-SAME merges -0.7 [-1.5, +0.4]; identity value (SAME - matched DIFFERENT placebo) -0.4 [-1.5, +0.4] | check: about 0.7 short calls per candidate record (5,248 on 7 dev books) | dropped: both plan gates failed (probe recall 24-26% < 70%); no probe rebuild spent |
+| S6 | Extractor reads 500-token windows, retrieval stays at 100-token chunks (records mapped by offsets); S1 scoring | v1 state, same scoring (tied 100) | 77.0 (**-5.0 [-8.5, -1.4]**) | 24.8 (**-3.1 [-5.3, -1.2]**) | not built |  |  | M +0.3 [+0.0, +0.8] / Q -0.4 [-1.0, +0.1] | 0.18 of v1's calls, 0.20 of its input; relative cost to CR 0.46 (M) / 0.21 (Q) at cached input 0.1x | dropped (keep rule: drop < 3; S6 + RM3 not non-inferior to CR + RM3) |
 | T2 | Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels) | S1 frozen (same build) |  |  |  |  |  | DetectiveQA dev clue recall@10: live - frozen +0.1 [-1.4, +2.1]; oracle - frozen +2.2 [+0.2, +5.0] | 1 build of 1,048 chunks (dev only) | gate failed (oracle +2.2 < +3.0); no test build |
 | T3 (target 3, variant) | S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking) | S1 + RM3 (control) | 83.4 (+0.8 [-0.3, +2.0]) | 29.1 (-0.5 [-1.7, +0.4]) | 21.4 (+0.2 [-0.7, +1.2]) |  | not run | not run (query-time stack; hop part as S2b) | same as v1 (query time only) | not adopted on dev (QASPER dev -1.0 [-2.7, +0.3] vs S1 + RM3, under the -1.0 margin); test printed once |
 | T6 | S1 + RM3 against CR + RM3 (memory against CR, both with RM3) | CR + RM3 (control) | 82.6 (+0.3 [-2.4, +2.8]) | 29.6 (+0.0 [-2.1, +2.1]) | 21.2 (-1.3 [-3.7, +1.2]) |  |  |  |  | tie: no dataset ahead |
@@ -127,6 +128,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 - **S2 (2x2), + one hop on v1 fusion (names at weight 1).** On v1 fusion the same hop helps the probe even more (53%) but costs 4 to 5 points on QASPER-64K and NovelHopQA, because v1 can only add the names at full weight.
 - **S2b (variant), + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions.** Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0).
 - **S5, Identity check at index time (pending links + short check); offline merge test on NovelHopQA dev (7 books).** A short identity check cannot reach the plan's gate (probe recall 26%, real precision about 0.7), and on real novels even merges a stronger model calls correct do not help retrieval (-0.7 on dev, no better than a matched placebo), because they join main-character hub records whose names the questions already use.
+- **S6, Extractor reads 500-token windows, retrieval stays at 100-token chunks (records mapped by offsets); S1 scoring.** Reading 500-token windows cuts calls to 18% and input to 20% of v1 (about half of CR's cost at cached prices), but the model names about a third as many entities per token, so 16% of gold chunks link to no record and HR@10 falls by 5.0 (MuSiQue-32K) and 3.1 (QASPER-64K).
 - **T2, Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels).** On DetectiveQA, where clues come at 32% of a novel and the answer at 83%, the live memory finds clue chunks no better than frozen records (+0.1); even the oracle bound is +2.2, because what the memory learns late enters as generic words (kill, motive, theft) that the questions use but BM25 weights low.
 - **T3 (target 3, variant), S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking).** Target 3: the hop and RM3 were stacked in one query. On test it gives the best MuSiQue-32K so far (83.4, +0.8 over S1 + RM3, +5.0 over v1) and is 0.5 below S1 + RM3 on QASPER-64K [-1.7, +0.4]; on dev it missed the QASPER no-harm margin, so it is not adopted. Memory feedback (records of the top 10 as feedback) and a specificity-gated hop were dropped on dev.
 - **T6, S1 + RM3 against CR + RM3 (memory against CR, both with RM3).** With RM3 on both sides, the memory ties Contextual Retrieval on every dataset (MuSiQue-32K +0.3, QASPER-64K +0.0, NovelHopQA -1.3, all intervals across 0); the two miss different questions (the union of hits is +3.9 and +2.9 above the BM25 + RM3 union control), but no tested fusion turns that into a gain.
@@ -455,6 +457,75 @@ Source: [S5_REPORT.md](S5_REPORT.md)
 | Offline merge test with placebo arm | - | (judge's proposal) | 6 | **built** (best score below 7, so one idea only) | identity value -0.4 [-1.5, +0.4] |
 
 **Learned.** On real novels, identity merges touch main characters whose records are already hubs. A merge adds matches where the question's name already matches, so it dilutes the score rather than bridging. The memory's identity work can only pay off for rare, late-revealed names; the evaluation sets must contain such questions before any S5-like change can show anything.
+
+### S6 report: read 500-token windows, retrieve 100-token chunks (target 5)
+
+Source: [S6_REPORT.md](S6_REPORT.md)
+
+1. **What changed.** The extractor reads 500-token windows, one call per window, instead of one call per 100-token chunk. Records found in a window are mapped back to the 100-token retrieval chunks by character offsets. Retrieval, scoring (S1 / S2b, `primary.json`) and chunks are unchanged.
+
+2. **Expected movement (plan, written before the run).**
+   - Calls at most 25% and input tokens at most 40% of tied 100, with no visible HR@10 drop.
+   - Keep if the drop is below 3 points.
+   - Free check (`primary_S6.json`, sha b14a6a6a): on 2+2 dev documents, windows located (misses at most 2%) and S1 at most 5 points below tied 100.
+
+3. **Setup.**
+   - Profile `s6_w500`: the published profile with one change, the output budget raised from 2,048 to 8,192 tokens. With 2,048, 3 of the first 6 window replies were cut off.
+   - Decoding: greedy, seed 42. The v1 states were built at temperature 0.6.
+   - States: `s6_musique_32k`, `s6_qasper_64k` (test documents: 31 and 16) and the check documents (2+2 dev documents).
+   - Rebuild 2 of 4. The test was printed once, after `primary_S6.json`.
+
+4. **Result.** Test, HR@10, the same scoring on the S6 state against the v1 state of the same documents (tied 100):
+
+   | Scoring | MuSiQue-32K S6 | v1 | Difference | QASPER-64K S6 | v1 | Difference |
+   |---|---|---|---|---|---|---|
+   | S1 live | 77.0 | 82.0 | **-5.0 [-8.5, -1.4]** | 24.8 | 27.9 | **-3.1 [-5.3, -1.2]** |
+   | S1 frozen | 76.7 | 82.4 | **-5.8 [-9.3, -2.3]** | 25.2 | 27.7 | **-2.5 [-4.3, -0.8]** |
+   | S2b | 77.8 | 82.6 | **-4.8 [-8.5, -1.1]** | 24.9 | 27.6 | **-2.7 [-4.9, -0.6]** |
+   | S1 + RM3 | 77.5 | 82.6 | **-5.2 [-8.5, -1.6]** | 26.0 | 29.6 | **-3.6 [-5.4, -2.2]** |
+
+   - **Controls (same runs):**
+     - S6 S1 minus BM25: +1.6 [-0.8, +3.9] (MuSiQue-32K), **+2.0 [+0.4, +3.4]** (QASPER-64K).
+     - S6 S1 minus CR: **-4.7** and **-2.7**.
+   - **Live minus frozen on S6:** +0.3 [+0.0, +0.8] (MuSiQue-32K), -0.4 [-1.0, +0.1] (QASPER-64K).
+   - **Pre-registered non-inferiority** (S6 + RM3 against CR + RM3, margins 3.71 and 1.86, `T6/primary_T6_noninf.json`):
+     - MuSiQue-32K -4.8 (one-sided lower bound -7.4);
+     - QASPER-64K -3.7 (-4.9);
+     - Holm p 1.0 on both. **Not non-inferior.**
+   - **Cost** (measured token ledger, `S6/cost_test.json`):
+
+     | Dataset | S6 calls | v1 calls | CR calls | S6 input (M tokens) | v1 input | CR input (mostly cached) | Relative cost to CR, S6 / v1 (cached input at 0.1x, output at 4x) |
+     |---|---|---|---|---|---|---|---|
+     | MuSiQue-32K | 2,600 | 14,624 | 11,747 | 10.4 | 51.4 | 574 | 0.46 / 1.28 |
+     | QASPER-64K | 2,692 | 14,835 | 11,893 | 10.2 | 49.6 | 1,097 | 0.21 / 0.68 |
+
+   - **Break-even:** S6 costs the same as CR at a document length of about 20K tokens (MuSiQue-32K) or 15K tokens (QASPER-64K) when cached input is priced at 0.1x. At 0.25x the break-even falls to about 8K and 6K. Above these lengths S6 is cheaper; the full curve is in `cost_test.json`.
+
+5. **Reading.**
+   - **Cost target met:** S6 makes 18% of v1's calls with 20% of its input tokens.
+   - **Retrieval lost:** HR@10 falls by 3-5 points and the window state is clearly below CR.
+   - **Cause, from the saved states:** reading 500 tokens at a time, the model names about 4 new entities per window, where five 100-token calls name about 13.
+     - The S6 state has 3.5 times fewer records (MuSiQue-32K 8,770 against 30,796).
+     - It has half the links per chunk (1.8 against 3.7).
+     - 16% of the gold chunks link to no record at all (v1: 0.5%).
+   - **Correction to the setup notes:** the prompt's limit of 5 applies to the existing records shown, not to extraction. The prompt asks for every entity, so no cap was involved; the loss is how the model behaves on longer windows.
+   - **Live minus frozen** stays near zero, as with v1.
+
+6. **Decision.** S6 is **dropped** by the plan's keep rule: a drop of at least 3 points on both datasets, and not non-inferior to CR + RM3. The cost model and the measured break-even curve stay as results.
+
+7. **Cost of the step.**
+   - Builds: 4 check documents, 1.5 h; 47 test documents, 6.7 h, on 4 GPUs.
+   - LLM calls: 5,292 on test, 506 on the check documents.
+   - Output tokens: 9.7M on test, with a median reply of about 1,900 tokens. Output dominates S6's cost.
+
+8. **Files and command.**
+   - Command: `bash experiments/v2_steps/S6/run_all.sh` (check build, mapping, gate, test build, mapping).
+   - Scoring: `python experiments/v2_steps/S6/scripts/s6_score.py --part check|test`.
+   - Cost model: `s6_cost.py --part check|test`.
+   - Non-inferiority: `python experiments/v2_steps/T6/scripts/t6_noninf.py --evaluate S6 s6_s1_rm3`.
+   - Results: `results/v2_steps/S6/`. States and token ledgers: `/mnt/cache/taghavi/saadi_v2/s6/` (MANIFEST).
+
+**Learned.** A single 500-token call is cheap but names about a third as many entities per token. The memory's retrieval value comes from dense record links, so the window idea only works if the call is asked to keep link coverage, for example by listing names as free stubs (the plan's "stubs are free"). Field scoring cannot recover chunks that link to no record.
 
 ### Target 2 report: the stateful gap on real data
 

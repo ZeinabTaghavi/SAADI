@@ -8,6 +8,10 @@ One line each: path, size, checksum (sha256; a directory: sha256 over its sorted
 | /mnt/cache/taghavi/saadi_v2/S3 | 5.1 MB | 1ed5fb8fcd2bebf1922481b3679b4025e4a6b195fc09e44184b8a363e9ab63cb | `bash experiments/v2_steps/S3/run_all.sh` |
 | /mnt/cache/taghavi/saadi_v2/S5 | 11.2 MB | 1bf1d5ea5e1217ff14b8ddd42959b73facf15d276f5d3e6c7eff6a50a1f7d0d0 | `bash experiments/v2_steps/S5/run_check.sh; bash experiments/v2_steps/S5/run_check_v2.sh; bash experiments/v2_steps/S5/run_dev_merge.sh` |
 | /mnt/cache/taghavi/saadi_v2/builds/detectiveqa_dev | 13.3 MB | 7728950beed25fae01c287a0c8990da7b6a636a3630b96eb5a9acd77d15e1beb | `bash experiments/v2_steps/T2/run_dqa_dev_build.sh` |
+| /mnt/cache/taghavi/saadi_v2/builds/s6_musique_32k_w500_check | 3.0 MB | 58aea836c5aba2f500831d08b7d5f45173f2f75b83603f4b2c154c0ed77cabd6 | `bash experiments/v2_steps/S6/run_all.sh (profile s6_w500)` |
+| /mnt/cache/taghavi/saadi_v2/builds/s6_musique_32k_w500_test | 42.2 MB | 025688b9692093d332a3c6c81b761ba5a4a7a06f63041a94d1297234322cc915 | `bash experiments/v2_steps/S6/run_all.sh (profile s6_w500)` |
+| /mnt/cache/taghavi/saadi_v2/builds/s6_qasper_64k_w500_check | 4.8 MB | f535aa7d0841d35a4c71d37e39ceb085a636a9aa69953fe8390c3031bd408811 | `bash experiments/v2_steps/S6/run_all.sh (profile s6_w500)` |
+| /mnt/cache/taghavi/saadi_v2/builds/s6_qasper_64k_w500_test | 39.1 MB | df4f5cf72df78e96d9f15b2249ae3fd849afc4868845bec9fa04183efa4cb3d5 | `bash experiments/v2_steps/S6/run_all.sh (profile s6_w500)` |
 | /mnt/cache/taghavi/saadi_v2/dqa | 72.9 MB | d8097f1a3c45ecadcae1b918f226ef722c8a027ca98ac1c82c97103388864b5b | `bash experiments/v2_steps/T2/run_dqa_dev_build.sh (dqa_prep.py writes it; Phospheneser/DetectiveQA snapshot 001e5c59)` |
 | /mnt/cache/taghavi/saadi_v2/runs/S0 | 61.3 MB | 308cb89f35fbbfbdd78a1fe397f9a464eaae47921e9907686731d440249f9564 | `bash experiments/v2_steps/S0/run_all.sh (v1, engine)` |
 | /mnt/cache/taghavi/saadi_v2/runs/S1 | 22.5 MB | 42bdc0f7173e1d86fbb9b1ff766b1c15efb49d4bac3a390bf96b0405cb71a3f8 | `bash experiments/v2_steps/S1/run_all.sh` |
@@ -17,7 +21,7 @@ One line each: path, size, checksum (sha256; a directory: sha256 over its sorted
 | /mnt/cache/taghavi/saadi_v2/runs/S3 | 6.1 MB | 9b1e2364e1602a17e6afbcc69f2ae6a5a52ae824fd3611cc4c64ca924919b0fb | `bash experiments/v2_steps/S3/run_all.sh` |
 | /mnt/cache/taghavi/saadi_v2/runs/T3 | 3.1 MB | 7d54fde96712887e893c2aeab46f7277b5147924cbc4d403d053c56841dac6e7 | `python experiments/v2_steps/T3/scripts/t3_ghop.py --part test --only s2b,stack_s2b` |
 | /mnt/cache/taghavi/saadi_v2/runs/T6 | 3.1 MB | 6030e2e8310d6f6df61c8e70f9f005c08c2868cf762f6c453f2530ce7e30851f | `python experiments/v2_steps/T6/scripts/t6_fusion.py --part test` |
-| /mnt/cache/taghavi/saadi_v2/s6 | 14.0 MB | 0ea0b020ca86f68e4501ac93504a2435a9ee2d6440f9606e0798a12a418438c3 | `python experiments/v2_steps/S6/scripts/s6_prep.py` |
+| /mnt/cache/taghavi/saadi_v2/s6 | 14.8 MB | dd9a5bebc219f1867ce4cc1d03a6010ff29a36deaf641be7d956eb3bcced9db5 | `bash experiments/v2_steps/S6/run_all.sh` |
 | /mnt/cache/taghavi/saadi_v2/states/dqa_dev | 1.3 MB | 285b457ce01d7819586455abdac7b2f01460a0a6242b35548b0501b553c76dca | `python experiments/v2_steps/T2/scripts/dqa_state.py --part dev` |
 | /mnt/cache/taghavi/saadi_v2/states/loogle | 5.0 MB | 3024912b0f72b9ae274a1a9bcff8f3be798e9826e63a64b2bc814255a8b7a756 | `bash experiments/v2_steps/S0/run_all.sh (extract --state loogle)` |
 | /mnt/cache/taghavi/saadi_v2/states/musique_32k | 10.4 MB | 8d29a5c5f682b99bcae59a99b09dd3e5bbdd7248a7e91814da0c1a1e3113a84a | `bash experiments/v2_steps/S0/run_all.sh (extract --state musique_32k)` |

@@ -86,6 +86,23 @@ def mem_note(d, cids, qterms):
     n, al, x = best
     return f"Note: {n}" + (f" (also {', '.join(al)})" if al else "") + (f": {x}" if x else "")
 
+def rand_note(d, cids, qid):
+    """placebo: a random linked record of the unit (seeded by question), same format, first description"""
+    recs = [n for c in cids for n in d["links"].get(c, []) if n in d["records"]]
+    if not recs: return None
+    n = __import__("random").Random(f"42:{qid}:{cids[0]}").choice(sorted(set(recs))); r = d["records"][n]
+    al = [a for a, _ in r.get("aliases", []) if a != n][:2]; descs = [x for x, _ in r.get("descs", [])]
+    return f"Note: {n}" + (f" (also {', '.join(al)})" if al else "") + (f": {descs[0]}" if descs else "")
+
+def cr_qnote(d, cids, qterms, max_words=30):
+    """CR control matched to the memory note: the CR-context sentence of the unit with most question terms, <= 30 words"""
+    best, bs = None, 0
+    for c in cids:
+        for sent in re.split(r"(?<=[.!?])\s+", d["cr"].get(c) or ""):
+            sc = len(set(tokenize(sent)) & qterms)
+            if sc > bs: bs, best = sc, sent
+    return ("Note: " + " ".join(best.split()[:max_words])) if best else None
+
 def pack(q, d, ranking, budget, mode, P, note=None):
     ids, pos, text = order_of(d); qterms = set(tokenize(q["question"])) - STOP
     taken, units, used = set(), [], 0
@@ -102,6 +119,10 @@ def pack(q, d, ranking, budget, mode, P, note=None):
             nt = mem_note(d, unit, qterms); t = (nt + "\n" + t) if nt else t
         elif note == "cr":
             nt = d["cr"].get(c); t = (f"Context: {nt}\n" + t) if nt else t
+        elif note == "rand":
+            nt = rand_note(d, unit, q["query_id"]); t = (nt + "\n" + t) if nt else t
+        elif note == "crq":
+            nt = cr_qnote(d, unit, qterms); t = (nt + "\n" + t) if nt else t
         k = P.n(t)
         if budget and used + k > budget: continue
         units.append({"id": c, "chunks": unit, "text": t}); used += k; taken.update(unit)
@@ -142,13 +163,19 @@ def conditions(q, d, rk, P, part):
     out["cr_note_3000"] = pack(q, d, rk["cr"][q["query_id"]], 3000, "nb", P, note="cr")[0]
     return out
 
+def conditions_x(q, d, rk, P, part):
+    """exploratory controls added after the dev results (not in primary_S7.json): placebo memory note, question-matched CR note"""
+    return {"s2b_rnote_3000": pack(q, d, rk["s2b"][q["query_id"]], 3000, "nb", P, note="rand")[0],
+            "cr_qnote_3000": pack(q, d, rk["cr"][q["query_id"]], 3000, "nb", P, note="crq")[0]}
+
 def prep(part):
-    docs, qs, gold, rk = load(part); P = Packer(tok()); rows = []
+    xp = part.endswith("_x"); split_part = part[:-2] if xp else part
+    docs, qs, gold, rk = load(split_part); P = Packer(tok()); rows = []
     for k, (st, m) in EXTRA.items(): rk[k] = runs.load_run(st, DS, m)["rankings"]
-    if part == "test": rk["s6"] = runs.load_run("S6", DS, "s6_s2b_live")["rankings"]
+    if split_part == "test": rk["s6"] = runs.load_run("S6", DS, "s6_s2b_live")["rankings"]
     for q in qs:
         d = docs[q["doc_id"]]; ev = set(evidence(q)); s2_top10 = set(rk["s2b"][q["query_id"]][:10]); hp = hops(q, d)
-        for cond, units in conditions(q, d, rk, P, part).items():
+        for cond, units in (conditions_x if xp else conditions)(q, d, rk, P, split_part).items():
             inctx = {x for u in units for x in u["chunks"]}
             if "note" not in cond:  # audit: the reader sees raw chunk text only
                 assert all(u["text"] == " ".join(order_of(d)[2][x] for x in u["chunks"]) for u in units), cond

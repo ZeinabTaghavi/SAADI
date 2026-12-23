@@ -975,6 +975,23 @@
   "sentence": "A short identity check cannot reach the plan's gate (probe recall 26%, real precision about 0.7), and on real novels even merges a stronger model calls correct do not help retrieval (-0.7 on dev, no better than a matched placebo), because they join main-character hub records whose names the questions already use."
  },
  {
+  "id": "S6",
+  "order": 46,
+  "step": "S6",
+  "change": "Extractor reads 500-token windows, retrieval stays at 100-token chunks (records mapped by offsets); S1 scoring",
+  "kind": "step",
+  "vs": "v1 state, same scoring (tied 100)",
+  "cells": {
+   "musique_32k": "77.0 (**-5.0 [-8.5, -1.4]**)",
+   "qasper_64k": "24.8 (**-3.1 [-5.3, -1.2]**)",
+   "novelhopqa": "not built",
+   "live_minus_frozen": "M +0.3 [+0.0, +0.8] / Q -0.4 [-1.0, +0.1]",
+   "calls": "0.18 of v1's calls, 0.20 of its input; relative cost to CR 0.46 (M) / 0.21 (Q) at cached input 0.1x"
+  },
+  "decision": "dropped (keep rule: drop < 3; S6 + RM3 not non-inferior to CR + RM3)",
+  "sentence": "Reading 500-token windows cuts calls to 18% and input to 20% of v1 (about half of CR's cost at cached prices), but the model names about a third as many entities per token, so 16% of gold chunks link to no record and HR@10 falls by 5.0 (MuSiQue-32K) and 3.1 (QASPER-64K)."
+ },
+ {
   "id": "T2_dqa",
   "order": 55,
   "step": "T2",
