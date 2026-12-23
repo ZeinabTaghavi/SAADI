@@ -992,6 +992,23 @@
   "sentence": "Reading 500-token windows cuts calls to 18% and input to 20% of v1 (about half of CR's cost at cached prices), but the model names about a third as many entities per token, so 16% of gold chunks link to no record and HR@10 falls by 5.0 (MuSiQue-32K) and 3.1 (QASPER-64K)."
  },
  {
+  "id": "S6u",
+  "order": 47,
+  "step": "S6 (variant)",
+  "change": "S6 with the stored window replies re-parsed without the parser's 5-entity cap (no LLM call)",
+  "kind": "variant",
+  "vs": "v1 state, same scoring (tied 100)",
+  "cells": {
+   "musique_32k": "78.3 (**-3.7 [-7.0, -0.2]**)",
+   "qasper_64k": "25.5 (**-2.4 [-4.5, -0.3]**)",
+   "novelhopqa": "not built",
+   "live_minus_frozen": "M +0.5 [+0.0, +1.1] / Q +0.3 [-0.2, +0.9]",
+   "calls": "same as S6"
+  },
+  "decision": "dropped (MuSiQue-32K drop 3.7 >= 3); recovers a quarter to a third of S6's loss",
+  "sentence": "The published parser kept only the first 5 entities of each reply, which cut 1,982 of 2,128 window replies; re-parsing the stored replies without the cap (zero calls) recovers +1.3 / +0.7 HR@10 over S6, but the window build stays 3.7 / 2.4 below the 100-token build."
+ },
+ {
   "id": "T2_dqa",
   "order": 55,
   "step": "T2",

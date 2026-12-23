@@ -46,7 +46,7 @@
      - The S6 state has 3.5 times fewer records (MuSiQue-32K 8,770 against 30,796).
      - It has half the links per chunk (1.8 against 3.7).
      - 16% of the gold chunks link to no record at all (v1: 0.5%).
-   - **Correction to the setup notes:** the prompt's limit of 5 applies to the existing records shown, not to extraction. The prompt asks for every entity, so no cap was involved; the loss is how the model behaves on longer windows.
+   - **Cause found in the second loop (verified):** the published reply parser keeps only the first 5 entities of each reply (`core/validation.coerce_entity_records`, `max_entities` 5). On MuSiQue-32K test, 1,982 of 2,128 window replies hit this cap: the model wrote 19,575 entity names and 10,428 were kept. An earlier version of this report said no cap was involved; that was wrong. The model also names fewer entities per token in a window (about 9 per 500 tokens against about 13), so part of the loss remains.
    - **Live minus frozen** stays near zero, as with v1.
 
 6. **Decision.** S6 is **dropped** by the plan's keep rule: a drop of at least 3 points on both datasets, and not non-inferior to CR + RM3. The cost model and the measured break-even curve stay as results.
@@ -64,3 +64,30 @@
    - Results: `results/v2_steps/S6/`. States and token ledgers: `/mnt/cache/taghavi/saadi_v2/s6/` (MANIFEST).
 
 **Learned.** A single 500-token call is cheap but names about a third as many entities per token. The memory's retrieval value comes from dense record links, so the window idea only works if the call is asked to keep link coverage, for example by listing names as free stubs (the plan's "stubs are free"). Field scoring cannot recover chunks that link to no record.
+
+## Second loop: re-parse without the entity cap (S6u, no LLM call)
+
+- **Loop:** one idea agent and one fresh judge round. The idea agent found the parser cap in the saved replies; I verified it before use. One round only: the best idea was a verified bug with zero cost, and it was built at once.
+
+  | Idea | Judge score | Decision | Result |
+  |---|---|---|---|
+  | Re-parse the stored replies without the cap | 8 | built (S6u, `primary_S6u.json`, sha d6c808b7, written before any number) | see below |
+  | String links: link each chunk to every record whose name or alias appears in it (frozen: forms known at the chunk's step) | 7 | run on dev as a general variant on the v1 states (it applies to any state) | see TABLE row "S1 + string links" when run |
+  | Rebuild with a prompt that states the limits | 6 | not built (no gain shown that would need a clean confirmation) | - |
+  | Better fallback mapping | 4 | dropped | - |
+  | Extra 100-token calls for chunks with no record | 4 | dropped | - |
+
+- **Validation:** with the cap set back to 5, the re-parse reproduces the stored S6 state on all 4 check documents (records and links identical).
+- **Check documents (dev):** S1 live 75.0 against S6's 72.5 (MuSiQue-32K, 40 questions) and 25.6 against 25.6 (QASPER-64K). The pre-registered rule (S6u >= S6) was met, so the test was printed once.
+- **Test (S6u against the v1 state; S6 in brackets):**
+
+  | Scoring | MuSiQue-32K | QASPER-64K |
+  |---|---|---|
+  | S1 live | 78.3, **-3.7 [-7.0, -0.2]** (S6 -5.0) | 25.5, **-2.4 [-4.5, -0.3]** (S6 -3.1) |
+  | S1 frozen | 77.8, **-4.7** | 25.2, **-2.5** |
+  | S2b | 80.4, -2.3 [-5.7, +1.1] | 25.5, -2.0 [-4.1, +0.0] |
+  | S1 + RM3 | 78.9, **-3.7** | 25.8, **-3.9** |
+
+  - Chunk links rise from 21,092 to 33,597 (MuSiQue-32K; v1 43,743) and from 21,951 to 29,661 (QASPER-64K; v1 45,070). Cost is unchanged.
+- **Decision:** still dropped by the keep rule on MuSiQue-32K (S1 -3.7 >= 3). QASPER-64K passes (-2.4). Removing the cap recovers a quarter to a third of the loss at zero calls. The rest comes from the model naming fewer entities per token in a window, and from prompts that were built from the capped memory.
+- **Wider consequence:** the same cap applies to every published state built with 500-token chunks (NovelHopQA, LooGLE, and the DetectiveQA dev build of target 2). It is part of the published v1 profile, which is not edited; it is reported here as a finding.

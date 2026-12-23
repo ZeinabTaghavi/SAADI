@@ -1,0 +1,152 @@
+{
+ "musique_32k": {
+  "n": 40,
+  "s1_live": {
+   "w500": 75.0,
+   "tied100": 75.0,
+   "diff": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_queries": 40,
+    "n_docs": 2,
+    "p_two_sided": 1.0
+   }
+  },
+  "s1_frozen": {
+   "w500": 75.0,
+   "tied100": 75.0,
+   "diff": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_queries": 40,
+    "n_docs": 2,
+    "p_two_sided": 1.0
+   }
+  },
+  "s2b_live": {
+   "w500": 75.0,
+   "tied100": 75.0,
+   "diff": {
+    "diff": 0.0,
+    "lo": 0.0,
+    "hi": 0.0,
+    "n_queries": 40,
+    "n_docs": 2,
+    "p_two_sided": 1.0
+   }
+  },
+  "s1_rm3": {
+   "w500": 72.5,
+   "tied100": 77.5,
+   "diff": {
+    "diff": -5.0,
+    "lo": -10.0,
+    "hi": 0.0,
+    "n_queries": 40,
+    "n_docs": 2,
+    "p_two_sided": 0.515
+   }
+  },
+  "live_minus_frozen_w500": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n_queries": 40,
+   "n_docs": 2,
+   "p_two_sided": 1.0
+  },
+  "map": {
+   "docs": 2,
+   "windows": 139,
+   "v1_chunks": 776,
+   "window_locate_misses": 0,
+   "record_window_links": 1342,
+   "mapped_by_form": 1220,
+   "window_fallback": 122,
+   "chunk_links": 2355,
+   "v1_chunk_links_same_docs": 2890,
+   "v1_records_same_docs": 2039
+  },
+  "gate": {
+   "locate_ok": true,
+   "s1_drop_ok": true
+  }
+ },
+ "qasper_64k": {
+  "n": 125,
+  "s1_live": {
+   "w500": 25.6,
+   "tied100": 30.4,
+   "diff": {
+    "diff": -4.8,
+    "lo": -6.0606060606060606,
+    "hi": -3.389830508474576,
+    "n_queries": 125,
+    "n_docs": 2,
+    "p_two_sided": 0.0
+   }
+  },
+  "s1_frozen": {
+   "w500": 25.6,
+   "tied100": 29.599999999999998,
+   "diff": {
+    "diff": -4.0,
+    "lo": -4.545454545454546,
+    "hi": -3.389830508474576,
+    "n_queries": 125,
+    "n_docs": 2,
+    "p_two_sided": 0.0
+   }
+  },
+  "s2b_live": {
+   "w500": 24.8,
+   "tied100": 29.599999999999998,
+   "diff": {
+    "diff": -4.8,
+    "lo": -7.575757575757576,
+    "hi": -1.694915254237288,
+    "n_queries": 125,
+    "n_docs": 2,
+    "p_two_sided": 0.0
+   }
+  },
+  "s1_rm3": {
+   "w500": 26.400000000000002,
+   "tied100": 30.4,
+   "diff": {
+    "diff": -4.0,
+    "lo": -4.545454545454546,
+    "hi": -3.389830508474576,
+    "n_queries": 125,
+    "n_docs": 2,
+    "p_two_sided": 0.0
+   }
+  },
+  "live_minus_frozen_w500": {
+   "diff": 0.0,
+   "lo": 0.0,
+   "hi": 0.0,
+   "n_queries": 125,
+   "n_docs": 2,
+   "p_two_sided": 1.0
+  },
+  "map": {
+   "docs": 2,
+   "windows": 270,
+   "v1_chunks": 1479,
+   "window_locate_misses": 0,
+   "record_window_links": 1788,
+   "mapped_by_form": 1632,
+   "window_fallback": 156,
+   "chunk_links": 3733,
+   "v1_chunk_links_same_docs": 5561,
+   "v1_records_same_docs": 2559
+  },
+  "gate": {
+   "locate_ok": true,
+   "s1_drop_ok": true
+  }
+ }
+}

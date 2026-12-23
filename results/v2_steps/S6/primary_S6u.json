@@ -1,0 +1,12 @@
+{
+ "step": "S6u (S6 second loop, idea 1): re-parse the stored S6 window replies without the parser's entity cap",
+ "written": "23 Dec 2026, before any S6u retrieval number (dev or test)",
+ "change": "parse_canonicalization_response with max_entities = 1000 (no cap; judge: a cap of 25 would be an unjustified free parameter); aliases 2, descriptions 3, strict anchors, ungrounded kept; memory rebuilt from the re-parsed step rows (name-keyed merge, case variants folded as the build does); same mapping to the 100-token chunks (s6_map.py --reparse 1000). Zero LLM calls; S6's measured cost unchanged.",
+ "validated": "with max_entities = 5 the re-parse reproduces the stored S6 state on all 4 check documents (records and links identical; descriptions written at the same step may differ in order)",
+ "caveat": "later prompts were built from the capped memory; that part of the cap cannot be undone without new calls",
+ "origin": "post-hoc: the cap was found while diagnosing S6's test result; S6's test number stays reported as it is, and S6u is a new setting",
+ "dev": "the 4 S6 check documents (dev split): S1 live HR@10 against S6 (same documents) and against the v1 state (tied 100)",
+ "test_rule": "print S6u test once (S1 live, S1 frozen, S2b, S1 + RM3; same code as S6) if on the check documents S6u S1 live >= S6 S1 live",
+ "keep_rule": "plan's S6 rule: S1 drop against the v1 state < 3 HR@10 on MuSiQue-32K and QASPER-64K test",
+ "control": "the same re-parse on v1 states is not possible (the published v1 states do not store raw replies at the steps index for all datasets); reported: how often v1's 100-token replies hit the cap of 5"
+}

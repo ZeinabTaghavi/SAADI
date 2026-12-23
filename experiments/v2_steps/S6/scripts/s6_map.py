@@ -32,17 +32,21 @@ def locate(full, windows):
     return spans, miss
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--part", default="test"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--part", default="test")
+    ap.add_argument("--reparse", type=int, default=0, help="S6 loop 2: re-parse the stored replies with this entity limit (state s6u_<ds>)")
+    a = ap.parse_args()
+    if a.reparse:
+        import sys; sys.path.insert(0, str(Path(__file__).resolve().parent)); from s6_reparse import extract_reparsed
     for ds in ("musique_32k", "qasper_64k"):
         idx = glob.glob(f"/mnt/cache/taghavi/saadi_v2/builds/s6_{ds}_w500_{a.part}/indexes/*/{NS}/index.json")
         if len(idx) != 1:
             print(ds, "no build", idx); continue
         texts = json.loads((registry.CACHE / "s6" / ds / f"documents_{a.part}.json").read_text())
-        st = f"s6_{ds}" + ("" if a.part == "test" else "_check")
+        st = ("s6u_" if a.reparse else "s6_") + ds + ("" if a.part == "test" else "_check")
         stats = {"docs": 0, "windows": 0, "v1_chunks": 0, "window_locate_misses": 0, "record_window_links": 0, "mapped_by_form": 0, "window_fallback": 0, "chunk_links": 0}
         v1 = state.load_documents(ds, sorted(texts))
         for d in sorted(texts):
-            w = state.extract_document(Path(idx[0]), d)
+            w = extract_reparsed(Path(idx[0]), d, a.reparse) if a.reparse else state.extract_document(Path(idx[0]), d)
             full = norm(texts[d])
             # v1 chunk spans in the same normalized text
             cs, pos = [], 0

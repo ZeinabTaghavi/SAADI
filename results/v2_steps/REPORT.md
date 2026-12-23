@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 23 Dec 2026, 22:13 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 23 Dec 2026, 22:30 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -69,6 +69,7 @@ Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table
 | 23 Dec 2026, 22:13 | Session | Restarted | My session ended on 22 Dec, about 42 hours of idle time; the queued GPU jobs finished on 22 Dec (S6 test build 03:12, S7 dev reader 03:51). | Score S6, continue S7. |
 | 23 Dec 2026, 22:13 | S6 (target 5) | Done (dropped) | Test, printed once: S1 on the 500-token-window state is -5.0 (MuSiQue-32K) and -3.1 (QASPER-64K) HR@10 below the v1 state; S6 + RM3 is not non-inferior to CR + RM3 (pre-registered, Holm p 1.0). Cost: 18% of v1's calls, 20% of its input; relative cost to CR 0.46 / 0.21 at cached input 0.1x. Cause: the model names about 4 new entities per window against about 13 in five 100-token calls, so 16% of gold chunks link to no record. | S7 test. |
 | 23 Dec 2026, 22:13 | S7 dev | Read | Dev, MuSiQue-32K, reader F1 at 3K tokens: S2b with neighbours 29.1, CR 29.3 (primary -0.2 [-2.8, +2.2]): the memory's coverage edge (48.7% vs 41.9% all evidence in context) does not become F1. The memory note passes the plan's keep rule: +3.2 [+1.8, +4.8] (CR's context as the note: -2.6). Leakage audit: no question has its answer only in a note; the gain sits on questions whose answer is already in a shown chunk. Exploratory controls added after dev (question-matched CR note, random-record memory note) run on dev and test with the test run. | S7 test (running). |
+| 23 Dec 2026, 22:30 | S6 second loop | Done | Idea agent found (and I verified) that the published parser keeps only 5 entities per reply: 1,982 of 2,128 S6 window replies were cut, 19,575 names written, 10,428 kept. Re-parsing the stored replies without the cap (S6u, zero calls, pre-registered, validated to reproduce S6 at cap 5): test S1 78.3 / 25.5, i.e. -3.7 / -2.4 against v1 (S6: -5.0 / -3.1). Still dropped on MuSiQue-32K. The cap also applies to the published 500-token states (NovelHopQA, LooGLE, DetectiveQA). | S7 test (running); string links on the v1 dev states. |
 
 ## Results table
 
@@ -99,6 +100,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | S2b (variant) | + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions | S1 (base) | 82.6 (+0.6 [-0.8, +2.1]) | 27.6 (-0.3 [-1.3, +0.6]) | 21.4 (+0.2 [-0.5, +0.9]) | 19.6 (drop **+2.4 [+0.6, +5.2]**) | 38.9 (**+14.4 [+7.8, +22.2]**) | M +0.3 / Q +0.6 / N +0.0 / probe +35.6 | same as v1 (query time only) | keep by its dev rule (dev mean 57.0 vs S1 56.4, S2 55.6); not the plan's primary |
 | S5 | Identity check at index time (pending links + short check); offline merge test on NovelHopQA dev (7 books) | no merge (A0, same code) |  |  |  |  |  | dev merge test (labels provisional): check-YES merges +0.0 [-0.6, +0.6]; label-SAME merges -0.7 [-1.5, +0.4]; identity value (SAME - matched DIFFERENT placebo) -0.4 [-1.5, +0.4] | check: about 0.7 short calls per candidate record (5,248 on 7 dev books) | dropped: both plan gates failed (probe recall 24-26% < 70%); no probe rebuild spent |
 | S6 | Extractor reads 500-token windows, retrieval stays at 100-token chunks (records mapped by offsets); S1 scoring | v1 state, same scoring (tied 100) | 77.0 (**-5.0 [-8.5, -1.4]**) | 24.8 (**-3.1 [-5.3, -1.2]**) | not built |  |  | M +0.3 [+0.0, +0.8] / Q -0.4 [-1.0, +0.1] | 0.18 of v1's calls, 0.20 of its input; relative cost to CR 0.46 (M) / 0.21 (Q) at cached input 0.1x | dropped (keep rule: drop < 3; S6 + RM3 not non-inferior to CR + RM3) |
+| S6 (variant) | S6 with the stored window replies re-parsed without the parser's 5-entity cap (no LLM call) | v1 state, same scoring (tied 100) | 78.3 (**-3.7 [-7.0, -0.2]**) | 25.5 (**-2.4 [-4.5, -0.3]**) | not built |  |  | M +0.5 [+0.0, +1.1] / Q +0.3 [-0.2, +0.9] | same as S6 | dropped (MuSiQue-32K drop 3.7 >= 3); recovers a quarter to a third of S6's loss |
 | T2 | Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels) | S1 frozen (same build) |  |  |  |  |  | DetectiveQA dev clue recall@10: live - frozen +0.1 [-1.4, +2.1]; oracle - frozen +2.2 [+0.2, +5.0] | 1 build of 1,048 chunks (dev only) | gate failed (oracle +2.2 < +3.0); no test build |
 | T3 (target 3, variant) | S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking) | S1 + RM3 (control) | 83.4 (+0.8 [-0.3, +2.0]) | 29.1 (-0.5 [-1.7, +0.4]) | 21.4 (+0.2 [-0.7, +1.2]) |  | not run | not run (query-time stack; hop part as S2b) | same as v1 (query time only) | not adopted on dev (QASPER dev -1.0 [-2.7, +0.3] vs S1 + RM3, under the -1.0 margin); test printed once |
 | T6 | S1 + RM3 against CR + RM3 (memory against CR, both with RM3) | CR + RM3 (control) | 82.6 (+0.3 [-2.4, +2.8]) | 29.6 (+0.0 [-2.1, +2.1]) | 21.2 (-1.3 [-3.7, +1.2]) |  |  |  |  | tie: no dataset ahead |
@@ -129,6 +131,7 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 - **S2b (variant), + gated hop: pivots linked to <= 5 chunks, <= 4 names, own forms and names in its descriptions.** Adding names only from rare pivots (records linked to at most 5 chunks) keeps most of the probe gain (38.9% vs 3.3% frozen) and removes S2's real-data cost (MuSiQue-32K +4.2 over v1, +0.6 over S1), but still trails S1 + RM3 on QASPER-64K (-2.0).
 - **S5, Identity check at index time (pending links + short check); offline merge test on NovelHopQA dev (7 books).** A short identity check cannot reach the plan's gate (probe recall 26%, real precision about 0.7), and on real novels even merges a stronger model calls correct do not help retrieval (-0.7 on dev, no better than a matched placebo), because they join main-character hub records whose names the questions already use.
 - **S6, Extractor reads 500-token windows, retrieval stays at 100-token chunks (records mapped by offsets); S1 scoring.** Reading 500-token windows cuts calls to 18% and input to 20% of v1 (about half of CR's cost at cached prices), but the model names about a third as many entities per token, so 16% of gold chunks link to no record and HR@10 falls by 5.0 (MuSiQue-32K) and 3.1 (QASPER-64K).
+- **S6 (variant), S6 with the stored window replies re-parsed without the parser's 5-entity cap (no LLM call).** The published parser kept only the first 5 entities of each reply, which cut 1,982 of 2,128 window replies; re-parsing the stored replies without the cap (zero calls) recovers +1.3 / +0.7 HR@10 over S6, but the window build stays 3.7 / 2.4 below the 100-token build.
 - **T2, Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels).** On DetectiveQA, where clues come at 32% of a novel and the answer at 83%, the live memory finds clue chunks no better than frozen records (+0.1); even the oracle bound is +2.2, because what the memory learns late enters as generic words (kill, motive, theft) that the questions use but BM25 weights low.
 - **T3 (target 3, variant), S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking).** Target 3: the hop and RM3 were stacked in one query. On test it gives the best MuSiQue-32K so far (83.4, +0.8 over S1 + RM3, +5.0 over v1) and is 0.5 below S1 + RM3 on QASPER-64K [-1.7, +0.4]; on dev it missed the QASPER no-harm margin, so it is not adopted. Memory feedback (records of the top 10 as feedback) and a specificity-gated hop were dropped on dev.
 - **T6, S1 + RM3 against CR + RM3 (memory against CR, both with RM3).** With RM3 on both sides, the memory ties Contextual Retrieval on every dataset (MuSiQue-32K +0.3, QASPER-64K +0.0, NovelHopQA -1.3, all intervals across 0); the two miss different questions (the union of hits is +3.9 and +2.9 above the BM25 + RM3 union control), but no tested fusion turns that into a gain.
@@ -508,7 +511,7 @@ Source: [S6_REPORT.md](S6_REPORT.md)
      - The S6 state has 3.5 times fewer records (MuSiQue-32K 8,770 against 30,796).
      - It has half the links per chunk (1.8 against 3.7).
      - 16% of the gold chunks link to no record at all (v1: 0.5%).
-   - **Correction to the setup notes:** the prompt's limit of 5 applies to the existing records shown, not to extraction. The prompt asks for every entity, so no cap was involved; the loss is how the model behaves on longer windows.
+   - **Cause found in the second loop (verified):** the published reply parser keeps only the first 5 entities of each reply (`core/validation.coerce_entity_records`, `max_entities` 5). On MuSiQue-32K test, 1,982 of 2,128 window replies hit this cap: the model wrote 19,575 entity names and 10,428 were kept. An earlier version of this report said no cap was involved; that was wrong. The model also names fewer entities per token in a window (about 9 per 500 tokens against about 13), so part of the loss remains.
    - **Live minus frozen** stays near zero, as with v1.
 
 6. **Decision.** S6 is **dropped** by the plan's keep rule: a drop of at least 3 points on both datasets, and not non-inferior to CR + RM3. The cost model and the measured break-even curve stay as results.
@@ -526,6 +529,33 @@ Source: [S6_REPORT.md](S6_REPORT.md)
    - Results: `results/v2_steps/S6/`. States and token ledgers: `/mnt/cache/taghavi/saadi_v2/s6/` (MANIFEST).
 
 **Learned.** A single 500-token call is cheap but names about a third as many entities per token. The memory's retrieval value comes from dense record links, so the window idea only works if the call is asked to keep link coverage, for example by listing names as free stubs (the plan's "stubs are free"). Field scoring cannot recover chunks that link to no record.
+
+#### Second loop: re-parse without the entity cap (S6u, no LLM call)
+
+- **Loop:** one idea agent and one fresh judge round. The idea agent found the parser cap in the saved replies; I verified it before use. One round only: the best idea was a verified bug with zero cost, and it was built at once.
+
+  | Idea | Judge score | Decision | Result |
+  |---|---|---|---|
+  | Re-parse the stored replies without the cap | 8 | built (S6u, `primary_S6u.json`, sha d6c808b7, written before any number) | see below |
+  | String links: link each chunk to every record whose name or alias appears in it (frozen: forms known at the chunk's step) | 7 | run on dev as a general variant on the v1 states (it applies to any state) | see TABLE row "S1 + string links" when run |
+  | Rebuild with a prompt that states the limits | 6 | not built (no gain shown that would need a clean confirmation) | - |
+  | Better fallback mapping | 4 | dropped | - |
+  | Extra 100-token calls for chunks with no record | 4 | dropped | - |
+
+- **Validation:** with the cap set back to 5, the re-parse reproduces the stored S6 state on all 4 check documents (records and links identical).
+- **Check documents (dev):** S1 live 75.0 against S6's 72.5 (MuSiQue-32K, 40 questions) and 25.6 against 25.6 (QASPER-64K). The pre-registered rule (S6u >= S6) was met, so the test was printed once.
+- **Test (S6u against the v1 state; S6 in brackets):**
+
+  | Scoring | MuSiQue-32K | QASPER-64K |
+  |---|---|---|
+  | S1 live | 78.3, **-3.7 [-7.0, -0.2]** (S6 -5.0) | 25.5, **-2.4 [-4.5, -0.3]** (S6 -3.1) |
+  | S1 frozen | 77.8, **-4.7** | 25.2, **-2.5** |
+  | S2b | 80.4, -2.3 [-5.7, +1.1] | 25.5, -2.0 [-4.1, +0.0] |
+  | S1 + RM3 | 78.9, **-3.7** | 25.8, **-3.9** |
+
+  - Chunk links rise from 21,092 to 33,597 (MuSiQue-32K; v1 43,743) and from 21,951 to 29,661 (QASPER-64K; v1 45,070). Cost is unchanged.
+- **Decision:** still dropped by the keep rule on MuSiQue-32K (S1 -3.7 >= 3). QASPER-64K passes (-2.4). Removing the cap recovers a quarter to a third of the loss at zero calls. The rest comes from the model naming fewer entities per token in a window, and from prompts that were built from the capped memory.
+- **Wider consequence:** the same cap applies to every published state built with 500-token chunks (NovelHopQA, LooGLE, and the DetectiveQA dev build of target 2). It is part of the published v1 profile, which is not edited; it is reported here as a finding.
 
 ### Target 2 report: the stateful gap on real data
 

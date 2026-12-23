@@ -37,22 +37,24 @@ def score(st, qs, keep=None):
     return {k: dict(v) for k, v in H.items()}
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--part", default="check"); a = ap.parse_args()
+    ap = argparse.ArgumentParser(); ap.add_argument("--part", default="check")
+    ap.add_argument("--variant", default="s6", choices=["s6", "s6u"], help="s6u: stored replies re-parsed without the entity cap (primary_S6u.json)")
+    a = ap.parse_args(); V = a.variant; prim = "primary_S6.json" if V == "s6" else "primary_S6u.json"
     out = {}
     for ds in ("musique_32k", "qasper_64k"):
-        st = f"s6_{ds}" + ("_check" if a.part == "check" else "")
+        st = f"{V}_{ds}" + ("_check" if a.part == "check" else "")
         if not (registry.state_dir(st) / "queries.json.gz").exists():
             continue
         qs = [q for q in state.load_queries(st) if evalx.eligible(q)]
         if a.part == "test":
-            assert (registry.RESULTS / "S6/primary_S6.json").exists(), "hash primary_S6.json first"
+            assert (registry.RESULTS / "S6" / prim).exists(), f"hash {prim} first"
             want = {q["query_id"] for q in __import__("v2.metrics", fromlist=["select"]).select(ds, "test")}
             qs = [q for q in qs if q["query_id"] in want]
         keep = {}
         w = score(st, qs, keep); t = score(ds, qs)
         if a.part == "test":
             for k, rows in keep.items():
-                runs.save_run("S6", ds, "s6_" + k, rows, {"state": st, "settings": "primary_S6.json"})
+                runs.save_run("S6", ds, f"{V}_" + k, rows, {"state": st, "settings": prim})
         ids = [q["query_id"] for q in qs]; dd = [q["doc_id"] for q in qs]
         r = {"n": len(qs)}
         for k in w:
@@ -65,8 +67,8 @@ def main():
             r["gate"] = {"locate_ok": bool(ms["window_locate_misses"] <= 0.02 * ms["windows"]), "s1_drop_ok": bool(r["s1_live"]["w500"] >= r["s1_live"]["tied100"] - 5.0)}
         out[ds] = r
         print(st, {k: (round(v["w500"], 1), round(v["tied100"], 1), evalx.fmt_diff(v["diff"])) for k, v in r.items() if isinstance(v, dict) and "w500" in v}, "| live-frozen w500", evalx.fmt_diff(r["live_minus_frozen_w500"]), "|", r.get("gate"), flush=True)
-    (registry.RESULTS / "S6" / f"scores_{a.part}.json").write_text(json.dumps(out, indent=1, default=float))
-    if a.part == "check":
+    (registry.RESULTS / "S6" / (f"scores_{a.part}.json" if V == "s6" else f"scores_{V}_{a.part}.json")).write_text(json.dumps(out, indent=1, default=float))
+    if a.part == "check" and V == "s6":
         ok = bool(out) and all(all(v["gate"].values()) for v in out.values())
         (registry.RESULTS / "S6" / "gate.json").write_text(json.dumps({"pass": ok, "per_dataset": {k: v["gate"] for k, v in out.items()}}, indent=1))
         print("S6 GATE", "PASS" if ok else "FAIL")
