@@ -1,0 +1,10 @@
+{
+ "variant": "V1u: the published v1 states with every stored extraction reply re-parsed without the parser's 5-entity cap (no LLM call); memory rebuilt from the re-parsed step rows, case variants folded as the build does (S6/scripts/s6_reparse.py)",
+ "written": "23 Dec 2026, before any V1u number; motivated by S6 loop 2 and the cap counts in S6/cap_counts.json",
+ "validation": "with the cap set back to 5 the re-parse must reproduce the stored v1 state (records and links) on at least 2 documents per dataset before any score",
+ "caveat": "prompts of later steps were built from the capped memory; only a rebuild could change that",
+ "scoring": "S1 (primary.json, unchanged), live and frozen views; also S2b and S1 + RM3 with their fixed settings",
+ "keep_rule": "as S1's: on dev, V1u S1 live above v1-state S1 live on at least two of the four datasets and not more than 0.5 below on any",
+ "test": "printed once (S1 live, S1 frozen, S2b, S1 + RM3, four datasets) only if the keep rule holds on dev",
+ "also_reported": "live minus frozen on dev (the stateful gap)"
+}
