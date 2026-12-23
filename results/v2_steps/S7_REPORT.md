@@ -39,3 +39,10 @@
 7. **Cost.** No index-time calls (all rankings exist). Reader: 13,662 test prompts (22 conditions x 621) in 62 minutes, plus 1,242 exploratory prompts, on GPUs 0-3 (TP 4); dev 5,580 + 558 prompts. No LLM call at query-time retrieval.
 
 8. **Files and command.** `bash experiments/v2_steps/S7/run_all.sh dev`, then `bash experiments/v2_steps/S7/run_rest.sh`, then `s7.py score --part test`, `s7_x.py --part dev_x|test_x`, `s7_audit.py --part dev|test`. Results: `results/v2_steps/S7/` (scores_{dev,test,dev_x,test_x}.json, note_audit_{dev,test}.json, loop.md, primary_S7.json). Contexts and answers: `/mnt/cache/taghavi/saadi_v2/S7/` (MANIFEST.md).
+
+## Second loop: the reader's distraction loss (no reader call spent)
+
+- **Loop:** 3 rounds, one idea agent and a fresh judge each round (Agent tool); full record in `S7/loop2.md`. Best judge score 7 (round 1: sentence pruning with memory names), then 5 and 4 after critique; round 3: 5.
+- **Free gate, sentence pruning (dev, `S7/prune_gate_dev.json`):** at 3K, pruning by memory names keeps the answer string in 77.8% of contexts against 86.0% for S2b plain, and does not lower the non-gold share (83.1% against 81.3%). It is no better than question terms (79.6%), and at about 1.7K no better than rank truncation (66.7% against 67.4%). The gate (within 5 points of S2b plain) failed; no reader call.
+- **Offline evidence classifier (dev, `S7/cls_gate_dev.json`, `S7/cls_gate_strict_dev.json`):** on a memory-free base, memory features add **+0.043 [+0.032, +0.054] AUC** over string features (capitalised spans), so the memory carries evidence signal that strings do not. But S2b's ranking already uses it: S2b's rank alone (AUC 0.756) matches the classifier (0.754) and keeps more full chains at 1.5K (21.9% against 17.2%). Gate failed; no reader call.
+- **Lesson:** the reader's 12-14 F1 distraction loss comes from passages that share the question's names; no name- or link-based filter separates them from the evidence without a judgement about the facts, which the rule against LLM calls at query time excludes. S7 is closed here.

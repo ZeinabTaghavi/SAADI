@@ -1078,6 +1078,23 @@
   "sentence": "The memory note passes the plan's rule on dev and holds against no note on test, with no answer leakage (1 question, scored 0), but on test it does not beat a random-record note or a question-matched CR note at 95%, so part of its gain is the note format."
  },
  {
+  "id": "S7_loop2",
+  "order": 50,
+  "step": "S7 (second loop)",
+  "change": "Reader distraction: sentence pruning with memory names (refilled to 3K; on a neighbour pool) and a chunk-level evidence classifier (memory vs string features); free gates and offline checks only",
+  "kind": "variant",
+  "vs": "S2b plain 3K / rank truncation at matched tokens (dev, no reader call)",
+  "cells": {
+   "musique_32k": "pruning: answer kept 77.8% vs 86.0% (gate failed); classifier: memory +0.043 [+0.032, +0.054] AUC over strings, full chains at 1.5K 17.2% vs 21.9% for S2b rank (gate failed)",
+   "qasper_64k": "not run",
+   "novelhopqa": "not run",
+   "live_minus_frozen": "-",
+   "calls": "0 (no reader call spent)"
+  },
+  "decision": "closed: both gates failed before any reader call",
+  "sentence": "The memory carries evidence signal that string features do not (+0.043 AUC on dev), but S2b's ranking already uses it, and no name- or link-based filter removes the look-alike passages that cost the reader 12-14 F1."
+ },
+ {
   "id": "T2_dqa",
   "order": 55,
   "step": "T2",

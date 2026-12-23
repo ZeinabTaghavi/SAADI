@@ -1,0 +1,68 @@
+{
+ "n_questions": 279,
+ "n_candidates": 8370,
+ "positives": 1257,
+ "auc": {
+  "base": 0.7632,
+  "memory": 0.7861,
+  "string": 0.7737,
+  "both": 0.7887,
+  "rank_only": 0.7561
+ },
+ "pack": {
+  "rank_1500": {
+   "answer_kept": 65.9,
+   "all_evidence": 21.9,
+   "non_gold_share": 72.1,
+   "tokens": 1465
+  },
+  "memory_1500": {
+   "answer_kept": 69.2,
+   "all_evidence": 22.2,
+   "non_gold_share": 71.4,
+   "tokens": 1464
+  },
+  "string_1500": {
+   "answer_kept": 65.9,
+   "all_evidence": 20.4,
+   "non_gold_share": 71.7,
+   "tokens": 1464
+  },
+  "both_1500": {
+   "answer_kept": 66.3,
+   "all_evidence": 22.2,
+   "non_gold_share": 71.2,
+   "tokens": 1466
+  },
+  "rank_3000": {
+   "answer_kept": 85.3,
+   "all_evidence": 42.3,
+   "non_gold_share": 81.2,
+   "tokens": 2958
+  },
+  "memory_3000": {
+   "answer_kept": 84.9,
+   "all_evidence": 41.6,
+   "non_gold_share": 81.2,
+   "tokens": 2961
+  },
+  "string_3000": {
+   "answer_kept": 85.3,
+   "all_evidence": 40.5,
+   "non_gold_share": 81.2,
+   "tokens": 2956
+  },
+  "both_3000": {
+   "answer_kept": 85.7,
+   "all_evidence": 41.6,
+   "non_gold_share": 81.1,
+   "tokens": 2961
+  }
+ },
+ "gate": {
+  "auc_memory_minus_string": 0.0124,
+  "answer_kept_memory_minus_rank_1500": 3.3,
+  "non_gold_share_memory_minus_rank_1500": -0.7,
+  "pass": false
+ }
+}

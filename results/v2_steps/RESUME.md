@@ -19,8 +19,8 @@ The session ended on 22 Dec and restarted on 23 Dec at 22:00; the hourly check c
 7. Done (`S7_REPORT.md`): C2 +2.25 F1 confirmed; C1 n.s.; note +2.0 on test, not separated from a placebo; S6 non-inferior at the reader.
 
 ## Next action
-- S7 second loop (reader-side distraction: the largest remaining loss, 12-14 F1). Improvement loop (idea agent, fresh judge), dev only first; pre-register before any test print. Write `results/v2_steps/S7/loop2.md`.
-- Then: final SUMMARY.md, mark Zeinab's 21 Dec entry done.
+- None queued. S7 second loop closed (negative, no reader call; `results/v2_steps/S7/loop2.md`). All targets done; final summary in `SUMMARY.md`.
+- Open for Zeinab: the human audit sheets `results/v2_steps/S5/audit_100.md` and `results/v2_steps/S3/alias_check_50.md`.
 
 ## Rebuild budget
 4 rebuilds on GPUs 0-3. Used: 2 (DetectiveQA dev gate; S6 test build, after its check passed). Not spent: DetectiveQA test (gate failed), S5 probe rebuild (decided against).

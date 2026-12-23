@@ -43,3 +43,24 @@ Agents: a Claude idea agent and a fresh Claude judge agent each round (Agent too
   | S2b nb 3K / nb pruned memory / nb pruned random | 2,925 / 2,995 / 2,995 | 88.2% / 80.6% / 74.6% | 95.2% / 73.0% / 64.0% | 63.7% / 82.9% / 85.0% |
 
   - **Gate failed** (pre-set: pruned memory arm within 5 points of S2b plain's answer retention; it is 8.2 points below). Pruning does not even lower the non-gold share (83.1% against 81.3%): the refill from a deeper pool brings back as many distractor words as it removes. At matched short length, memory pruning is no better than rank truncation (66.7% against 67.4%). The memory keep-set is not better than question terms (77.8% against 79.6%). No reader call spent on A or B.
+
+## Round 3
+- **Idea agent:** no context-only idea is worth a reader run. Lessons from the gate: (1) MuSiQue's distractors share the question's names, so name matching marks distractors and evidence alike; (2) the round-2 free-check gap (memory names 67.9% vs question terms 55.4%) was mostly a keep-rate effect; (3) the share of off-topic words is not what costs F1 (neighbours cut it from 81% to 64% for +0.9 F1); (4) shorter contexts lose evidence faster than distractors. Optional offline check: a chunk-level evidence classifier (memory vs string features), reader run only if memory AUC >= string + 0.03, answer kept at 1.5K >= rank truncation + 5, non-gold share <= truncation - 10.
+- **Offline check as proposed (run before the judge's answer; `S7/cls_gate_dev.json`):** out-of-fold AUC base 0.763, string 0.774, memory 0.786, both 0.789, rank only 0.756. At 1.5K: answer kept rank 65.9%, memory 69.2%, string 65.9%; all evidence 21.9 / 22.2 / 20.4%; non-gold share 72.1 / 71.4 / 71.7%. **Gate failed** (AUC +0.012, answer +3.3, non-gold -0.7).
+- **Judge (fresh):** 5. Must-fix: make the comparison incremental (string vs string + memory) with a memory-free base (rank and score from plain BM25, not S2b's BM25F), leave-one-document-out, C = 1, bootstrap CI over questions, gate on the CI lower bound; replace answer retention with full-chain recall (all evidence in context) at 1.5K against rank truncation at matched tokens; non-gold share secondary.
+- **Strict check, thresholds fixed here before running:** reader run only if (i) the AUC gain of string + memory over string has a 95% bootstrap lower bound (questions resampled, 2,000 draws, seed 42) above 0, and (ii) full-chain recall at 1.5K with string + memory is at least 5 points above S2b rank truncation at matched tokens.
+- **Strict check result (`S7/cls_gate_strict_dev.json`):** AUC with a memory-free base (plain BM25 rank, question-term overlap): base 0.690, string 0.711, memory 0.749, string + memory 0.754; S2b's own rank alone 0.756. **Memory features add +0.043 [+0.032, +0.054] AUC over string features.** Full-chain recall at 1.5K: S2b rank truncation 21.9%, classifier (string + memory) 17.2%, string only 12.2%. **Gate failed** on (ii) (-4.7 points). No reader call.
+
+## Decision and lesson
+- **Loop table:**
+
+  | Idea | Round 1 | Round 2 | Round 3 | Decision | Result |
+  |---|---|---|---|---|---|
+  | Sentence pruning with memory names, refill (A) | 7 | 5 | - | free gate run; failed | answer retention -8.2 vs S2b plain; non-gold share not lowered; no reader call |
+  | Pruning on a neighbour pool (B) | (with A) | 4 | - | free gate run; failed | answer retention 80.6% vs 88.2% for S2b nb |
+  | Record-connected chunks | 5 | - | - | dropped (rank truncation in disguise, sparse graph) | - |
+  | Evidence classifier (memory vs string features) | 5 | - | 5 | offline check, both versions; failed | memory adds +0.043 AUC over strings, but S2b's rank already matches the classifier, and loses no full-chain recall to it |
+  | Order only | 3 | - | - | dropped (below the noise) | - |
+
+- **Dev variants tried for this loop:** 0 reader conditions; 2 free gates (12 packed arms) and 2 offline classifier checks.
+- **Lesson:** the memory carries evidence signal that string features do not (+0.043 AUC), but S2b's ranking already uses it; on MuSiQue the remaining distraction comes from look-alike passages that share the question's names, and no name- or link-based filter separates them from the evidence. Reducing that loss needs a judgement about which facts answer the question, which our no-LLM-at-query-time rule excludes.
