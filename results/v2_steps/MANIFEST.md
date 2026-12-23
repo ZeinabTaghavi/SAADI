@@ -41,3 +41,8 @@ One line each: path, size, checksum (sha256; a directory: sha256 over its sorted
 | /mnt/cache/taghavi/saadi_v2/states/s6u_musique_32k_check | 0.3 MB | d6049affc04d5ce184a6d89612b89c7b9500a89ba807002e7fd9d177a863da90 | `python experiments/v2_steps/S6/scripts/s6_map.py --part check --reparse 1000` |
 | /mnt/cache/taghavi/saadi_v2/states/s6u_qasper_64k | 3.2 MB | 3594922bd8d2a3262dea6d21081fac78f13582b57d54b4e8ac4567f4f8e0a6e0 | `python experiments/v2_steps/S6/scripts/s6_map.py --part test --reparse 1000` |
 | /mnt/cache/taghavi/saadi_v2/states/s6u_qasper_64k_check | 0.4 MB | 22061d008f5506d2c1d3428d2f10ecedbf8d72bc51f8d76887cac2ce694c9d68 | `python experiments/v2_steps/S6/scripts/s6_map.py --part check --reparse 1000` |
+| /mnt/cache/taghavi/saadi_v2/states/v1u_musique_32k | 11.5 MB | 087b243cdf54d6479933f2ba9f1c609a5b4a9ffacc0f8491a04447cfed8d6b39 | `python experiments/v2_steps/V1u/scripts/v1u.py extract --ds musique_32k` |
+| /mnt/cache/taghavi/saadi_v2/states/v1u_qasper_64k | 9.2 MB | 3f30d5b5e4300e65387c03e1c076f04054dd72caecd695fe53de690cc92ca9f4 | `python experiments/v2_steps/V1u/scripts/v1u.py extract --ds qasper_64k` |
+| /mnt/cache/taghavi/saadi_v2/states/v1u_novelhopqa | 10.6 MB | 9692dd0513ad71cc36be84cb282da8dbde09fb4a2beac1629b1da10e4954a304 | `python experiments/v2_steps/V1u/scripts/v1u.py extract --ds novelhopqa` |
+| /mnt/cache/taghavi/saadi_v2/states/v1u_loogle | 6.5 MB | 9b334d6c0ad0b6a4bdf4400d287b90ada54e7a0a5102fa424dee8bea026ece97 | `python experiments/v2_steps/V1u/scripts/v1u.py extract --ds loogle` |
+| /mnt/cache/taghavi/saadi_v2/runs/V1u | 3.3 MB | 4436f2a164da1d44124d6725ab0f1c84963b2cda13c3cc6a98cf52892734e307 | `python experiments/v2_steps/V1u/scripts/v1u_score.py --part test` |

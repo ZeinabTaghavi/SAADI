@@ -44,6 +44,24 @@
   "sentence": "Linking chunks to every record named in them (no LLM) adds up to 2.6 times the links; it helps MuSiQue-32K slightly on dev (+0.7) but dilutes QASPER-64K (-1.7), so cross-chunk inheritance by name alone is not a usable memory benefit."
  },
  {
+  "id": "V1u",
+  "order": 14,
+  "step": "V1u (variant)",
+  "change": "v1 states with every stored reply re-parsed without the parser's 5-entity cap (no LLM call); S1 scoring",
+  "kind": "variant",
+  "vs": "v1 state, same scoring (S1 live)",
+  "cells": {
+   "musique_32k": "82.6 (+0.6 [+0.0, +1.5])",
+   "qasper_64k": "27.3 (-0.6 [-1.4, +0.0])",
+   "novelhopqa": "21.2 (+0.0 [-0.6, +0.6])",
+   "loogle": "96.9 (+0.1 [-0.3, +0.5])",
+   "live_minus_frozen": "M -0.5 / Q -0.1 / N -0.2 / L +0.1 (v1: -0.5 / +0.2 / -0.7 / +0.0)",
+   "calls": "0"
+  },
+  "decision": "dev keep rule passed inside the noise; test null (LooGLE 96.9, +0.1 [-0.3, +0.5]); not adopted",
+  "sentence": "The published parser kept only 5 entities per reply (cutting 21-32% of v1's replies, 82% on LooGLE); re-parsing without the cap adds 13-151% links but moves test HR@10 by under 1 point and leaves live minus frozen at about 0, so the cap is not why the state is invisible on real data."
+ },
+ {
   "id": "S0_p1b",
   "order": 20,
   "step": "S0",
