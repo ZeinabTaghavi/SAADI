@@ -1,6 +1,6 @@
 # SAADI v2: run report
 
-Updated 23 Dec 2026, 22:31 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
+Updated 23 Dec 2026, 23:38 (server time). Plan: the Google Doc "SAADI V2". This file replaces the plan document's "Progress log" and "Results table" sections during the run; it is rebuilt from the step files after every step.
 
 Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table](#results-table) · [Step reports](#step-reports)
 
@@ -12,6 +12,7 @@ Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table
 - **Scoring helps, and it is the only real-data gain.** Scoring each word against the chunk and its linked records (S1) gives +3.5 HR@10 on MuSiQue-32K test over v1. With RM3 it reaches 82.6 / 29.6 / 21.2 (MuSiQue-32K / QASPER-64K / NovelHopQA).
 - **No v2 setting beats Contextual Retrieval once both use RM3.** S1 + RM3 minus CR + RM3 is +0.3 / +0.0 / -1.3, all intervals across zero. Within margins fixed on dev it is non-inferior to CR + RM3, but that result is exploratory.
 - **The memory's state does not show on real data.** Live minus frozen records is about 0 on every benchmark. An oracle bound shows it cannot be larger than about +1 there. On DetectiveQA, a real corpus built around late reveals, the gain is +0.1 with an oracle of +2.2. The stateful mechanism is real only where the query uses a name the text gives the passage later: on the bridge probe the hop reaches 42%, against 3% with frozen records.
+- **At the reader, the memory ranking helps when chunks are shown as ranked.** Given the same 3,000 tokens on MuSiQue-32K, S2b gives the reader +2.25 F1 over CR (Holm p 0.006, pre-registered). With neighbouring chunks added, the gap shrinks to +0.85 and is not significant.
 - **The reviewers' conclusion holds, now measured.** We say it plainly: the memory matches CR on real benchmarks, and its distinctive advantage is shown only on controlled data.
 
 **What each step showed.**
@@ -27,10 +28,17 @@ Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table
   - probe recall 24-26% against 70%, partly a passage bug (fixed: 42 of 50 pairs now carry their evidence);
   - real-pair precision about 0.73 (provisional labels).
   - S5's rebuild was not spent. An offline merge test on the NovelHopQA dev books shows that merges do not help retrieval on real novels: SAME merges (provisional labels) -0.7, no better than a matched DIFFERENT placebo (identity value -0.4 [-1.5, +0.4]). The merges join main-character hub records whose names the questions already use.
-- **S6 (500-token windows).** Cheap but worse: 18% of v1's calls and 20% of its input, about half of CR's cost at cached prices (break-even at 15-20K-token documents). But HR@10 falls by 5.0 / 3.1 against the v1 state, and S6 + RM3 is not non-inferior to CR + RM3 (pre-registered test). The model names a third as many entities per token in a window, so 16% of gold chunks link to no record.
+- **S6 (500-token windows).** Cheap but worse: 18% of v1's calls and 20% of its input, about half of CR's cost at cached prices (break-even at 15-20K-token documents). But HR@10 falls by 5.0 / 3.1 against the v1 state, and S6 + RM3 is not non-inferior to CR + RM3 (pre-registered test).
+  - **Parser cap (found in the second loop):** the published parser keeps only the first 5 entities per reply, and it cut 1,982 of 2,128 window replies. Re-parsing the stored replies without the cap (zero calls) recovers +1.3 / +0.7; S6u is still -3.7 / -2.4, so S6 stays dropped. The same cap is in every published 500-token state (NovelHopQA, LooGLE).
+  - At the reader, S6 is non-inferior to CR (+2.06 F1, lower bound +0.89, pre-registered).
+- **String links (S6 loop idea, on the v1 states).** Linking each chunk to every record named in it: dev +0.7 / -1.7 / +0.2 / +0.0; not kept.
+- **S7 (what the reader receives, MuSiQue-32K, F1).** C2 (plain) +2.25 [+0.81, +3.76] over CR, confirmed; C1 (with neighbours) +0.85, C3 (vs CR + RM3) +0.47, C4 (vs S1) -0.61, none significant. The memory note: dev +3.2, test +2.0 [+0.3, +3.9], no answer leakage; but on test it is not separated from a placebo note (+1.2) or a question-matched CR note (+1.6). The largest reader loss is distraction: gold chunks padded to 3,000 tokens lose 12-14 F1.
 
-**Rebuilds used:** 1 of 4 (DetectiveQA dev gate), plus S6's test build if its check passes.
-**Next with another day:** *(to be written)*.
+**Rebuilds used:** 2 of 4 (DetectiveQA dev gate; S6 test build). S5's rebuild and S6's limits-stating prompt rebuild were not spent.
+
+**Best rows.** Retrieval: S1 + RM3 + S2b on MuSiQue-32K test, 83.4 HR@10 (not adopted: QASPER dev -1.0); adopted: S1 + RM3, 82.6 / 29.6 / 21.2. Reader: S2b note, 27.2 F1 on MuSiQue-32K test (CR nb 24.3).
+
+**Next with another day.** The parser cap also cut v1's own replies: 26% / 21% of replies on MuSiQue-32K / QASPER-64K (18% / 12% of entities lost), 32% on NovelHopQA and 82% on LooGLE (60% of entities lost). Re-parsing the stored v1 replies without the cap costs no calls (being run on dev, V1u); a clean rebuild with no cap would also fix the prompts, which were built from the capped memory. At the reader, the distraction loss (12-14 F1) is larger than any retrieval gap; a reader-side filter that keeps only units whose memory records match the question is the next S7 variant.
 
 ## Progress log
 
@@ -71,6 +79,8 @@ Contents: [Summary](#summary) · [Progress log](#progress-log) · [Results table
 | 23 Dec 2026, 22:13 | S7 dev | Read | Dev, MuSiQue-32K, reader F1 at 3K tokens: S2b with neighbours 29.1, CR 29.3 (primary -0.2 [-2.8, +2.2]): the memory's coverage edge (48.7% vs 41.9% all evidence in context) does not become F1. The memory note passes the plan's keep rule: +3.2 [+1.8, +4.8] (CR's context as the note: -2.6). Leakage audit: no question has its answer only in a note; the gain sits on questions whose answer is already in a shown chunk. Exploratory controls added after dev (question-matched CR note, random-record memory note) run on dev and test with the test run. | S7 test (running). |
 | 23 Dec 2026, 22:30 | S6 second loop | Done | Idea agent found (and I verified) that the published parser keeps only 5 entities per reply: 1,982 of 2,128 S6 window replies were cut, 19,575 names written, 10,428 kept. Re-parsing the stored replies without the cap (S6u, zero calls, pre-registered, validated to reproduce S6 at cap 5): test S1 78.3 / 25.5, i.e. -3.7 / -2.4 against v1 (S6: -5.0 / -3.1). Still dropped on MuSiQue-32K. The cap also applies to the published 500-token states (NovelHopQA, LooGLE, DetectiveQA). | S7 test (running); string links on the v1 dev states. |
 | 23 Dec 2026, 22:31 | S1 + string links (dev) | Not kept | Linking each chunk to every record whose name or alias it contains (no LLM; rule pre-registered in S1/primary_S1s.json): dev +0.7 MuSiQue-32K, -1.7 QASPER-64K (links more than double), +0.2 NovelHopQA, +0.0 LooGLE. Fails the keep rule; no test print. | S7 test. |
+| 23 Dec 2026, 23:38 | S7 | Done | Test printed once (MuSiQue-32K, 621 questions, reader F1, pre-registered): C2 plain S2b - CR **+2.25 [+0.81, +3.76], Holm p 0.006**; C1 with neighbours +0.85 (n.s.); C3 vs CR + RM3 +0.47; C4 vs S1 -0.61. S6 non-inferior to CR at the reader (+2.06, lower bound +0.89). Memory note: test +2.0 [+0.3, +3.9] (dev +3.2, kept), no leakage, but not separated from a placebo note (+1.2) or a question-matched CR note (+1.6). Gold padded to 3K loses 12-14 F1. | V1u: v1 states re-parsed without the cap (dev). |
+| 23 Dec 2026, 23:38 | Parser cap in v1 | Measured | The 5-entity cap also cut v1's replies: MuSiQue-32K 26% of replies (18% of entities), QASPER-64K 21% (12%), NovelHopQA 32% (18%), LooGLE 82% (60%). Counts in S6/cap_counts.json. Decision: re-parse the stored v1 replies without the cap (zero calls) and score S1 on dev first (V1u), because it is free and could move every row. | V1u dev. |
 
 ## Results table
 
@@ -103,6 +113,8 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 | S5 | Identity check at index time (pending links + short check); offline merge test on NovelHopQA dev (7 books) | no merge (A0, same code) |  |  |  |  |  | dev merge test (labels provisional): check-YES merges +0.0 [-0.6, +0.6]; label-SAME merges -0.7 [-1.5, +0.4]; identity value (SAME - matched DIFFERENT placebo) -0.4 [-1.5, +0.4] | check: about 0.7 short calls per candidate record (5,248 on 7 dev books) | dropped: both plan gates failed (probe recall 24-26% < 70%); no probe rebuild spent |
 | S6 | Extractor reads 500-token windows, retrieval stays at 100-token chunks (records mapped by offsets); S1 scoring | v1 state, same scoring (tied 100) | 77.0 (**-5.0 [-8.5, -1.4]**) | 24.8 (**-3.1 [-5.3, -1.2]**) | not built |  |  | M +0.3 [+0.0, +0.8] / Q -0.4 [-1.0, +0.1] | 0.18 of v1's calls, 0.20 of its input; relative cost to CR 0.46 (M) / 0.21 (Q) at cached input 0.1x | dropped (keep rule: drop < 3; S6 + RM3 not non-inferior to CR + RM3) |
 | S6 (variant) | S6 with the stored window replies re-parsed without the parser's 5-entity cap (no LLM call) | v1 state, same scoring (tied 100) | 78.3 (**-3.7 [-7.0, -0.2]**) | 25.5 (**-2.4 [-4.5, -0.3]**) | not built |  |  | M +0.5 [+0.0, +1.1] / Q +0.3 [-0.2, +0.9] | same as S6 | dropped (MuSiQue-32K drop 3.7 >= 3); recovers a quarter to a third of S6's loss |
+| S7 | What the reader receives (MuSiQue-32K, reader F1 at 3,000 tokens): S2b ranking vs CR, plain and with neighbours; pre-registered contrasts C1-C4 (Holm) | CR with the same packaging (reader F1, not HR@10) | C1 nb +0.85 [-0.71, +2.41] (Holm p 0.84); **C2 plain +2.25 [+0.81, +3.76] (Holm p 0.006)**; C3 vs CR + RM3 +0.47; C4 vs S1 -0.61 | not run | not run |  |  | - | 0 index-time; 14,904 reader prompts on test | C2 confirmed, C1 not; plain stays the default; S6 non-inferior to CR at the reader (+2.06, lower bound +0.89) |
+| S7 (variant) | One-line memory note per context unit (plan), with CR context as its control and two exploratory controls (placebo note, question-matched CR note) | S2b nb without the note (reader F1) | dev **+3.2 [+1.8, +4.8]**; test **+2.0 [+0.3, +3.9]**; vs placebo +1.2 [-0.7, +3.2]; vs question-matched CR note +1.6 [-0.3, +3.7] | not run | not run |  |  | - | 0 (notes from existing records; 206 tokens per context) | kept by the plan's dev rule; on test not separated from a placebo note |
 | T2 | Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels) | S1 frozen (same build) |  |  |  |  |  | DetectiveQA dev clue recall@10: live - frozen +0.1 [-1.4, +2.1]; oracle - frozen +2.2 [+0.2, +5.0] | 1 build of 1,048 chunks (dev only) | gate failed (oracle +2.2 < +3.0); no test build |
 | T3 (target 3, variant) | S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking) | S1 + RM3 (control) | 83.4 (+0.8 [-0.3, +2.0]) | 29.1 (-0.5 [-1.7, +0.4]) | 21.4 (+0.2 [-0.7, +1.2]) |  | not run | not run (query-time stack; hop part as S2b) | same as v1 (query time only) | not adopted on dev (QASPER dev -1.0 [-2.7, +0.3] vs S1 + RM3, under the -1.0 margin); test printed once |
 | T6 | S1 + RM3 against CR + RM3 (memory against CR, both with RM3) | CR + RM3 (control) | 82.6 (+0.3 [-2.4, +2.8]) | 29.6 (+0.0 [-2.1, +2.1]) | 21.2 (-1.3 [-3.7, +1.2]) |  |  |  |  | tie: no dataset ahead |
@@ -135,6 +147,8 @@ Rendered from table_rows.json by experiments/v2_steps/common/v2/table.py; do not
 - **S5, Identity check at index time (pending links + short check); offline merge test on NovelHopQA dev (7 books).** A short identity check cannot reach the plan's gate (probe recall 26%, real precision about 0.7), and on real novels even merges a stronger model calls correct do not help retrieval (-0.7 on dev, no better than a matched placebo), because they join main-character hub records whose names the questions already use.
 - **S6, Extractor reads 500-token windows, retrieval stays at 100-token chunks (records mapped by offsets); S1 scoring.** Reading 500-token windows cuts calls to 18% and input to 20% of v1 (about half of CR's cost at cached prices), but the model names about a third as many entities per token, so 16% of gold chunks link to no record and HR@10 falls by 5.0 (MuSiQue-32K) and 3.1 (QASPER-64K).
 - **S6 (variant), S6 with the stored window replies re-parsed without the parser's 5-entity cap (no LLM call).** The published parser kept only the first 5 entities of each reply, which cut 1,982 of 2,128 window replies; re-parsing the stored replies without the cap (zero calls) recovers +1.3 / +0.7 HR@10 over S6, but the window build stays 3.7 / 2.4 below the 100-token build.
+- **S7, What the reader receives (MuSiQue-32K, reader F1 at 3,000 tokens): S2b ranking vs CR, plain and with neighbours; pre-registered contrasts C1-C4 (Holm).** Given the same 3,000 tokens, the memory ranking gives the reader +2.25 F1 over CR when chunks are shown as ranked (all evidence in context for 44.9% vs 33.2% of questions), but adding neighbours closes the gap (+0.85, n.s.); the larger loss is distraction: gold chunks padded to 3,000 tokens lose 12-14 F1.
+- **S7 (variant), One-line memory note per context unit (plan), with CR context as its control and two exploratory controls (placebo note, question-matched CR note).** The memory note passes the plan's rule on dev and holds against no note on test, with no answer leakage (1 question, scored 0), but on test it does not beat a random-record note or a question-matched CR note at 95%, so part of its gain is the note format.
 - **T2, Real reveal corpus: DetectiveQA clue retrieval (dev gate, 8 novels).** On DetectiveQA, where clues come at 32% of a novel and the answer at 83%, the live memory finds clue chunks no better than frozen records (+0.1); even the oracle bound is +2.2, because what the memory learns late enters as generic words (kill, motive, theft) that the questions use but BM25 weights low.
 - **T3 (target 3, variant), S1 + RM3 + gated hop (S2b) in one query (RM3 from the plain S1 ranking).** Target 3: the hop and RM3 were stacked in one query. On test it gives the best MuSiQue-32K so far (83.4, +0.8 over S1 + RM3, +5.0 over v1) and is 0.5 below S1 + RM3 on QASPER-64K [-1.7, +0.4]; on dev it missed the QASPER no-harm margin, so it is not adopted. Memory feedback (records of the top 10 as feedback) and a specificity-gated hop were dropped on dev.
 - **T6, S1 + RM3 against CR + RM3 (memory against CR, both with RM3).** With RM3 on both sides, the memory ties Contextual Retrieval on every dataset (MuSiQue-32K +0.3, QASPER-64K +0.0, NovelHopQA -1.3, all intervals across 0); the two miss different questions (the union of hits is +3.9 and +2.9 above the BM25 + RM3 union control), but no tested fusion turns that into a gain.
@@ -559,6 +573,50 @@ Source: [S6_REPORT.md](S6_REPORT.md)
   - Chunk links rise from 21,092 to 33,597 (MuSiQue-32K; v1 43,743) and from 21,951 to 29,661 (QASPER-64K; v1 45,070). Cost is unchanged.
 - **Decision:** still dropped by the keep rule on MuSiQue-32K (S1 -3.7 >= 3). QASPER-64K passes (-2.4). Removing the cap recovers a quarter to a third of the loss at zero calls. The rest comes from the model naming fewer entities per token in a window, and from prompts that were built from the capped memory.
 - **Wider consequence:** the same cap applies to every published state built with 500-token chunks (NovelHopQA, LooGLE, and the DetectiveQA dev build of target 2). It is part of the published v1 profile, which is not edited; it is reported here as a finding.
+
+### S7 report: what the reader receives (target 7)
+
+Source: [S7_REPORT.md](S7_REPORT.md)
+
+1. **What changed.** Retrieval stays fixed; S7 changes only what the reader gets. On MuSiQue-32K (dev 279, test 621 questions), one reader (Qwen3-30B-A3B-Instruct-2507, greedy, seed 42, 64 tokens, the C5 prompt, SQuAD F1) receives contexts packed from each system's ranking at 3,000 tokens (and 1,000 as a control): ranked chunks as raw text ("plain"), or each chunk with its previous and next chunk ("nb"), or nb plus a one-line memory note per unit ("note", plan). The design came from a 3-round idea/judge loop (`S7/loop.md`, fresh Claude judge each round; best score 7) and was pre-registered in `S7/primary_S7.json` (sha 3585c864) before any reader call.
+
+2. **Expected movement (written before the runs, from `primary_S7.json`).** C1 (S2b nb - CR nb): +1 to +2 F1. C2 (plain): +2 to +4. C3 (vs CR + RM3): 0 to +1.5. C4 (S2b vs S1, hop isolation): about 0. S6 within 1 F1 of CR: uncertain. Gold - top 10 on the all-gold subset: +10 to +15; gold + neighbours vs gold: about 0. Memory note: 0 to +1, likely dropped.
+
+3. **Setup.** Rankings: S2b, S1, CR, CR + RM3 (T6 code), BM25, and S6 (test only, cost-matched cheap build). Same packer and token budget for every arm; an audit asserts that every non-note context is raw chunk text. Statistics: document bootstrap (10,000, seed 42), Holm over C1-C4, McNemar on coverage (all evidence in context). Note rule (plan, dev): keep the note only if note - no note >= +1 F1 with the interval above zero; CR's context as the note is its control. Variants tried on dev for this target: 2 packagings (plain, nb), 2 budgets, 2 notes, plus 2 exploratory note controls added after the dev results (placebo note from random records of the same document; CR note matched to the question).
+
+4. **Result (F1, test printed once; dev in brackets).**
+
+   | Contrast | Test | Dev | Coverage (test, all evidence in context) |
+   |---|---|---|---|
+   | **C1** S2b nb - CR nb (primary) | +0.85 [-0.71, +2.41], Holm p 0.84 | -0.19 | 51.7 vs 45.9, McNemar 60 vs 24, p < 0.001 |
+   | **C2** S2b plain - CR plain | **+2.25 [+0.81, +3.76], Holm p 0.006** | +2.70 | 44.9 vs 33.2, 94 vs 21, p < 0.001 |
+   | C3 S2b nb - CR + RM3 nb | +0.47 [-1.31, +2.23], Holm p 0.84 | +1.29 | 51.7 vs 48.6, 54 vs 35, p 0.06 |
+   | C4 S2b nb - S1 nb | -0.61 [-1.85, +0.63], Holm p 0.84 | -1.49 | 51.7 vs 50.4 |
+   | S6 nb - CR nb (non-inferiority, margin -1) | +2.06 [+0.68, +3.52]; one-sided lower bound +0.89: **non-inferior** | (no dev build) | 47.0 vs 45.9 |
+   | Memory note: S2b note - S2b nb | **+2.0 [+0.3, +3.9]** | **+3.2 [+1.8, +4.8]** (kept by the plan rule) | same chunks |
+   | CR note - CR nb (control) | +1.4 [-0.5, +3.2] | -2.6 | same chunks |
+   | S2b note - CR note | +1.5 [-0.3, +3.6] | +5.7 | |
+   | *Exploratory:* placebo note - S2b nb | +0.8 [-0.8, +2.2] | +0.4 | same chunks |
+   | *Exploratory:* S2b note - placebo note | +1.2 [-0.7, +3.2] | +2.9 [+0.0, +6.1] | |
+   | *Exploratory:* question-matched CR note - CR nb | +1.2 [-0.3, +2.7] | +0.6 | |
+   | *Exploratory:* S2b note - question-matched CR note | +1.6 [-0.3, +3.7] | +2.5 [-0.1, +5.0] | |
+
+   - **Reader ceiling (test):** gold chunks alone 39.0 F1; all of S2b's top 10 24.7. On the 98 questions with all gold in S2b's top 10: gold 55.4 vs top 10 43.7 (+11.7 [+6.2, +17.2]). Gold + neighbours vs gold: **-6.2 [-8.5, -3.9]** (expected about 0). Gold padded to 3,000 tokens with S2b's or CR's top non-gold chunks: 26.7 / 25.3, i.e. 12-14 F1 below gold alone, with all evidence present.
+   - **Neighbours:** help BM25 (+1.8 [+0.4, +3.3]), not S2b (-0.3) or CR (+1.1, n.s.).
+   - **By hops (C1):** 2-hop -0.1, 3-hop +1.2, 4-hop +1.4.
+   - **Note audit (test, same code as dev):** 1 question has its answer in a note but in no shown chunk, and the note arm scored 0 on it. The note gain is on questions whose answer is in a shown chunk (+2.4, n 544). Memory notes are 206 tokens per context, CR notes 634.
+
+5. **Reading.**
+   - The memory ranking gives the reader better input than CR when chunks are shown as ranked (C2, +2.25 F1, Holm-significant, with all evidence in context for 44.9% of questions against 33.2%). Adding neighbours closes most of the coverage gap, and the F1 gap shrinks to +0.85, not significant. The hop adds nothing over S1 at the reader (C4).
+   - The memory note passes the plan's dev rule and holds on test against no note (+2.0, interval above zero). On test it is not shown to beat a placebo note (+1.2) or a question-matched CR note (+1.6); half of its gain could come from the note format itself. The claim "the memory's content helps the reader" is therefore not supported at 95% on test.
+   - The main reader loss is distraction, not retrieval: with all evidence present, 3,000 tokens of padding cost 12-14 F1, and even the gold chunks' own neighbours cost 6.
+   - S6 (18% of v1's calls) is non-inferior to CR at the reader, and its interval is above zero. Superiority was not pre-registered, and S6 is 4.7 HR@10 below CR at retrieval, so this is reported as non-inferiority only.
+
+6. **Decision.** Packaging: plain remains the default for S2b (nb gives no gain for S2b). The memory note is **kept** by the plan's dev rule, reported with its test result and the two exploratory controls that do not separate it from a placebo. C2 is the one significant reader result for the memory over CR.
+
+7. **Cost.** No index-time calls (all rankings exist). Reader: 13,662 test prompts (22 conditions x 621) in 62 minutes, plus 1,242 exploratory prompts, on GPUs 0-3 (TP 4); dev 5,580 + 558 prompts. No LLM call at query-time retrieval.
+
+8. **Files and command.** `bash experiments/v2_steps/S7/run_all.sh dev`, then `bash experiments/v2_steps/S7/run_rest.sh`, then `s7.py score --part test`, `s7_x.py --part dev_x|test_x`, `s7_audit.py --part dev|test`. Results: `results/v2_steps/S7/` (scores_{dev,test,dev_x,test_x}.json, note_audit_{dev,test}.json, loop.md, primary_S7.json). Contexts and answers: `/mnt/cache/taghavi/saadi_v2/S7/` (MANIFEST.md).
 
 ### Target 2 report: the stateful gap on real data
 

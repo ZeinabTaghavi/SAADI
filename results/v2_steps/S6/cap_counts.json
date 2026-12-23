@@ -1,0 +1,64 @@
+{
+ "note": "published parser cap: max_entities 5 per reply (core/validation.coerce_entity_records); counted by experiments/v2_steps/S6/scripts/cap_count.py, no LLM call",
+ "v1": [
+  {
+   "label": "v1 musique_32k",
+   "index": "/mnt/data/zeinab/SAADI/outputs/musique_ablation/32K_expansion/100_tokens/llm_cache/musique/hierarchical/branching_factor_5/chunk_100/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/index.json",
+   "docs": 45,
+   "replies": 17102,
+   "replies_without_raw_text": 0,
+   "replies_over_cap": 4398,
+   "share_over_cap": 0.257,
+   "entities_written": 77455,
+   "entities_kept": 63782
+  },
+  {
+   "label": "v1 qasper_64k",
+   "index": "/mnt/data/zeinab/SAADI/outputs/qasper_ablation/64K_expansion/100_tokens/llm_cache/qasper/hierarchical/branching_factor_5/chunk_100/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/index.json",
+   "docs": 23,
+   "replies": 17159,
+   "replies_without_raw_text": 0,
+   "replies_over_cap": 3538,
+   "share_over_cap": 0.206,
+   "entities_written": 74936,
+   "entities_kept": 66008
+  },
+  {
+   "label": "v1 novelhopqa",
+   "index": "/mnt/data/zeinab/SAADI/outputs/novelhopqa_ablation/500_tokens/llm_cache/novelhopqa/hierarchical/branching_factor_5/chunk_500/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/index.json",
+   "docs": 18,
+   "replies": 7736,
+   "replies_without_raw_text": 0,
+   "replies_over_cap": 2450,
+   "share_over_cap": 0.317,
+   "entities_written": 39696,
+   "entities_kept": 32570
+  },
+  {
+   "label": "v1 loogle",
+   "index": "/mnt/data/zeinab/SAADI/outputs/loogle_ablation/500_tokens/llm_cache/loogle/hierarchical/branching_factor_5/chunk_500/AE_5_2_3/Qwen3-30B-A3B-Instruct-2507/AEWord/index.json",
+   "docs": 105,
+   "replies": 3346,
+   "replies_without_raw_text": 0,
+   "replies_over_cap": 2747,
+   "share_over_cap": 0.821,
+   "entities_written": 39601,
+   "entities_kept": 15775
+  }
+ ],
+ "s6": [
+  {
+   "label": "S6 musique_32k test windows",
+   "replies": 2128,
+   "replies_over_cap": 1982,
+   "share_over_cap": 0.931,
+   "entities_written": 19575,
+   "entities_kept": 10428
+  },
+  {
+   "label": "S6 qasper_64k test windows",
+   "entities_written": 15697,
+   "entities_kept": 10071
+  }
+ ]
+}

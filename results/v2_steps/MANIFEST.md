@@ -30,3 +30,14 @@ One line each: path, size, checksum (sha256; a directory: sha256 over its sorted
 | /mnt/cache/taghavi/saadi_v2/states/probe_v1 | 3.7 MB | 692fdd24c233e70c884063047a53ba341d774553cc20c7dcd0d3b19521b5422b | `bash experiments/v2_steps/S0/run_all.sh (extract --state probe_v1)` |
 | /mnt/cache/taghavi/saadi_v2/states/qasper_64k | 8.5 MB | 309eb0b6715ebe6f9d71db539c2319096774d44edeac08a0863cd9c62a688e1a | `bash experiments/v2_steps/S0/run_all.sh (extract --state qasper_64k)` |
 | /mnt/cache/taghavi/saadi_v2/venv | 9.2 GB | f3a30014cc2bbdb63c3ad22fa28a52ce78eabe6cec16aac7b3ded828406f40c8 | `uv venv --python 3.12 $V2_CACHE/venv && VIRTUAL_ENV=$V2_CACHE/venv uv pip install -e '.[repro]' pandas pyarrow scipy gliner==0.2.30` |
+| /mnt/cache/taghavi/saadi_v2/S7 | 21.1 MB | e2973c47a2e0bb15c52a4eb612ec44f25101a2416d22465c21a1a417cba00af3 | `bash experiments/v2_steps/S7/run_all.sh dev && bash experiments/v2_steps/S7/run_rest.sh` |
+| /mnt/cache/taghavi/saadi_v2/runs/S7 | 1.0 MB | c3c50eb0d9041b0e277b2a0cc6cc96bcbcf7d958056d15522528871981ff3e34 | `python experiments/v2_steps/S7/scripts/s7_runs.py` |
+| /mnt/cache/taghavi/saadi_v2/runs/S6 | 4.8 MB | 1bcae4981191672797121a08fd6ca19d0b4c419cd50616bd017babe047c87bfa | `python experiments/v2_steps/S6/scripts/s6_score.py --part test [--variant s6u]` |
+| /mnt/cache/taghavi/saadi_v2/states/s6_musique_32k | 3.6 MB | b785fb18fc39bfcd842b086400084629d86dae35edc5cf0934245c9c63609146 | `python experiments/v2_steps/S6/scripts/s6_map.py --part test` |
+| /mnt/cache/taghavi/saadi_v2/states/s6_musique_32k_check | 0.2 MB | a73b9408b4008eb0a61e10713fb47494cf8b82fc685790d199e51dad493a3cf9 | `python experiments/v2_steps/S6/scripts/s6_map.py --part check` |
+| /mnt/cache/taghavi/saadi_v2/states/s6_qasper_64k | 2.9 MB | 2ba0e5f4ca191851187d31954fede24490a03bb706031f2ae5afe173c9aca5a0 | `python experiments/v2_steps/S6/scripts/s6_map.py --part test` |
+| /mnt/cache/taghavi/saadi_v2/states/s6_qasper_64k_check | 0.4 MB | 31ac8d84995a41d3a5d35cff47852d50717c5b92247d3b35201e60f442a2df48 | `python experiments/v2_steps/S6/scripts/s6_map.py --part check` |
+| /mnt/cache/taghavi/saadi_v2/states/s6u_musique_32k | 4.3 MB | 7eb91a095a85c3887bc73781184d972022e7013296830c97dfc9e172ca33c3d0 | `python experiments/v2_steps/S6/scripts/s6_map.py --part test --reparse 1000` |
+| /mnt/cache/taghavi/saadi_v2/states/s6u_musique_32k_check | 0.3 MB | d6049affc04d5ce184a6d89612b89c7b9500a89ba807002e7fd9d177a863da90 | `python experiments/v2_steps/S6/scripts/s6_map.py --part check --reparse 1000` |
+| /mnt/cache/taghavi/saadi_v2/states/s6u_qasper_64k | 3.2 MB | 3594922bd8d2a3262dea6d21081fac78f13582b57d54b4e8ac4567f4f8e0a6e0 | `python experiments/v2_steps/S6/scripts/s6_map.py --part test --reparse 1000` |
+| /mnt/cache/taghavi/saadi_v2/states/s6u_qasper_64k_check | 0.4 MB | 22061d008f5506d2c1d3428d2f10ecedbf8d72bc51f8d76887cac2ce694c9d68 | `python experiments/v2_steps/S6/scripts/s6_map.py --part check --reparse 1000` |
