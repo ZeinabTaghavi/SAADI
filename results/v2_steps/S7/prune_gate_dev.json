@@ -1,0 +1,74 @@
+{
+ "s2b_pm": {
+  "tokens": 2996,
+  "answer": 77.8,
+  "gold_words": 71.1,
+  "non_gold_share": 83.1
+ },
+ "s2b_pr": {
+  "tokens": 2996,
+  "answer": 69.9,
+  "gold_words": 62.8,
+  "non_gold_share": 85.1
+ },
+ "s2b_pq": {
+  "tokens": 2996,
+  "answer": 79.6,
+  "gold_words": 73.8,
+  "non_gold_share": 82.5
+ },
+ "cr_pm": {
+  "tokens": 2996,
+  "answer": 72.4,
+  "gold_words": 67.3,
+  "non_gold_share": 84.0
+ },
+ "cr_pq": {
+  "tokens": 2996,
+  "answer": 72.4,
+  "gold_words": 67.9,
+  "non_gold_share": 83.9
+ },
+ "s2b_pm_norefill": {
+  "tokens": 1689,
+  "answer": 66.7,
+  "gold_words": 59.6,
+  "non_gold_share": 75.6
+ },
+ "s2b_trunc": {
+  "tokens": 1621,
+  "answer": 67.4,
+  "gold_words": 63.0,
+  "non_gold_share": 73.3
+ },
+ "s2b_nbpm": {
+  "tokens": 2995,
+  "answer": 80.6,
+  "gold_words": 73.0,
+  "non_gold_share": 82.9
+ },
+ "s2b_nbpr": {
+  "tokens": 2995,
+  "answer": 74.6,
+  "gold_words": 64.0,
+  "non_gold_share": 85.0
+ },
+ "s2b_plain_3000": {
+  "tokens": 2978,
+  "answer": 86.0,
+  "gold_words": 77.7,
+  "non_gold_share": 81.3
+ },
+ "cr_plain_3000": {
+  "tokens": 2983,
+  "answer": 74.9,
+  "gold_words": 71.3,
+  "non_gold_share": 83.0
+ },
+ "s2b_nb_3000": {
+  "tokens": 2925,
+  "answer": 88.2,
+  "gold_words": 95.2,
+  "non_gold_share": 63.7
+ }
+}
