@@ -1,0 +1,2 @@
+dataset,retriever,method,cutoff,queries,hits,hr_percent
+loogle,contriever,vanilla,10,1832,1576,86.02620087336244

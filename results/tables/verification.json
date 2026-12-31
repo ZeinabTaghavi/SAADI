@@ -1,0 +1,102 @@
+{
+  "sadi_studies": {
+    "metric": "HR",
+    "verified_cells": 468,
+    "recomputed_cells": 276,
+    "reported_cells": 192,
+    "paper_reported_cells": 24,
+    "input_source": "reference",
+    "studies": [
+      "active_entities_cumulative_growth",
+      "active_entities_expansion_statistics",
+      "active_entities_statistics",
+      "active_entity_budget",
+      "active_entity_selector",
+      "branching_factor",
+      "construction_cost",
+      "context_expansion",
+      "hierarchical_summary_statistics",
+      "llm_ablation",
+      "main",
+      "multihop",
+      "retrieval_depth",
+      "saadi_score_formulation_and_normalization",
+      "saadi_score_fusion_weights",
+      "saadi_score_level_2_memory_weights",
+      "state_conditioning_ablation"
+    ],
+    "coverage": {
+      "main": "20 configurations: four datasets and five retrievers",
+      "construction_models": "Per-query sources cover LooGLE and NovelHopQA, the two datasets of the paper's construction-model ablation (Table 7).",
+      "reported_summaries": "The fusion-weight studies are saved aggregate values. The Table 6 budget and selector values are transcribed from the paper.",
+      "new_bm25_memory_runs": "The saved main constructions used word-overlap memory selection; new runs default to BM25 selection and have their own run identities.",
+      "statistics": "Construction costs, multihop summaries, and structural statistics are saved aggregate values with their source hashes.",
+      "paper_reported": "24 HR@5 cells from Table 6 of the paper, page 31 (16 budget and 8 selector), for LooGLE and NovelHopQA; the PDF is identified by its hash. The query-level outputs of that run are not included."
+    }
+  },
+  "final_tables": {
+    "retrieval_comparison": {
+      "table": "retrieval_comparison",
+      "input_source": "reference",
+      "rows": 23,
+      "sadi_input_rows": 40,
+      "other_method_input_rows": 144,
+      "comparison_methods_executed": false,
+      "input_hashes_verified": true
+    },
+    "matched_exposure": {
+      "table": "matched_exposure",
+      "input_source": "reference",
+      "rows": 20,
+      "sadi_input_rows": 24,
+      "other_method_input_rows": 20,
+      "comparison_methods_executed": false,
+      "input_hashes_verified": true
+    },
+    "fixed_and_agentic": {
+      "table": "fixed_and_agentic",
+      "input_source": "reference",
+      "rows": 15,
+      "sadi_input_rows": 24,
+      "other_method_input_rows": 36,
+      "comparison_methods_executed": false,
+      "input_hashes_verified": true
+    },
+    "multihop_comparison": {
+      "table": "multihop_comparison",
+      "input_source": "reference",
+      "rows": 21,
+      "sadi_input_rows": 40,
+      "other_method_input_rows": 54,
+      "comparison_methods_executed": false,
+      "input_hashes_verified": true
+    },
+    "context_comparison": {
+      "table": "context_comparison",
+      "input_source": "reference",
+      "rows": 34,
+      "sadi_input_rows": 60,
+      "other_method_input_rows": 110,
+      "comparison_methods_executed": false,
+      "input_hashes_verified": true
+    },
+    "resource_use": {
+      "table": "resource_use",
+      "input_source": "reference",
+      "rows": 20,
+      "sadi_input_rows": 0,
+      "other_method_input_rows": 20,
+      "comparison_methods_executed": false,
+      "input_hashes_verified": true
+    },
+    "calls_per_document": {
+      "table": "calls_per_document",
+      "input_source": "reference",
+      "rows": 4,
+      "sadi_input_rows": 4,
+      "other_method_input_rows": 0,
+      "comparison_methods_executed": false,
+      "input_hashes_verified": true
+    }
+  }
+}
